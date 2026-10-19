@@ -1,164 +1,360 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Khurakh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
-    <!-- Cropper -->
     <link href="https://unpkg.com/cropperjs/dist/cropper.min.css" rel="stylesheet"/>
     <script src="https://unpkg.com/cropperjs/dist/cropper.min.js"></script>
-    <style>
-    .user-message, .bot-message {
-        display: block !important;
-        white-space: pre-wrap !important;
-        line-height: 1.8 !important;
-        word-break: break-word !important;
-    }
-    </style>
 </head>
-
 <body>
 
-<!-- 🔵 NAVBAR -->
-<div class="navbar">
-    <div class="logo">💊 Khurakh</div>
-
-    <div class="nav-links">
-        <a href="javascript:void(0)" onclick="showHome()">Search</a>
-        <a href="javascript:void(0)" onclick="goToCompare()">Compare</a>
-        <a href="javascript:void(0)" onclick="showChat()">Chat</a>
-        <a href="javascript:void(0)" onclick="showUpload()">Upload</a>
-    </div>
-
-    <div class="profile" onclick="showProfile()" style="cursor:pointer;">
-        👤 Profile
-    </div>
-</div>
-
-<!-- 🔄 LOADER -->
-<div id="loader" class="loader" style="display: none;"></div>
-
-<!-- 🟢 HERO -->
-<div id="hero-section" class="hero">
-    <h1>Your Smart Medicine Assistant</h1>
-    <p>Search medicines, check uses, and find safer alternatives</p>
-
-    <div class="search-box">
-        <input type="text" placeholder="Search medicine...">
-        <button type="button" onclick="searchMedicine()">Search</button>
-    </div>
-</div>
-
-<!-- 📤 UPLOAD SECTION -->
-<div id="upload-section" class="upload-box" style="display:none;">
-
-    <button type="button" onclick="showHome()" class="back-btn">← Back</button>
-
-    <h2>Scan Medicine</h2>
-
-    <input type="file" id="imageInput" hidden>
-
-    <!-- Upload -->
-    <div class="upload-area" onclick="document.getElementById('imageInput').click()">
-        <p>📤 Click to Upload Image</p>
-    </div>
-
-    <!-- Camera -->
-    <button type="button" onclick="openCamera()" class="upload-btn">📸 Use Camera</button>
-
-    <!-- Camera Preview -->
-    <div id="camera-box" style="display:none; margin-top:10px;">
-        <video id="camera" width="300" autoplay style="border-radius:10px;"></video>
-        <br>
-        <button type="button" onclick="captureImage()" class="upload-btn">📸 Capture</button>
-    </div>
-
-    <!-- Hidden Canvas (REQUIRED) -->
-    <canvas id="canvas" style="display:none;"></canvas>
-
-    <!-- Preview -->
-    <img id="preview" style="max-width:300px; display:none; margin-top:10px; border-radius:10px;" />
-
-    <!-- Crop -->
-    <button type="button" id="crop-btn" onclick="cropImage()" style="display:none;" class="upload-btn">
-        ✂️ Crop Image
-    </button>
-
-    <!-- Scan -->
-    <button type="button" onclick="uploadImage()" class="upload-btn">
-        🔍 Scan Medicine
-    </button>
-
-</div>
-<!-- ⚖️ COMPARE SECTION -->
-<div id="compare-section" style="display:none; padding:40px; text-align:center;">
-
-    <button type="button" onclick="showHome()" class="back-btn">← Back</button>
-
-    <h2>Compare Medicines</h2>
-    <p>Select medicines to compare their details</p>
-
-    <div id="compare-grid" style="
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
-        margin-top: 30px;
-    "></div>
-
-    <button type="button" onclick="showComparison()" class="upload-btn" style="margin-top:20px;">
-        Compare Now
-    </button>
-
-</div>
-
-<!-- 🤖 CHAT SECTION -->
-<div id="chat-section" style="display:none; padding:40px;">
-
-    <button type="button" onclick="showHome()" class="back-btn">← Back</button>
-
-    <h2>AI Medicine Assistant</h2>
-
-    <div id="chat-box" style="
-        max-width:600px;
-        margin:auto;
-        background:white;
-        padding:15px;
-        border-radius:10px;
-        height:300px;
-        overflow-y:auto;
-        box-shadow:0 4px 10px rgba(0,0,0,0.1);
-    "></div>
-
-    <div style="margin-top:10px; text-align:center;">
-        <input id="chat-input" placeholder="Ask about medicine..."
-            style="width:70%; padding:10px; border-radius:8px; border:1px solid #ccc;">
-        
-        <button type="button" onclick="sendMessage()" class="upload-btn">
-            Send
+<header class="topbar">
+    <div class="wrap utility">
+        <button class="brand" type="button" onclick="showHome()">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.5 2 8a8 8 0 0 1-10 10Z"/>
+                    <path d="M2 21c2-3 4-7 10-10"/>
+                </svg>
+            </span>
+            <span class="brand-text">
+                <strong>Khurakh</strong>
+                <small>Know your medicines</small>
+            </span>
         </button>
+        <nav class="utility-links">
+            <button type="button" onclick="showProfile()">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5 19c1.4-3 3.8-4.5 7-4.5S17.6 16 19 19"/></svg>
+                Hello, Akshit
+            </button>
+            <button type="button" onclick="showChat()">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 1 1 18 0Z"/></svg>
+                Assistant
+            </button>
+            <button type="button" onclick="goToCompare()">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V10M10 19V5M16 19v-7M3 19h18"/></svg>
+                Compare
+            </button>
+        </nav>
     </div>
+    <nav class="subnav">
+        <div class="wrap subnav-row">
+            <button type="button" onclick="showHome()">Medicines</button>
+            <button type="button" onclick="showConditions()">Health Conditions</button>
+            <button type="button" onclick="showClasses()">Therapeutic Classes</button>
+            <button type="button" onclick="showUpload()">Scan Medicine</button>
+            <button type="button" onclick="goToCompare()">Compare</button>
+            <button type="button" onclick="showChat()">Ask Khurakh</button>
+            <button type="button" onclick="showPage('page-doctors')">Doctors</button>
+            <button type="button" onclick="showPage('page-clinics')">Clinics</button>
+        </div>
+    </nav>
+</header>
 
+<div class="finder">
+    <div class="wrap">
+        <div class="finder-head" id="finder-head">
+            <h1>What are you looking for?</h1>
+            <button type="button" class="scan-link" onclick="showUpload()">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8"/></svg>
+                Have a medicine strip? <strong>SCAN NOW</strong>
+                <span aria-hidden="true">›</span>
+            </button>
+        </div>
+        <form class="search-bar" onsubmit="searchMedicine(); return false;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+            <input id="search-input" type="text" placeholder="Search for Medicine" autocomplete="off">
+            <button type="submit">Search</button>
+        </form>
+    </div>
 </div>
 
-<!-- 👤 PROFILE SECTION -->
-<div id="profile-section" style="display:none; padding:40px; text-align:center;">
-
-    <h2>User Profile</h2>
-    <p><b>Name:</b> Akshit</p>
-    <p><b>Email:</b> user@email.com</p>
-
-    <button type="button" onclick="showHome()" class="back-btn">← Back</button>
-
+<div id="loader" class="loader" hidden>
+    <div class="spinner"></div>
 </div>
 
-<!-- 🟢 RESULTS -->
-<div id="results"></div>
+<main>
+    <section id="page-home" data-page>
+        <div class="wrap">
+            <div class="service-row">
+                <button type="button" class="service" onclick="focusSearch()">
+                    <span class="service-icon tone-teal"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="8" height="6" rx="2"/><rect x="13" y="8" width="8" height="6" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg></span>
+                    <strong>Medicines</strong>
+                    <em>Search the catalogue</em>
+                </button>
+                <button type="button" class="service" onclick="showUpload()">
+                    <span class="service-icon tone-blue"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h4l2-2h4l2 2h4v11H4z"/><circle cx="12" cy="13" r="3"/></svg></span>
+                    <strong>Scan Strip</strong>
+                    <em>Upload a photo</em>
+                </button>
+                <button type="button" class="service" onclick="showConditions()">
+                    <span class="service-icon tone-rose"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z"/></svg></span>
+                    <strong>Conditions</strong>
+                    <em>Browse by need</em>
+                </button>
+                <button type="button" class="service" onclick="showClasses()">
+                    <span class="service-icon tone-amber"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3h8v4l5 9a5 5 0 0 1-9 3 5 5 0 0 1-9-3l5-9V3z"/></svg></span>
+                    <strong>Classes</strong>
+                    <em>Therapeutic groups</em>
+                </button>
+                <button type="button" class="service" onclick="goToCompare()">
+                    <span class="service-icon tone-indigo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V10M10 19V5M16 19v-7M3 19h18"/></svg></span>
+                    <strong>Compare</strong>
+                    <em>Side by side</em>
+                </button>
+                <button type="button" class="service" onclick="showChat()">
+                    <span class="service-icon tone-green"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 1 1 18 0Z"/></svg></span>
+                    <strong>Assistant</strong>
+                    <em>Ask in plain language</em>
+                </button>
+                <button type="button" class="service" onclick="showPage('page-doctors')">
+                    <span class="service-icon tone-navy"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="7" r="3"/><path d="M6 20c1-3 3.2-4.5 6-4.5S17 17 18 20"/><path d="M18 8v4M16 10h4"/></svg></span>
+                    <strong>Doctors</strong>
+                    <em>Discovery next</em>
+                </button>
+                <button type="button" class="service" onclick="showPage('page-clinics')">
+                    <span class="service-icon tone-slate"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6M12 9v3M10.5 10.5h3"/></svg></span>
+                    <strong>Clinics</strong>
+                    <em>Discovery next</em>
+                </button>
+            </div>
 
-<!-- 🔥 FLOATING BAR -->
-<div id="floating-bar" class="floating-bar" style="display:none;"></div>
+            <div class="promo-row">
+                <button type="button" class="promo promo-scan" onclick="showUpload()">
+                    <p>Identify a strip</p>
+                    <h2>Scan a medicine photo</h2>
+                    <span>Uses, composition, and alternatives from the catalogue</span>
+                </button>
+                <button type="button" class="promo promo-compare" onclick="goToCompare()">
+                    <p>Check alternatives</p>
+                    <h2>Compare medicines</h2>
+                    <span>Price, uses, and side effects in one view</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="band" id="conditions">
+            <div class="wrap">
+                <div class="band-head">
+                    <h2>Browse by Health Concern</h2>
+                    <p>Search the medicine catalogue by a common condition.</p>
+                </div>
+                <div class="condition-grid">
+                    <button type="button" class="condition-card" onclick="searchMedicine('Pain Relief')">
+                        <strong>Pain Relief</strong>
+                        <span>Analgesics &amp; Spasm</span>
+                    </button>
+                    <button type="button" class="condition-card" onclick="searchMedicine('Fever')">
+                        <strong>Fever</strong>
+                        <span>Antipyretics</span>
+                    </button>
+                    <button type="button" class="condition-card" onclick="searchMedicine('Allergies')">
+                        <strong>Allergies</strong>
+                        <span>Anti-allergic</span>
+                    </button>
+                    <button type="button" class="condition-card" onclick="searchMedicine('Cough &amp; Cold')">
+                        <strong>Cough &amp; Cold</strong>
+                        <span>Respiratory</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="wrap why">
+            <h2>Why Khurakh</h2>
+            <div class="why-grid">
+                <article>
+                    <h3>Clear information</h3>
+                    <p>Composition, uses, side effects, and alternatives from the medicine catalogue.</p>
+                </article>
+                <article>
+                    <h3>Image identification</h3>
+                    <p>Upload a photo of a strip and match the name against the dataset.</p>
+                </article>
+                <article>
+                    <h3>Traceable records</h3>
+                    <p>Catalogue results stay separate from AI answers, which are not medical advice.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-results" data-page hidden>
+        <div class="wrap page">
+            <p class="crumbs" id="results-crumbs"></p>
+            <div class="page-head">
+                <h1 id="results-title"></h1>
+                <span id="results-count"></span>
+            </div>
+            <div id="results-list"></div>
+        </div>
+    </section>
+
+    <section id="page-detail" data-page hidden>
+        <div class="wrap page narrow">
+            <p class="crumbs" id="detail-crumbs"></p>
+            <article class="detail-card" id="detail-card"></article>
+        </div>
+    </section>
+
+    <section id="page-compare" data-page hidden>
+        <div class="wrap page">
+            <p class="crumbs"><button type="button" onclick="showHome()">Home</button> <span>›</span> Compare Medicines</p>
+            <div class="page-head">
+                <h1>Compare Medicines</h1>
+                <button type="button" class="text-btn" onclick="clearCompare()">Clear All</button>
+            </div>
+            <div id="compare-body"></div>
+        </div>
+    </section>
+
+    <section id="page-chat" data-page hidden>
+        <div class="wrap page narrow">
+            <p class="crumbs"><button type="button" onclick="showHome()">Home</button> <span>›</span> Medicine Assistant</p>
+            <h1 class="center">Medicine Assistant</h1>
+            <p class="center lead">Ask questions about medicines in simple language.</p>
+            <div id="chat-box" class="chat-box">
+                <div class="bubble">Hello! I am Khurakh's medicine assistant. How can I help you understand your medicines today?</div>
+            </div>
+            <form class="chat-form" onsubmit="sendMessage(); return false;">
+                <input id="chat-input" type="text" placeholder="Ask about a medicine...">
+                <button type="submit" class="btn btn-green">Send</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="page-profile" data-page hidden>
+        <div class="wrap page">
+            <p class="crumbs"><button type="button" onclick="showHome()">Home</button> <span>›</span> Profile</p>
+            <div class="profile-card">
+                <div class="avatar">A</div>
+                <h2>Akshit</h2>
+                <p class="email">user@email.com</p>
+                <p class="soon">Profile features coming soon.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-upload" data-page hidden>
+        <div class="wrap page narrow">
+            <p class="crumbs"><button type="button" onclick="showHome()">Home</button> <span>›</span> Scan Medicine</p>
+            <div class="panel">
+                <h1 class="center">Scan Medicine</h1>
+                <p class="center lead">Upload a photo of a medicine strip, or use your camera.</p>
+                <input type="file" id="imageInput" accept="image/*" hidden>
+                <button type="button" class="upload-drop" onclick="document.getElementById('imageInput').click()">
+                    Click to upload an image
+                </button>
+                <div class="scan-actions">
+                    <button type="button" class="btn btn-outline" onclick="openCamera()">Use Camera</button>
+                    <button type="button" class="btn btn-green" onclick="uploadImage()">Scan Medicine</button>
+                </div>
+                <div id="camera-box" class="camera-box" hidden>
+                    <video id="camera" autoplay playsinline></video>
+                    <button type="button" class="btn btn-green" onclick="captureImage()">Capture</button>
+                </div>
+                <canvas id="canvas" hidden></canvas>
+                <img id="preview" alt="Selected medicine" hidden>
+                <button type="button" id="crop-btn" class="btn btn-outline" onclick="cropImage()" hidden>Crop Image</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-classes" data-page hidden>
+        <div class="wrap page">
+            <p class="crumbs"><button type="button" onclick="showHome()">Home</button> <span>›</span> Therapeutic Classes</p>
+            <h1>Therapeutic Classes</h1>
+            <div id="class-grid" class="condition-grid class-grid"></div>
+        </div>
+    </section>
+
+    <section id="page-doctors" data-page hidden>
+        <div class="wrap page narrow">
+            <p class="crumbs"><button type="button" onclick="showHome()">Home</button> <span>›</span> Doctors</p>
+            <article class="panel prose">
+                <h1>Find a doctor</h1>
+                <p>Doctor discovery is the next phase of Khurakh. Profiles will list qualifications, specialty, registration, languages, and clinic affiliations only when they come from a traceable source.</p>
+                <p>A profile appearing here will not mean it is verified. Appointment booking is not available.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="page-clinics" data-page hidden>
+        <div class="wrap page narrow">
+            <p class="crumbs"><button type="button" onclick="showHome()">Home</button> <span>›</span> Clinics</p>
+            <article class="panel prose">
+                <h1>Find a clinic</h1>
+                <p>Clinic discovery will list facility name, address, contact details, specialties, and verification status once those records are sourced.</p>
+                <p>Khurakh does not show live availability, directions, or bookings yet.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="page-privacy" data-page hidden>
+        <div class="wrap page narrow">
+            <p class="crumbs"><button type="button" onclick="showHome()">Home</button> <span>›</span> Privacy Policy</p>
+            <article class="panel prose">
+                <h1>Privacy Policy</h1>
+                <p>Khurakh stores searches only for the current session in your browser. Medicine images uploaded for scanning are used to read the name and are not kept on the server after the scan finishes.</p>
+                <p>Do not submit personal health records. This app is for educational medicine information.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="page-terms" data-page hidden>
+        <div class="wrap page narrow">
+            <p class="crumbs"><button type="button" onclick="showHome()">Home</button> <span>›</span> Terms of Service</p>
+            <article class="panel prose">
+                <h1>Terms of Service</h1>
+                <p>Khurakh provides medicine information for educational and informational purposes only. It is not a substitute for diagnosis, treatment, or advice from a qualified healthcare professional.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="page-contact" data-page hidden>
+        <div class="wrap page narrow">
+            <p class="crumbs"><button type="button" onclick="showHome()">Home</button> <span>›</span> Contact Us</p>
+            <article class="panel prose">
+                <h1>Contact Us</h1>
+                <p>Khurakh is a student project for looking up medicine composition, uses, side effects, and alternatives.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="wrap footer-grid">
+        <div>
+            <strong class="footer-name">Khurakh</strong>
+            <p>Medicine information, strip scanning, and a plain-language assistant. Not a pharmacy or a booking service.</p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <button type="button" onclick="showHome()">Medicines</button>
+            <button type="button" onclick="showUpload()">Scan Medicine</button>
+            <button type="button" onclick="showClasses()">Therapeutic Classes</button>
+            <button type="button" onclick="showPage('page-doctors')">Doctors</button>
+            <button type="button" onclick="showPage('page-clinics')">Clinics</button>
+        </div>
+        <div>
+            <h3>Company</h3>
+            <button type="button" onclick="showChat()">Medicine Assistant</button>
+            <button type="button" onclick="showPage('page-privacy')">Privacy Policy</button>
+            <button type="button" onclick="showPage('page-terms')">Terms of Service</button>
+            <button type="button" onclick="showPage('page-contact')">Contact Us</button>
+        </div>
+    </div>
+    <div class="wrap">
+        <p class="disclaimer">Medical Disclaimer: Khurakh provides medicine information for educational and informational purposes only. It is not a substitute for diagnosis, treatment, or advice from a qualified healthcare professional. Always consult your doctor before taking any medication or if you have any health concerns.</p>
+        <p class="copyright">© 2026 Khurakh. All rights reserved.</p>
+    </div>
+</footer>
 
 <script src="script.js"></script>
-
 </body>
 </html>

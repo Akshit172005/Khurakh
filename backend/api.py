@@ -354,6 +354,49 @@ async def upload_image(file: UploadFile = File(...)):
     }
 
 # -------------------------------
+# 📚 THERAPEUTIC CLASSES
+# -------------------------------
+def _row_payload(row, score=1.0):
+    substitutes = row.get("substitutes", "")
+    alternatives = []
+    if substitutes and str(substitutes).strip() and str(substitutes).strip().lower() != "not available":
+        alternatives = [part.strip() for part in str(substitutes).split(",") if part.strip()][:3]
+
+    composition = f"{row.get('composition', '')}, {row.get('composition2', '')}".strip(", ")
+    return {
+        "name": str(row["name"]) if pd.notna(row["name"]) else "",
+        "price": str(row["price"]) if pd.notna(row.get("price")) else "N/A",
+        "composition": composition or "Not Available",
+        "uses": str(row.get("uses")).strip() if pd.notna(row.get("uses")) else "Not Available",
+        "side_effects": str(row.get("side_effects")) if pd.notna(row.get("side_effects")) else "Not Available",
+        "precautions": "Consult your doctor for detailed precautions.",
+        "alternatives": alternatives,
+        "score": float(score) if pd.notna(score) else 0.0,
+        "source": "database"
+    }
+
+
+@app.get("/classes")
+def list_classes():
+    series = df["therapeutic_class"].fillna("").astype(str).str.strip()
+    series = series[series.ne("") & series.str.lower().ne("not available")]
+    counts = series.value_counts()
+    return {
+        "classes": [
+            {"name": name, "count": int(count)}
+            for name, count in counts.items()
+        ]
+    }
+
+
+@app.get("/class")
+def medicines_by_class(name: str):
+    key = name.strip().lower()
+    rows = df[df["therapeutic_class"].fillna("").astype(str).str.strip().str.lower() == key].head(12)
+    return {"results": [_row_payload(row) for _, row in rows.iterrows()]}
+
+
+# -------------------------------
 # 💬 CHAT API
 # -------------------------------
 class ChatRequest(BaseModel):
