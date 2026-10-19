@@ -15,7 +15,7 @@ import numpy as np
 from openai import OpenAI
 
 client = OpenAI(
-    api_key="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",  # 🔥 REPLACE WITH YOUR GROQ API KEY BEFORE SUBMISSION
+    api_key=os.environ.get("GROQ_API_KEY"), # 🔥 REPLACE WITH YOUR GROQ API KEY BEFORE SUBMISSION
     base_url="https://api.groq.com/openai/v1"
 )
 
