@@ -130,7 +130,14 @@ def run_scan():
         ocr_t += time.perf_counter() - t
         o = old_scan(read)
         n = index.identify(read)["row"]
-        ok_o, ok_n = correct(o, "brand", brand), correct(n, "brand", brand)
+        if isinstance(brand, tuple):
+            # Brand plus words the product name must contain, e.g. ("genericart", "paracetamol 650").
+            name_ok = lambda r: r is not None and all(w in index.name_n[r] for w in brand[1].split())  # noqa: E731
+            ok_o = correct(o, "brand", brand[0]) and name_ok(o)
+            ok_n = correct(n, "brand", brand[0]) and name_ok(n)
+            brand = f"{brand[0]} ({brand[1]})"
+        else:
+            ok_o, ok_n = correct(o, "brand", brand), correct(n, "brand", brand)
         old_ok += ok_o
         new_ok += ok_n
         rows.append(f"| {' / '.join(lines)} | {brand} | {'✅' if ok_o else '❌'} {label(o)} | {'✅' if ok_n else '❌'} {label(n)} |")

@@ -122,6 +122,14 @@ class MedicineIndex:
         self.ingredient_buckets = {}
         for ing in self.ingredient_list:
             self.ingredient_buckets.setdefault(ing[0], []).append(ing)
+        # First word of an ingredient -> its most common full name, so a strip
+        # reading "Clavulanic ..." is recognised as "clavulanic acid".
+        first_word = {}
+        for ing, rows in self.by_ingredient.items():
+            w = ing.split(" ")[0]
+            if len(w) >= 5 and (w not in first_word or len(rows) > len(self.by_ingredient[first_word[w]])):
+                first_word[w] = ing
+        self.ingredient_by_word = first_word
 
         # Manufacturer words (e.g. "cipla", "torrent") are never brands.
         maker_words = set()
@@ -213,7 +221,7 @@ class MedicineIndex:
         text = " ".join(lines)
         numbers = [n.rstrip(".") for n in NUMBER_RE.findall(normalize(text))]
 
-        candidates, generic = [], None
+        candidates, generics, generic_line = [], [], None
         for line_no, line in enumerate(lines):
             for word in normalize(line).split():
                 word = word.strip(".-")
@@ -221,10 +229,17 @@ class MedicineIndex:
                     continue
                 if re.fullmatch(r"[\d.%]+[a-z]{0,3}", word):
                     continue
-                if word in self.by_ingredient or self._close(word, self.ingredient_buckets, 1, 0.9):
-                    generic = generic or word
+                ingredient = self._ingredient_of(word)
+                if ingredient:
+                    if ingredient not in generics:
+                        generics.append(ingredient)
+                    generic_line = line if generic_line is None else generic_line
                     continue
                 candidates.append((line_no, word))
+        generic = generics[0] if generics else None
+        # What the strip itself says it contains, e.g. "paracetamol 650".
+        dose = NUMBER_RE.findall(normalize(generic_line)) if generic_line else []
+        generic_phrase = f"{' '.join(generics)} {dose[0]}".strip() if generics and dose else " ".join(generics)
 
         best = None  # (score, base, word)
         for order, (line_no, word) in enumerate(candidates):
@@ -241,18 +256,67 @@ class MedicineIndex:
             if best is None or score > best[0]:
                 best = (score, base, word)
 
-        brand_word = best[2] if best else (candidates[0][1] if candidates else None)
+        brand_word = best[2] if best else (candidates[0][1] if candidates else generic_phrase or None)
+        not_found = {"row": None, "confidence": 0.0, "brand_word": brand_word, "generic": generic}
         if not best:
-            return {"row": None, "confidence": 0.0, "brand_word": brand_word, "generic": generic}
+            return not_found
 
         rows = self.by_base[best[1]]
-        row = max(rows, key=lambda i: self._tiebreak(i, numbers))
+        confidence = min(best[0], 90) / 90
+
+        if generics:
+            # The ingredient printed on the strip must agree with the product.
+            # Brands such as Genericart sell hundreds of different medicines.
+            agree = {i: self._agreement(i, generics) for i in rows}
+            top = max(agree.values())
+            if top > 0:
+                rows = [i for i in rows if agree[i] == top]
+            elif any(self.ingredients[i] for i in rows):
+                # The brand's known products contain something else: the brand
+                # word is a store name or a misread. Don't guess a product.
+                return {**not_found, "brand_word": generic_phrase or brand_word}
+            else:
+                confidence *= 0.8  # brand has no composition data to check
+        elif self._is_house_brand(rows):
+            # A multi-product brand with no ingredient readable on the strip.
+            return not_found
+
+        def fit(i):
+            extra = max(0, self._ingredient_count(i) - max(1, len(generics)))
+            return self._tiebreak(i, numbers) - 3 * extra
+
+        row = max(rows, key=fit)
         return {
             "row": row,
-            "confidence": round(min(best[0], 90) / 90, 2),
+            "confidence": round(confidence, 2),
             "brand_word": brand_word,
             "generic": generic,
         }
+
+    # ---------- identify helpers ----------
+    def _ingredient_of(self, word):
+        """The full ingredient name a strip word refers to, or None."""
+        if word in self.by_ingredient:
+            return word
+        if word in self.ingredient_by_word:
+            return self.ingredient_by_word[word]
+        close = self._close(word, self.ingredient_buckets, 1, 0.9)
+        return close[0] if close else None
+
+    def _agreement(self, i, generics):
+        """How many of the strip's ingredients this product contains."""
+        name_words = set(re.split(r"[\s+/,-]+", self.name_n[i]))
+        return sum(1 for g in generics
+                   if g in self.ingredients[i] or g.split(" ")[0] in name_words)
+
+    def _ingredient_count(self, i):
+        from_name = self.name_n[i].count("+") + 1
+        return max(len(self.ingredients[i]), from_name)
+
+    def _is_house_brand(self, rows):
+        """A brand whose products have 3 or more different main ingredients."""
+        mains = {self.ingredients[i][0] for i in rows if self.ingredients[i]}
+        return len(mains) >= 3
 
     def same_ingredient(self, ingredient, limit=3, exclude=None):
         """Catalogue medicines containing an ingredient (for alternatives)."""

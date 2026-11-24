@@ -78,4 +78,10 @@ SCAN_CASES = [
     (["THYRONORM 50", "Thyroxine Sodium Tablets IP", "Abbott"], "thyronorm"),
     (["ECOSPRIN 75", "Aspirin Gastro-resistant Tablets IP", "USV"], "ecosprin"),
     (["GLYCOMET 500", "Metformin Hydrochloride Tablets IP", "USV"], "glycomet"),
+    # Multi-product brands: the ingredient and strength on the strip must match.
+    # (Expected = brand, words the product name must contain.) The first one is
+    # a real strip that was identified as Clobazam before the fix.
+    (["4 x 5 x 10 Tablets", "Paracetamol Tablets IP 650 mg", "Genericart"], ("genericart", "paracetamol 650")),
+    (["Paracetamol Tablets IP 500 mg", "Genericart"], ("genericart", "paracetamol 500")),
+    (["Amlodipine Tablets IP 5 mg", "Genericart"], ("genericart", "amlodipine 5mg")),
 ]
