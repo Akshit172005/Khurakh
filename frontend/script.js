@@ -4,7 +4,10 @@
                 #/scan  #/ask[/<question>]  #/compare  #/browse  #/about
    ========================================================= */
 
-const API = "http://127.0.0.1:8000";
+// When the backend serves this page (port 8000 or a shared/forwarded link),
+// call the API on the same address. When opened from a separate dev server
+// (e.g. python -m http.server 5500 or Live Server), call the local backend.
+const API = (location.port === "5500" || location.protocol === "file:") ? "http://127.0.0.1:8000" : "";
 const MAX_COMPARE = 4;
 
 const POPULAR = ["Dolo 650", "Crocin", "Pan 40", "Azithral 500", "Combiflam"];
@@ -354,7 +357,7 @@ function renderState(box, kind, query = "") {
         },
         server: {
             icon: "⚠️", title: "Can’t reach the server",
-            text: "The Khurakh backend isn’t responding. Make sure it’s running at 127.0.0.1:8000, then try again.",
+            text: "The Khurakh server isn’t responding right now. Please try again in a moment.",
             actions: `<button type="button" class="btn btn-primary" data-action="retry">Try again</button>`,
         },
     };
@@ -777,9 +780,12 @@ function renderMap() {
     const el = $("[data-care-map]");
     if (!state.map) {
         state.map = L.map(el, { scrollWheelZoom: false });
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        // Esri street map tiles (no API key). openstreetmap.org's own tile
+        // servers block apps served from localhost or tunnels, and CARTO now
+        // needs a key. Place data is still from OpenStreetMap.
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
             maxZoom: 19,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            attribution: 'Map tiles &copy; <a href="https://www.esri.com">Esri</a> · Places &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         }).addTo(state.map);
         state.markers = L.layerGroup().addTo(state.map);
     }

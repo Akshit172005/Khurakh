@@ -6,6 +6,7 @@ import tempfile
 
 from fastapi import FastAPI, File, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -104,7 +105,7 @@ def ai_payload(medicine):
 # -------------------------------
 # HEALTH
 # -------------------------------
-@app.get("/")
+@app.get("/health")
 def health():
     return {"status": "ok", "medicines": len(df), "ai_model": ai.MODEL}
 
@@ -232,3 +233,14 @@ def chat(req: ChatRequest):
         return {"reply": ai.chat(message)}
     except ai.AIUnavailable:
         return {"reply": "", "error": "ai_unavailable"}
+
+
+# -------------------------------
+# FRONTEND
+# -------------------------------
+# Serve the website from the same port as the API, so the whole app can be
+# shared with one link (e.g. a VS Code forwarded port). Registered last so
+# the API routes above take priority.
+FRONTEND_DIR = os.path.normpath(os.path.join(BASE_DIR, "..", "frontend"))
+if os.path.isdir(FRONTEND_DIR):
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
