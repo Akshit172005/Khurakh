@@ -2,11 +2,11 @@
 
 <p align="center">
 
-![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge&logo=python)
+![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi)
 ![EasyOCR](https://img.shields.io/badge/EasyOCR-OCR-orange?style=for-the-badge)
-![Groq](https://img.shields.io/badge/Groq-Llama%203.3-green?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+![Groq](https://img.shields.io/badge/Groq-gpt--oss--120b-green?style=for-the-badge)
+![Medicines](https://img.shields.io/badge/Medicines-2.2%20lakh-teal?style=for-the-badge)
 
 </p>
 
@@ -14,137 +14,129 @@
 
 ## 📖 About
 
-**Khurakh** is an AI-powered healthcare web application that helps users instantly identify medicines and understand their purpose using **Computer Vision, OCR, Artificial Intelligence, and Full Stack Development**.
+**Khurakh** is an AI-powered healthcare web app that helps people understand their medicines and find care nearby, using **Computer Vision, OCR, AI and full-stack development**.
 
-Instead of manually searching for medicine information, users can simply upload a picture of a medicine strip. The application extracts the medicine name using OCR, searches a medicine database, and displays detailed information such as:
+Search by name or scan a medicine strip, and Khurakh shows:
 
-- 💊 Medicine Name
-- 🧪 Composition
+- 💊 Medicine name
+- 🧪 Composition (active ingredients)
 - ✅ Uses
-- ⚠️ Side Effects
-- 💰 Price
-- 🔄 Alternative Medicines
+- ⚠️ Side effects and habit-forming warnings
+- 💰 Price (where available)
+- 🔄 Alternative medicines with the same ingredients
 
-If the medicine is not available in the local database, **Groq LLaMA 3.3** intelligently generates structured medicine information in real time, ensuring users always receive helpful information.
+The catalogue covers **2,22,832 medicines**. When a medicine isn't in it, an AI model (**Groq, `openai/gpt-oss-120b`**) writes a clearly labelled summary, after first checking that the input is a real medicine.
+
+**Find care** lists **2,345 hospitals, clinics, doctors, dentists and pharmacies** in Delhi, Noida, Greater Noida, Ghaziabad and Gurugram, on a map, sorted by distance.
 
 ---
 
 # 🚀 Key Features
 
-### 📸 AI Medicine Scanner
-
-- Upload medicine strip images
-- OCR-based text extraction using EasyOCR
-- Automatic medicine name detection
-
----
-
 ### 🔍 Smart Medicine Search
 
-- Searches a medicine database
-- Exact matching
-- Fuzzy matching using SequenceMatcher
-- Handles OCR spelling mistakes
+- Brand names, with typos: `combiflem` → Combiflam
+- Brand + strength picks the right variant: `dolo 650` → Dolo 650 Tablet
+- Ingredient (generic) search: `pantoprazole` lists medicines that contain it
+- Searches the full catalogue in about 3 ms
 
----
+### 📸 Medicine Strip Scanner
 
-### 🤖 AI Fallback System
+- Upload a photo, drag and drop, or use the camera
+- Optional crop around the medicine name
+- EasyOCR reads every line; the matcher ignores packaging words, salt names and manufacturer names
+- Uses the strength printed on the strip to pick the right variant
 
-If a medicine is unavailable in the database:
+### 🤖 AI Fallback (clearly labelled)
 
-- Queries Groq LLaMA 3.3 (70B)
-- Generates structured medicine information
-- Provides:
-  - Uses
-  - Side Effects
-  - Precautions
-  - Composition (when available)
+If a medicine isn't in the catalogue:
 
----
+- The AI first confirms it's a real medicine, so text like "pain relief" never becomes a fake medicine page
+- Returns uses, side effects, precautions and composition
+- Suggests catalogue alternatives with the same ingredient
+- Results are cached in `datasets/ai_learned.json` and never written into the catalogue
 
-### 💬 AI Medical Chatbot
+### 💬 AI Medicine Assistant
 
-Ask natural language questions such as:
+Ask questions in plain language, with suggested questions to start:
 
 - What is Crocin used for?
 - Can I take Paracetamol after food?
-- What are the side effects of Augmentin?
-- Explain this medicine in simple language.
+- What are the side effects of antibiotics?
+
+### ⚖️ Compare & 🗂️ Browse
+
+- Compare up to 4 medicines side by side; the lowest price is highlighted
+- Browse 22 categories (pain & fever, heart, diabetes, skin…)
+
+### 🏥 Find Care Near You
+
+- City chips with live counts and **"Use my location"** (sorted by distance)
+- Filter by hospitals, clinics, doctors, dentists and pharmacies, or search by name
+- Map with colour-coded pins and **Directions** links
+- Specialist search via Google Maps (cardiologist, dermatologist, paediatrician…)
+- Each medicine page links to the right specialist, e.g. heart medicines → "Find a cardiologist near you"
+
+### 🛡️ Safety
+
+- Habit-forming medicines show a warning
+- AI-written content is always labelled
+- Compositions inferred from substitutes are marked "check the strip"
 
 ---
 
-### 📊 Intelligent Medicine Database
+# 📊 Accuracy
 
-- CSV-based medicine dataset
-- Fast lookups using Pandas
-- Easily expandable database
+Measured by `backend/tests/evaluate.py` on the full catalogue ([full report](backend/tests/accuracy_report.md)). "Old" is the matching logic before the backend rewrite, run on the same data.
+
+| Test | Old | New |
+|---|---|---|
+| Search: correct top result (41 queries) | 51% | **93%** |
+| Scan: correct brand identified (18 strips) | 0% | **100%** |
+| Search time per query | 2.6 s | **3 ms** |
+
+The scan test uses generated strip images with clean text. Real photos with glare and curved foil will score lower.
 
 ---
 
-# 🧠 AI Workflow
+# 🧠 How It Works
 
 ```text
-                 Medicine Image
-                       │
-                       ▼
-                 EasyOCR Engine
-                       │
-                       ▼
-            Medicine Name Extraction
-                       │
-                       ▼
-           Fuzzy Database Matching
-                       │
-             ┌─────────┴─────────┐
-             │                   │
-             ▼                   ▼
-      Medicine Found      Medicine Not Found
-             │                   │
-             ▼                   ▼
-      Database Result     Groq LLaMA 3.3
-             │                   │
-             └─────────┬─────────┘
-                       ▼
-          Structured Medicine Details
-                       ▼
-             Frontend Result Display
+            Medicine name  ─────────┐        Strip photo
+                                    │             │
+                                    │             ▼
+                                    │     EasyOCR (every line)
+                                    │             │
+                                    ▼             ▼
+                     Matcher: brand · strength · ingredient · typo
+                                    │
+                     ┌──────────────┴──────────────┐
+                     ▼                             ▼
+               Found in catalogue          Not in catalogue
+               (2.2 lakh medicines)                │
+                     │                             ▼
+                     │                  AI: is it a real medicine?
+                     │                    │                 │
+                     │                   yes                no
+                     │                    ▼                 ▼
+                     │              AI summary          "No results"
+                     │           + catalogue alternatives
+                     └──────────────┬──────────────┘
+                                    ▼
+             Medicine page → Compare · Ask AI · Find a specialist nearby
 ```
 
 ---
 
 # 🛠️ Tech Stack
 
-## Backend
-
-- Python
-- FastAPI
-- Uvicorn
-
----
-
-## Frontend
-
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Cropper.js
-
----
-
-## AI / Machine Learning
-
-- EasyOCR
-- Groq API
-- LLaMA 3.3 70B
-- OCR Pipeline
-- Fuzzy String Matching
-
----
-
-## Data Processing
-
-- Pandas
-- NumPy
+| Area | Technologies |
+|---|---|
+| Backend | Python 3.12, FastAPI, Uvicorn |
+| Frontend | HTML5, CSS3, vanilla JavaScript, Cropper.js, Leaflet |
+| AI / ML | EasyOCR (PyTorch), Groq API (`openai/gpt-oss-120b`) |
+| Matching | Custom index: exact, prefix, ingredient and fuzzy (difflib) lookup tables |
+| Data | Pandas, NumPy, OpenStreetMap (Overpass API) |
 
 ---
 
@@ -152,21 +144,31 @@ Ask natural language questions such as:
 
 ```text
 Khurakh
-│
 ├── backend
-│   ├── api.py
+│   ├── api.py                 # FastAPI app: API endpoints + serves the frontend
+│   ├── .env.example           # copy to .env and add your Groq key
 │   ├── services
-│   │      └── ocr_service.py
-│   ├── datasets
-│   │      └── FINAL_DATASET.csv
-│   └── requirements.txt
-│
+│   │   ├── matcher.py         # medicine search and strip identification
+│   │   ├── dataset.py         # loads the catalogue, maps column names
+│   │   ├── ocr_service.py     # EasyOCR: reads text lines from photos
+│   │   ├── ai.py              # Groq: medicine lookup and chat
+│   │   └── places.py          # Find care: search and distance sorting
+│   ├── tools
+│   │   ├── build_dataset.py   # builds datasets/medicines.csv.gz
+│   │   └── build_places.py    # builds datasets/places.csv from OpenStreetMap
+│   └── tests
+│       ├── test_cases.py      # search and scan test cases
+│       ├── evaluate.py        # accuracy test: old vs new
+│       └── accuracy_report.md
+├── datasets
+│   ├── medicines.csv.gz       # medicine catalogue (2,22,832 medicines)
+│   ├── places.csv             # hospitals, clinics, pharmacies (2,345 places)
+│   └── FINAL_DATASET.csv      # original catalogue (source for composition and price)
 ├── frontend
 │   ├── index.html
 │   ├── style.css
-│   ├── script.js
-│   └── assets
-│
+│   └── script.js
+├── requirements.txt
 └── README.md
 ```
 
@@ -194,160 +196,157 @@ Khurakh
 
 ## 💬 AI Chatbot
 
-
 <img width="1918" height="927" alt="image" src="https://github.com/user-attachments/assets/ca779ba3-405b-4d6f-8cac-251ae30f0ca2" />
 <img width="1912" height="693" alt="image" src="https://github.com/user-attachments/assets/cff6e93d-b038-4859-b301-ab04392f8450" />
 
+---
 
 # ⚙️ Installation
 
-## 1️⃣ Clone Repository
+You need **Python 3.12**. EasyOCR needs PyTorch, which has no build for newer Python versions yet.
+
+## 1️⃣ Clone the repository
 
 ```bash
 git clone https://github.com/Akshit172005/Khurakh.git
-```
-
----
-
-## 2️⃣ Navigate to Project
-
-```bash
 cd Khurakh
 ```
 
----
+## 2️⃣ Create and activate a virtual environment
 
-## 3️⃣ Create Virtual Environment
+### Windows (PowerShell)
 
-```bash
-python -m venv venv
-```
-
----
-
-## 4️⃣ Activate Virtual Environment
-
-### Windows
-
-```bash
-venv\Scripts\activate
+```powershell
+py -3.12 -m venv venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\venv\Scripts\Activate.ps1
 ```
 
 ### Linux / macOS
 
 ```bash
+python3.12 -m venv venv
 source venv/bin/activate
 ```
 
----
-
-## 5️⃣ Install Dependencies
+## 3️⃣ Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
+This downloads PyTorch (about 1 GB), so it takes a few minutes.
 
-## 6️⃣ Start Backend
+## 4️⃣ Add your Groq API key
+
+Copy the example settings file:
+
+```bash
+# Windows
+copy backend\.env.example backend\.env
+# Linux / macOS
+cp backend/.env.example backend/.env
+```
+
+Then open `backend/.env` and replace `your_groq_key_here` with a free key from [console.groq.com/keys](https://console.groq.com/keys).
+
+`backend/.env` is git-ignored, so your key is never committed. Search, scan and Find care work without a key; only the AI features need it.
+
+## 5️⃣ Start the app
 
 ```bash
 cd backend
 python -m uvicorn api:app --reload
 ```
 
-Backend runs at
+Wait for `Application startup complete` (about 15 seconds while it loads 2.2 lakh medicines and the OCR model), then open:
 
 ```
 http://127.0.0.1:8000
 ```
 
+The backend serves both the website and the API, so there's no separate frontend server. The first scan downloads EasyOCR's model files, so it's slower than later scans.
+
 ---
 
-## 7️⃣ Start Frontend
+# 🔗 Sharing With a Friend (No Deployment)
 
-Open
+1. Keep the backend running.
+2. In VS Code, open the **Ports** tab → **Forward a Port** → `8000` (sign in with GitHub when asked).
+3. Right-click the port → **Port Visibility** → **Public**.
+4. Right-click → **Copy Local Address** and send the link.
 
-```
-frontend/index.html
-```
-
-using **Live Server** in VS Code or any local web server.
+The link only works while your computer and the backend are running. Everyone using it uses your Groq key, so stop forwarding when you're done.
 
 ---
 
 # 🔌 API Endpoints
 
-## Search Medicine
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Status, number of medicines, AI model |
+| GET | `/search?query=dolo 650` | Search by brand, strength, ingredient or typo; AI fallback if not found |
+| POST | `/upload` | Scan a strip photo (multipart form field `file`, image up to 10 MB) |
+| GET | `/classes` | Medicine categories with counts |
+| GET | `/class?name=CARDIAC` | Medicines in a category |
+| GET | `/cities` | Cities available in Find care, with counts |
+| GET | `/places?city=Noida&category=hospital` | Places, filtered by `city`, `category`, `speciality` and `q`; pass `lat` and `lon` to sort by distance |
+| POST | `/chat` | Ask the assistant: `{"message": "What is Crocin used for?"}` |
 
-```
-GET /search
+Interactive API docs: `http://127.0.0.1:8000/docs`
+
+---
+
+# 🗃️ Data
+
+| Dataset | Source | Notes |
+|---|---|---|
+| `medicines.csv.gz` | [All India Drug Bank](https://www.kaggle.com/datasets/ankushpoddar/all-india-drug-bank-database) (Kaggle) + `FINAL_DATASET.csv` | 2,22,832 medicines with uses, side effects, substitutes and categories. Composition for 61.6% (most of it inferred from substitutes, which share ingredients). Price for about 6,000. |
+| `places.csv` | [OpenStreetMap](https://www.openstreetmap.org/copyright) via the Overpass API | 2,345 named places. Cities assigned using OpenStreetMap boundaries. © OpenStreetMap contributors, ODbL. |
+
+Map tiles © Esri. AI responses by Groq.
+
+### Rebuild the data (optional)
+
+From the `backend` folder, with the venv active:
+
+```bash
+# Medicine catalogue: pass the CSV downloaded from the Kaggle dataset above
+python tools/build_dataset.py "path/to/all_medicine databased.csv"
+
+# Places: fetches fresh data from OpenStreetMap
+python tools/build_places.py
 ```
 
-Example
+### Run the accuracy test
 
-```
-/search?query=paracetamol
+```bash
+python tests/evaluate.py
 ```
 
 ---
 
-## Scan Medicine
+# ⚠️ Known Limitations
 
-```
-POST /upload
-```
-
-Upload an image using multipart/form-data.
-
----
-
-## AI Chatbot
-
-```
-POST /chat
-```
-
-Example Request
-
-```json
-{
-  "message": "What is Crocin used for?"
-}
-```
-
----
-
-# 🌟 Highlights
-
-✅ OCR-based medicine recognition
-
-✅ AI-powered medicine explanation
-
-✅ Intelligent fuzzy matching
-
-✅ FastAPI backend
-
-✅ Lightweight architecture
-
-✅ Modern responsive UI
-
-✅ Real-time AI chatbot
+- About 38% of medicines have no composition, so an ingredient search won't list them.
+- Most compositions are inferred from substitutes, not listed directly. The app tells users to check the strip.
+- Prices are known for only about 6,000 medicines.
+- Not every place in Find care has full details, and individual doctors are sparsely listed. Specialists link out to Google Maps instead.
+- Scan accuracy on real photos (glare, curved foil, blur) hasn't been measured yet.
 
 ---
 
 # 🚀 Future Improvements
 
-- 📱 Mobile Application
-- 📦 Barcode Scanner
-- 🎙 Voice Search
-- 📑 Prescription Scanner
-- 🏥 Nearby Pharmacy Locator
-- ❤️ Save Favorite Medicines
-- 🔐 User Authentication
-- 🌙 Dark Mode
-- ☁ Cloud Database
-- 🌍 Multi-language Support
+- 📊 Measure scan accuracy on real strip photos
+- 🗄️ PostgreSQL for user data (accounts, saved medicines, scan history)
+- 💰 Prices and verified compositions for the full catalogue
+- 🌆 More cities in Find care
+- 📦 Barcode scanner
+- 📑 Prescription scanner
+- 🎙 Voice search
+- 🌍 Multi-language support (Hindi first)
+- 📱 Mobile app
 
 ---
 
@@ -381,4 +380,4 @@ It helps others discover the project and motivates further development.
 
 Khurakh is developed for **educational and informational purposes only**.
 
-The information provided by the application should **not** be considered professional medical advice. Always consult a qualified healthcare professional before taking or changing any medication.
+The information provided by the application, including AI-generated summaries, should **not** be considered professional medical advice. Always consult a qualified doctor or pharmacist before taking, stopping or changing any medication. In an emergency, call **112**.
