@@ -7,7 +7,7 @@
 const API = "http://127.0.0.1:8000";
 const MAX_COMPARE = 4;
 
-const POPULAR = ["Crocin", "Paracetamol", "Azithral 500", "Augmentin 625", "Allegra"];
+const POPULAR = ["Dolo 650", "Crocin", "Pan 40", "Azithral 500", "Combiflam"];
 
 const CATEGORY_INFO = {
     "PAIN ANALGESICS": { label: "Pain & fever", emoji: "🤕" },
@@ -211,7 +211,7 @@ async function runSearch(query) {
         }
         remember(query);
         const all = data.results || [];
-        const failed = all.length && all.every((r) => r.source === "error");
+        const failed = data.ai_unavailable || (all.length && all.every((r) => r.source === "error"));
         setResults(key, all.filter((r) => r && r.source !== "error"));
         renderResults(query, failed ? "ai-down" : "");
     } catch (err) {
@@ -370,12 +370,15 @@ function renderDetail() {
                 <button type="button" class="btn ${added ? "btn-added" : "btn-outline"}" data-action="toggle-current">${added ? "✓ In compare" : "+ Add to compare"}</button>
                 <a class="btn btn-soft" href="#/ask/${encodeURIComponent(askQ)}">✦ Ask AI about this</a>
             </div>
+            ${med.habit_forming ? `<div class="note"><span>⚠️</span><span><b>Habit forming.</b> Take only as prescribed and don’t stop suddenly without your doctor’s advice.</span></div>` : ""}
             ${isAI ? `<div class="note note-ai"><span>✦</span><span>This medicine isn’t in our catalogue, so this summary was written by AI. It may be incomplete or wrong. Please confirm with a pharmacist.</span></div>` : ""}
         </div>
 
         <div class="info-grid">
             ${infoBlock("🎯", "Used for", text(med.uses, "Not listed"))}
-            ${infoBlock("🧪", "Composition", has(med.composition) ? `<p>${esc(clean(med.composition))}</p>` : `<p class="muted">Not listed</p>`)}
+            ${infoBlock("🧪", "Composition", has(med.composition)
+                ? `<p>${esc(clean(med.composition))}</p>${med.composition_inferred ? `<p class="muted small">Matched from its substitutes. Check the strip to confirm the strength.</p>` : ""}`
+                : `<p class="muted">Not listed</p>`)}
             ${infoBlock("⚠️", "Side effects", text(med.side_effects, "Not listed"))}
             ${infoBlock("🛡️", "Precautions", text(med.precautions, "Ask your doctor or pharmacist"))}
             ${infoBlock("🔄", "Alternatives", alts.length
@@ -552,8 +555,9 @@ async function runScan() {
             return;
         }
         setScanStep("adjust");
-        scanError("We couldn’t read a medicine name.",
-            " Try cropping closer to the name, use better lighting, or search by name instead.");
+        const read = data.read_text ? ` We read: “${data.read_text.slice(0, 120)}”.` : "";
+        scanError(data.message || "We couldn’t read a medicine name.",
+            `${read} Try cropping closer to the name, use better lighting, or search by name instead.`);
     } catch (err) {
         console.error(err);
         setScanStep("adjust");

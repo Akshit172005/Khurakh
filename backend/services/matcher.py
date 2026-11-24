@@ -1,0 +1,275 @@
+"""Medicine matching for Khurakh.
+
+Matches a typed query or OCR text against the catalogue in tiers:
+
+  100  exact product name             "azithral 500 tablet"
+   90  exact brand (base name)        "azithral"
+   85  product name starts with query "azithral 5"
+   70  ingredient (generic) name      "azithromycin"
+50-70  brand with a typo              "azitral"  -> azithral
+   60  ingredient with a typo         "azithromicin"
+
+Within a tier, results that contain the strength from the query
+(e.g. "500") come first, then tablets, then medicines still on sale.
+"""
+
+import heapq
+import re
+from bisect import bisect_left
+from difflib import SequenceMatcher, get_close_matches
+
+import pandas as pd
+
+# Words printed on packaging that never identify a medicine. If they are
+# not skipped they get fuzzy-matched to unrelated brands.
+PACKAGING_WORDS = {
+    "tablet", "tablets", "tab", "tabs", "tabletas", "capsule", "capsules", "cap",
+    "syrup", "suspension", "oral", "injection", "drops", "drop", "cream",
+    "ointment", "gel", "solution", "lotion", "powder", "sachet", "inhaler",
+    "film", "coated", "dispersible", "chewable", "sustained", "release",
+    "strip", "strips", "pack", "each", "contains", "dosage", "store", "keep",
+    "children", "reach", "schedule", "drug", "prescription", "only", "warning",
+    "manufactured", "marketed", "batch", "expiry", "date", "price", "inclusive",
+    "taxes", "pharma", "pharmaceuticals", "pharmaceutical", "limited", "ltd",
+    "pvt", "india", "laboratories", "labs", "healthcare", "industries", "and",
+    "with", "for", "the", "use", "mrp", "exp", "mfg", "rs",
+    # Units and pharmacopoeia marks
+    "mg", "mcg", "ml", "gm", "ip", "bp", "usp",
+    # Salt forms that follow an ingredient name
+    "hydrochloride", "hcl", "maleate", "potassium", "sodium", "clavulanate",
+    "trihydrate", "dihydrate", "anhydrous", "sulphate", "sulfate", "citrate",
+    "phosphate", "acetate", "besylate", "besilate", "calcium", "magnesium",
+}
+
+NUMBER_RE = re.compile(r"\b\d+(?:\.\d+)?\b")
+
+
+def parse_ingredients(text):
+    """'Amoxycillin (500mg) , Clavulanic Acid (125mg)' -> ['amoxycillin', 'clavulanic acid'].
+    Also handles 'Paracetamol 500mg + Caffeine 30mg' style text."""
+    text = re.sub(r"\([^)]*\)", " ", str(text or ""))
+    found = []
+    for part in re.split(r"[,+/;]| and ", text, flags=re.IGNORECASE):
+        words = [w for w in normalize(part).split()
+                 if re.search(r"[a-z]", w) and not re.fullmatch(r"[\d.%]+[a-z/]{0,4}", w)
+                 and w not in ("mg", "mcg", "ml", "gm", "w", "v", "iu", "not", "available", "na")]
+        name = " ".join(words).strip()
+        if len(name) >= 3:
+            found.append(name)
+    return found
+
+
+def normalize(text):
+    text = str(text or "").lower()
+    text = re.sub(r"[^a-z0-9.%\s-]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def split_query(text):
+    """Return (words, numbers) from a query, dropping packaging words."""
+    norm = normalize(text)
+    numbers = [n.rstrip(".") for n in NUMBER_RE.findall(norm)]
+    words = []
+    for token in re.split(r"[\s]+", norm):
+        token = token.strip(".-")
+        if not token or token in PACKAGING_WORDS:
+            continue
+        if re.fullmatch(r"[\d.%]+(mg|mcg|ml|gm|g)?", token):
+            continue
+        words.append(token)
+    return words, numbers
+
+
+class MedicineIndex:
+    def __init__(self, df):
+        self.df = df.reset_index(drop=True)
+        names = self.df["name"].astype(str)
+        self.name_n = names.map(normalize).tolist()
+
+        base = self.df.get("base_name", pd.Series([""] * len(self.df))).astype(str).map(normalize)
+        # Rows without a base name use the first word of the product name.
+        self.base = [b if b and b != "not available" else (n.split(" ")[0] if n else "")
+                     for b, n in zip(base, self.name_n)]
+
+        self.ingredients = []
+        for comp, comp2 in zip(self.df.get("composition", ""), self.df.get("composition2", "")):
+            self.ingredients.append(parse_ingredients(f"{comp} , {comp2}"))
+
+        self.discontinued = (self.df.get("Is_discontinued", "").astype(str).str.lower() == "true").tolist()
+
+        # Lookup tables so search stays fast on 2.5 lakh+ rows.
+        self.by_name = {}
+        for i, n in enumerate(self.name_n):
+            self.by_name.setdefault(n, []).append(i)
+        self.sorted_names = sorted((n, i) for i, n in enumerate(self.name_n))
+        self.sorted_keys = [n for n, _ in self.sorted_names]
+
+        self.by_base = {}
+        for i, b in enumerate(self.base):
+            if b:
+                self.by_base.setdefault(b, []).append(i)
+        self.by_ingredient = {}
+        for i, ings in enumerate(self.ingredients):
+            for ing in ings:
+                self.by_ingredient.setdefault(ing, []).append(i)
+        self.base_list = list(self.by_base)
+        self.ingredient_list = list(self.by_ingredient)
+
+        # Typo matching only compares words with the same first letter.
+        self.base_buckets = {}
+        for b in self.base_list:
+            self.base_buckets.setdefault(b[0], []).append(b)
+        self.ingredient_buckets = {}
+        for ing in self.ingredient_list:
+            self.ingredient_buckets.setdefault(ing[0], []).append(ing)
+
+        # Manufacturer words (e.g. "cipla", "torrent") are never brands.
+        maker_words = set()
+        for maker in self.df.get("manufacturer", pd.Series(dtype=str)).astype(str):
+            for w in normalize(maker).split():
+                if len(w) >= 4:
+                    maker_words.add(w)
+        self.stopwords = PACKAGING_WORDS | (maker_words - set(self.by_base))
+
+    # ---------- ranking helpers ----------
+    def _tiebreak(self, i, numbers):
+        bonus = 0.0
+        tokens = self.name_n[i].split()
+        for num in numbers:
+            if any(t == num or (t.startswith(num) and not t[len(num):len(num) + 1].isdigit()) for t in tokens):
+                bonus += 5
+        if "tablet" in tokens:
+            bonus += 1
+        if not self.discontinued[i]:
+            bonus += 1
+        if len(self.ingredients[i]) == 1:
+            bonus += 0.5
+        return bonus - len(self.name_n[i]) * 0.001
+
+    def _rank(self, scores, numbers, limit):
+        ranked = heapq.nlargest(limit, scores.items(), key=lambda kv: kv[1] + self._tiebreak(kv[0], numbers))
+        return [(i, s) for i, s in ranked]
+
+    def _prefix_rows(self, prefix, cap=300):
+        rows = []
+        pos = bisect_left(self.sorted_keys, prefix)
+        while pos < len(self.sorted_keys) and self.sorted_keys[pos].startswith(prefix) and len(rows) < cap:
+            rows.append(self.sorted_names[pos][1])
+            pos += 1
+        return rows
+
+    @staticmethod
+    def _close(word, buckets, n, cutoff):
+        if not word:
+            return []
+        pool = [w for w in buckets.get(word[0], []) if abs(len(w) - len(word)) <= 3]
+        return get_close_matches(word, pool, n=n, cutoff=cutoff)
+
+    # ---------- public API ----------
+    def search(self, query, limit=10):
+        """Return [(row_index, score)] for a typed query, best first."""
+        words, numbers = split_query(query)
+        if not words:
+            return []
+        phrase = " ".join(words)
+        full = normalize(query)
+        scores = {}
+
+        def add(rows, score):
+            for i in rows:
+                if score > scores.get(i, 0):
+                    scores[i] = score
+
+        add(self.by_name.get(full, []), 100)
+        for candidate in (phrase, words[0]):
+            add(self.by_base.get(candidate, []), 90)
+        if len(phrase) >= 3:
+            add(self._prefix_rows(phrase), 85)
+
+        # Ingredient (generic) names, e.g. "paracetamol", "clavulanic acid".
+        for ing in self.ingredient_list:
+            if ing == phrase or ing.startswith(phrase + " ") or (len(phrase) >= 5 and ing.startswith(phrase)):
+                add(self.by_ingredient[ing], 70)
+
+        if not scores:
+            # Typos: compare against brand names, then ingredient names.
+            for b in self._close(words[0], self.base_buckets, 3, 0.75):
+                ratio = SequenceMatcher(None, words[0], b).ratio()
+                add(self.by_base[b], 50 + ratio * 20)
+            for ing in self._close(phrase, self.ingredient_buckets, 2, 0.85):
+                add(self.by_ingredient[ing], 60)
+
+        return self._rank(scores, numbers, limit)
+
+    def identify(self, lines):
+        """Identify a medicine from OCR text lines of a strip.
+
+        Returns a dict:
+          row        best catalogue row index, or None
+          confidence 0-1
+          brand_word the word most likely to be the brand (for AI lookup)
+          generic    an ingredient name seen on the strip, if any
+        """
+        text = " ".join(lines)
+        numbers = [n.rstrip(".") for n in NUMBER_RE.findall(normalize(text))]
+
+        candidates, generic = [], None
+        for line_no, line in enumerate(lines):
+            for word in normalize(line).split():
+                word = word.strip(".-")
+                if len(word) < 3 or word in self.stopwords or not re.search(r"[a-z]", word):
+                    continue
+                if re.fullmatch(r"[\d.%]+[a-z]{0,3}", word):
+                    continue
+                if word in self.by_ingredient or self._close(word, self.ingredient_buckets, 1, 0.9):
+                    generic = generic or word
+                    continue
+                candidates.append((line_no, word))
+
+        best = None  # (score, base, word)
+        for order, (line_no, word) in enumerate(candidates):
+            position_penalty = line_no * 2 + order * 0.5
+            if word in self.by_base:
+                score = 90 - position_penalty
+                base = word
+            else:
+                close = self._close(word, self.base_buckets, 1, 0.82)
+                if not close:
+                    continue
+                base = close[0]
+                score = 50 + SequenceMatcher(None, word, base).ratio() * 30 - position_penalty
+            if best is None or score > best[0]:
+                best = (score, base, word)
+
+        brand_word = best[2] if best else (candidates[0][1] if candidates else None)
+        if not best:
+            return {"row": None, "confidence": 0.0, "brand_word": brand_word, "generic": generic}
+
+        rows = self.by_base[best[1]]
+        row = max(rows, key=lambda i: self._tiebreak(i, numbers))
+        return {
+            "row": row,
+            "confidence": round(min(best[0], 90) / 90, 2),
+            "brand_word": brand_word,
+            "generic": generic,
+        }
+
+    def same_ingredient(self, ingredient, limit=3, exclude=None):
+        """Catalogue medicines containing an ingredient (for alternatives)."""
+        ingredient = normalize(ingredient)
+        key = ingredient if ingredient in self.by_ingredient else next(
+            iter(self._close(ingredient, self.ingredient_buckets, 1, 0.85)), None)
+        if not key:
+            return []
+        rows = heapq.nsmallest(limit + 5, self.by_ingredient[key],
+                               key=lambda i: (self.discontinued[i], len(self.ingredients[i]),
+                                              "tablet" not in self.name_n[i], len(self.name_n[i])))
+        names = []
+        for i in rows:
+            name = str(self.df.at[i, "name"])
+            if exclude and normalize(name) == normalize(exclude):
+                continue
+            names.append(name.title())
+            if len(names) >= limit:
+                break
+        return names
