@@ -14,8 +14,20 @@ import numpy as np
 # -------------------------------
 from openai import OpenAI
 
+# Load secrets from backend/.env (kept out of git) so the key never lives in code.
+_ENV_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+if os.path.exists(_ENV_FILE):
+    with open(_ENV_FILE, encoding="utf-8") as _f:
+        for _line in _f:
+            _line = _line.strip()
+            if _line and not _line.startswith("#") and "=" in _line:
+                _name, _value = _line.split("=", 1)
+                os.environ[_name.strip()] = _value.strip().strip('"').strip("'")
+
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
+
 client = OpenAI(
-    api_key=os.environ.get("GROQ_API_KEY"), # 🔥 REPLACE WITH YOUR GROQ API KEY BEFORE SUBMISSION
+    api_key=os.environ.get("GROQ_API_KEY"),
     base_url="https://api.groq.com/openai/v1"
 )
 
@@ -112,7 +124,7 @@ def search(query: str):
     print("🚀 USING AI FALLBACK FOR SEARCH")
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=GROQ_MODEL,
             messages=[
                 {
                     "role": "system",
@@ -226,6 +238,17 @@ from services.ocr_service import extract_text
 # -------------------------------
 from services.ocr_service import extract_text
 
+# Packaging words printed on strips. If they are not skipped, they get
+# fuzzy-matched to unrelated medicines (e.g. "tablets" -> "at tablet").
+OCR_STOPWORDS = {
+    "tablet", "tablets", "tabletas", "capsule", "capsules", "syrup", "suspension",
+    "injection", "drops", "cream", "ointment", "gel", "solution", "film", "coated",
+    "strip", "strips", "pack", "each", "contains", "dosage", "store", "keep",
+    "children", "reach", "schedule", "drug", "prescription", "only", "warning",
+    "manufactured", "marketed", "batch", "expiry", "date", "price", "inclusive",
+    "taxes", "pharma", "pharmaceuticals", "limited", "india",
+}
+
 @app.post("/upload")
 async def upload_image(file: UploadFile = File(...)):
     
@@ -252,7 +275,7 @@ async def upload_image(file: UploadFile = File(...)):
             continue
         if word.isdigit():
             continue
-        if word.lower() in ["tablet", "tabletas", "mg", "ml", "capsule", "strip"]:
+        if word.lower() in OCR_STOPWORDS:
             continue
         keywords.append(word.lower())
 
@@ -297,7 +320,7 @@ async def upload_image(file: UploadFile = File(...)):
     
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=GROQ_MODEL,
             messages=[
                 {
                     "role": "system",
@@ -406,7 +429,7 @@ class ChatRequest(BaseModel):
 async def chat(req: ChatRequest):
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=GROQ_MODEL,
             messages=[
                 {
                     "role": "system",

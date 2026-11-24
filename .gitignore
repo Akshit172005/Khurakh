@@ -4,3 +4,6 @@ api key
 ambitionbox_companies.csv
 next_data_dump.json
 notes
+# Local secrets
+.env
+backend/.env

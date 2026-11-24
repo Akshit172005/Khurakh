@@ -1,468 +1,722 @@
-const API = "http://127.0.0.1:8000";
+/* =========================================================
+   Khurakh frontend
+   Hash routes: #/  #/search/<q>  #/category/<name>  #/medicine
+                #/scan  #/ask[/<question>]  #/compare  #/browse  #/about
+   ========================================================= */
 
-let compareList = [];
-let currentResults = [];
-let currentQuery = "";
-let cropper;
-let cameraStream = null;
+const API = "http://127.0.0.1:8000";
+const MAX_COMPARE = 4;
+
+const POPULAR = ["Crocin", "Paracetamol", "Azithral 500", "Augmentin 625", "Allegra"];
+
+const CATEGORY_INFO = {
+    "PAIN ANALGESICS": { label: "Pain & fever", emoji: "🤕" },
+    "ANTI INFECTIVES": { label: "Infections", emoji: "🦠" },
+    "RESPIRATORY": { label: "Cough, cold & breathing", emoji: "🫁" },
+    "CARDIAC": { label: "Heart & blood pressure", emoji: "❤️" },
+    "NEURO CNS": { label: "Brain & nerves", emoji: "🧠" },
+    "GASTRO INTESTINAL": { label: "Stomach & digestion", emoji: "🍽️" },
+    "DERMA": { label: "Skin care", emoji: "🧴" },
+    "OPHTHAL": { label: "Eye care", emoji: "👁️" },
+    "VITAMINS MINERALS NUTRIENTS": { label: "Vitamins & supplements", emoji: "💊" },
+    "ANTI DIABETIC": { label: "Diabetes", emoji: "🩸" },
+    "UROLOGY": { label: "Kidney & urinary", emoji: "💧" },
+    "ANTI NEOPLASTICS": { label: "Cancer care", emoji: "🎗️" },
+    "BLOOD RELATED": { label: "Blood related", emoji: "🩸" },
+    "GYNAECOLOGICAL": { label: "Women's health", emoji: "🌸" },
+    "HORMONES": { label: "Hormones & thyroid", emoji: "⚖️" },
+    "SEX STIMULANTS REJUVENATORS": { label: "Sexual wellness", emoji: "💞" },
+    "ANTI MALARIALS": { label: "Malaria", emoji: "🦟" },
+    "OTOLOGICALS": { label: "Ear care", emoji: "👂" },
+    "OPHTHAL OTOLOGICALS": { label: "Eye & ear care", emoji: "👀" },
+    "VACCINES": { label: "Vaccines", emoji: "💉" },
+    "STOMATOLOGICALS": { label: "Mouth & dental", emoji: "🦷" },
+    "OTHERS": { label: "Others", emoji: "📦" },
+};
+
+const HOME_CONCERNS = [
+    "PAIN ANALGESICS", "ANTI INFECTIVES", "RESPIRATORY", "GASTRO INTESTINAL", "CARDIAC",
+    "ANTI DIABETIC", "DERMA", "VITAMINS MINERALS NUTRIENTS", "NEURO CNS", "OPHTHAL",
+];
+
+/* ---------------- state ---------------- */
+const state = {
+    results: [],
+    resultsKey: "",
+    cache: new Map(),
+    compare: load("khurakh.compare", [], sessionStorage),
+    current: load("khurakh.current", null, sessionStorage),
+    categories: null,
+    chatBusy: false,
+    cropper: null,
+    stream: null,
+    scanFile: null,
+};
+
+/* ---------------- helpers ---------------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+function load(key, fallback, store = localStorage) {
+    try { return JSON.parse(store.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+function save(key, value, store = localStorage) {
+    try { store.setItem(key, JSON.stringify(value)); } catch { /* storage full or blocked */ }
+}
 
 function esc(value) {
     return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-function cleanText(value) {
-    return String(value || "")
-        .split(",")
-        .map((part) => part.trim())
-        .filter(Boolean)
+const EMPTY = new Set(["", "n/a", "na", "nan", "none", "not available", "ai generated", "ai error"]);
+function clean(value) {
+    return String(value ?? "")
+        .split(",").map((p) => p.trim()).filter((p) => !EMPTY.has(p.toLowerCase()))
         .join(", ");
 }
+function has(value) { return clean(value) !== ""; }
 
 function money(price) {
     if (price === undefined || price === null || price === "" || price === "N/A") return "";
-    const amount = Number(price);
-    if (Number.isNaN(amount)) return "";
-    return "₹" + amount.toFixed(2);
+    const n = Number(price);
+    return Number.isFinite(n) && n > 0 ? "₹" + n.toFixed(2) : "";
 }
 
-function titleCase(value) {
-    return String(value || "").toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
+function titleCase(s) { return String(s || "").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()); }
+function catInfo(name) {
+    return CATEGORY_INFO[String(name).toUpperCase()] || { label: titleCase(name), emoji: "💊" };
+}
+function alternatives(med) {
+    return (med.alternatives || []).map((a) => String(a).trim()).filter((a) => a && !EMPTY.has(a.toLowerCase()));
 }
 
-function showPage(id) {
-    document.querySelectorAll("[data-page]").forEach((section) => {
-        section.hidden = section.id !== id;
-    });
-    const intro = document.getElementById("finder-head");
-    if (intro) intro.hidden = id !== "page-home";
+/* Light markdown for AI text: **bold**, headings, bullet and numbered lists. */
+function md(text) {
+    const lines = esc(text).split(/\r?\n/);
+    let html = "", list = null;
+    const close = () => { if (list) { html += `</${list}>`; list = null; } };
+    for (const raw of lines) {
+        const line = raw.trim().replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        if (!line) { close(); continue; }
+        let m;
+        if ((m = line.match(/^#{1,6}\s+(.*)/))) { close(); html += `<h4>${m[1]}</h4>`; }
+        else if ((m = line.match(/^[-*•]\s+(.*)/))) { if (list !== "ul") { close(); html += "<ul>"; list = "ul"; } html += `<li>${m[1]}</li>`; }
+        else if ((m = line.match(/^\d+[.)]\s+(.*)/))) { if (list !== "ol") { close(); html += "<ol>"; list = "ol"; } html += `<li>${m[1]}</li>`; }
+        else { close(); html += `<p>${line}</p>`; }
+    }
+    close();
+    return html;
+}
+
+let toastTimer;
+function toast(message) {
+    const el = $("[data-toast]");
+    el.textContent = message;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+}
+
+async function api(path, options) {
+    const res = await fetch(API + path, options);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+}
+
+const ICON = {
+    search: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+    clock: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+};
+
+/* ---------------- router ---------------- */
+function go(hash) {
+    if (location.hash === hash) route(); else location.hash = hash;
+}
+
+function parseHash() {
+    const raw = location.hash.replace(/^#\/?/, "");
+    const [page, ...rest] = raw.split("/");
+    return { page: page || "home", arg: rest.length ? decodeURIComponent(rest.join("/")) : "" };
+}
+
+function showPage(name) {
+    $$("[data-page]").forEach((s) => { s.hidden = s.dataset.page !== name; });
+    $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === name));
+    $(".header-search").hidden = name === "home";
+    if (name !== "results") $$("[data-search-form] input").forEach((i) => { i.value = ""; });
+    if (name !== "scan") stopCamera();
+    updateTray(name);
     window.scrollTo(0, 0);
 }
 
-function setLoading(on) {
-    document.getElementById("loader").hidden = !on;
-}
-
-function showHome() {
-    const input = document.getElementById("search-input");
-    if (input) input.value = "";
-    showPage("page-home");
-}
-
-function focusSearch() {
-    const input = document.getElementById("search-input");
-    input.focus();
-    input.select();
-}
-
-function showConditions() {
-    showPage("page-home");
-    document.getElementById("conditions").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function showUpload() {
-    showPage("page-upload");
-}
-
-function showProfile() {
-    showPage("page-profile");
-}
-
-function showChat() {
-    showPage("page-chat");
-}
-
-function usableResults(results) {
-    return (results || []).filter((item) => item && item.source !== "error");
-}
-
-async function searchMedicine(preset) {
-    const input = document.getElementById("search-input");
-    const query = String(preset || input.value || "").trim();
-    if (!query) {
-        focusSearch();
-        return;
+function route() {
+    const { page, arg } = parseHash();
+    switch (page) {
+        case "search": return arg ? runSearch(arg) : go("#/");
+        case "category": return arg ? runCategory(arg) : go("#/browse");
+        case "medicine": return renderDetail();
+        case "scan": showPage("scan"); return resetScan();
+        case "ask": showPage("ask"); if (arg) askQuestion(arg, true); return $("[data-chat-form] input").focus();
+        case "compare": showPage("compare"); return renderCompare();
+        case "browse": showPage("browse"); return renderCategories();
+        case "about": return showPage("about");
+        default: showPage("home"); return renderHome();
     }
+}
 
-    input.value = query;
-    currentQuery = query;
-    showPage("page-results");
-    document.getElementById("results-crumbs").innerHTML =
-        `<button type="button" onclick="showHome()">Home</button> <span>›</span> Search: ${esc(query)}`;
-    document.getElementById("results-title").textContent = `Search Results for "${query}"`;
-    document.getElementById("results-count").textContent = "";
-    document.getElementById("results-list").innerHTML = "";
-    setLoading(true);
+/* ---------------- home ---------------- */
+function renderHome() {
+    const recent = load("khurakh.recent", []);
+    $("[data-chips-label]").textContent = recent.length ? "Recent:" : "Popular:";
+    const items = recent.length ? recent : POPULAR;
+    $("[data-quick-chips]").innerHTML = items.map((q) =>
+        `<button type="button" class="chip" data-search="${esc(q)}">${recent.length ? ICON.clock : ""}${esc(q)}</button>`
+    ).join("");
 
+    $("[data-concerns]").innerHTML = HOME_CONCERNS.map((key) => {
+        const info = catInfo(key);
+        return `<a class="concern" href="#/category/${encodeURIComponent(key)}">
+            <span class="concern-emoji" aria-hidden="true">${info.emoji}</span>${esc(info.label)}</a>`;
+    }).join("");
+}
+
+function remember(query) {
+    const recent = load("khurakh.recent", []).filter((q) => q.toLowerCase() !== query.toLowerCase());
+    recent.unshift(query);
+    save("khurakh.recent", recent.slice(0, 6));
+}
+
+/* ---------------- search & results ---------------- */
+function skeletons(n = 3) {
+    return Array.from({ length: n }, () => `
+        <div class="skeleton"><div class="sk" style="width:35%;height:16px"></div>
+        <div class="sk" style="width:80%"></div><div class="sk" style="width:60%"></div></div>`).join("");
+}
+
+async function runSearch(query) {
+    showPage("results");
+    $$("[data-search-form] input").forEach((i) => { i.value = query; });
+    $("[data-results-title]").textContent = `Results for “${query}”`;
+    $("[data-results-sub]").textContent = "Searching…";
+    $("[data-results]").innerHTML = skeletons();
+
+    const key = "s:" + query.toLowerCase();
     try {
-        const response = await fetch(`${API}/search?query=${encodeURIComponent(query)}`);
-        const data = await response.json();
-        currentResults = usableResults(data.results);
-        renderResults();
-    } catch (error) {
-        console.error(error);
-        currentResults = [];
-        document.getElementById("results-list").innerHTML =
-            `<div class="empty-note">Could not reach the medicine server.</div>`;
-    } finally {
-        setLoading(false);
+        let data = state.cache.get(key);
+        if (!data) {
+            data = await api(`/search?query=${encodeURIComponent(query)}`);
+            state.cache.set(key, data);
+        }
+        remember(query);
+        const all = data.results || [];
+        const failed = all.length && all.every((r) => r.source === "error");
+        setResults(key, all.filter((r) => r && r.source !== "error"));
+        renderResults(query, failed ? "ai-down" : "");
+    } catch (err) {
+        console.error(err);
+        renderState($("[data-results]"), "server");
+        $("[data-results-sub]").textContent = "";
     }
 }
 
-function renderResults() {
-    const count = currentResults.length;
-    document.getElementById("results-count").textContent =
-        count === 1 ? "1 result" : `${count} results`;
+async function runCategory(name) {
+    const info = catInfo(name);
+    showPage("results");
+    $$("[data-search-form] input").forEach((i) => { i.value = ""; });
+    $("[data-results-title]").textContent = `${info.emoji} ${info.label}`;
+    $("[data-results-sub]").textContent = "Loading…";
+    $("[data-results]").innerHTML = skeletons();
 
-    const list = document.getElementById("results-list");
-    if (!count) {
-        list.innerHTML = `<div class="empty-note">No medicines found for "${esc(currentQuery)}".</div>`;
+    const key = "c:" + name.toLowerCase();
+    try {
+        let data = state.cache.get(key);
+        if (!data) {
+            data = await api(`/class?name=${encodeURIComponent(name)}`);
+            state.cache.set(key, data);
+        }
+        setResults(key, (data.results || []).filter((r) => r && r.source !== "error"));
+        renderResults(info.label, "", true);
+    } catch (err) {
+        console.error(err);
+        renderState($("[data-results]"), "server");
+        $("[data-results-sub]").textContent = "";
+    }
+}
+
+function setResults(key, list) {
+    state.resultsKey = key;
+    state.results = list;
+}
+
+function renderResults(query, problem = "", isCategory = false) {
+    const list = state.results;
+    const box = $("[data-results]");
+    const n = list.length;
+
+    if (!n) {
+        $("[data-results-sub]").textContent = "";
+        renderState(box, problem || "empty", query);
         return;
     }
-
-    list.innerHTML = currentResults.map((med, index) => resultCard(med, index)).join("");
+    $("[data-results-sub]").textContent = isCategory
+        ? `Showing ${n} medicine${n === 1 ? "" : "s"} in this category`
+        : `${n} match${n === 1 ? "" : "es"} found`;
+    box.innerHTML = list.map(resultCard).join("");
 }
 
-function resultCard(med, index) {
-    const inCompare = compareList.some((item) => item.name === med.name);
-    let badge = "";
-    if (med.source === "database" && index === 0) badge = `<span class="badge">Top Match</span>`;
-    if (med.source === "ai") badge = `<span class="badge">AI Generated</span>`;
-    if (med.badge) badge = `<span class="badge">${esc(med.badge)}</span>`;
+function inCompare(med) { return state.compare.some((m) => m.name === med.name); }
 
+function sourceBadge(med) {
+    return med.source === "ai"
+        ? `<span class="badge badge-ai">✦ AI summary</span>`
+        : `<span class="badge badge-db">✓ From catalogue</span>`;
+}
+
+function resultCard(med, i) {
     const price = money(med.price);
+    const uses = clean(med.uses).replace(/\s+/g, " ");
+    const comp = clean(med.composition);
+    const added = inCompare(med);
+    const top = i === 0 && med.source === "database" && state.resultsKey.startsWith("s:") && state.results.length > 1
+        ? `<span class="badge badge-top">Best match</span>` : "";
     return `
-    <article class="result-card">
-        <div class="result-main">
-            <div class="result-title">
-                <h3>${esc(med.name)}</h3>
-                ${badge}
-            </div>
-            <p><b>Composition:</b> ${esc(cleanText(med.composition) || "Not Available")}</p>
-            <p><b>Uses:</b> ${esc(cleanText(med.uses) || "Not Available")}</p>
+    <article class="result" data-open="${i}" tabindex="0" role="button" aria-label="View ${esc(med.name)}">
+        <div>
+            <div class="result-name"><h3>${esc(med.name)}</h3>${top}${sourceBadge(med)}</div>
+            ${uses ? `<p class="result-line"><b>Used for:</b> ${esc(uses)}</p>` : ""}
+            ${comp ? `<p class="result-line"><b>Contains:</b> ${esc(comp)}</p>` : ""}
         </div>
         <div class="result-side">
-            <div class="price">${price}</div>
+            <div class="price">${price || `<small>Price not listed</small>`}</div>
             <div class="result-actions">
-                <button type="button" class="btn ${inCompare ? "btn-added" : "btn-ghost"}" onclick="toggleCompare(${index})">
-                    ${inCompare ? "Added" : "+ Compare"}
-                </button>
-                <button type="button" class="btn btn-green" onclick="viewDetails(${index})">View Details</button>
+                <button type="button" class="btn btn-sm ${added ? "btn-added" : "btn-outline"}" data-compare="${i}">${added ? "✓ Added" : "+ Compare"}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-open="${i}">View details</button>
             </div>
         </div>
     </article>`;
 }
 
-function viewDetails(index) {
-    const med = currentResults[index];
-    if (!med) return;
-
-    const alternatives = (med.alternatives || []).filter(Boolean);
-    document.getElementById("detail-crumbs").innerHTML =
-        `<button type="button" onclick="showHome()">Home</button> <span>›</span> ` +
-        `<button type="button" onclick="searchMedicine(${JSON.stringify(currentQuery)})">Search: ${esc(currentQuery)}</button> ` +
-        `<span>›</span> ${esc(med.name)}`;
-
-    document.getElementById("detail-card").innerHTML = `
-        <div class="detail-top">
-            <h1>${esc(med.name)}</h1>
-            <div class="price">${money(med.price)}</div>
-        </div>
-        ${detailRow("Composition", cleanText(med.composition))}
-        ${detailRow("Uses", cleanText(med.uses))}
-        ${detailRow("Side effects", med.side_effects)}
-        ${detailRow("Precautions", med.precautions)}
-        ${detailRow("Alternatives", alternatives.join(", ") || "Not Available")}
-        <div style="margin-top:16px;">
-            <button type="button" class="btn btn-outline" onclick="toggleCompare(${index})">
-                ${compareList.some((item) => item.name === med.name) ? "Remove from Compare" : "+ Compare"}
-            </button>
+function renderState(box, kind, query = "") {
+    const q = esc(query);
+    const askHref = `#/ask/${encodeURIComponent(`What is ${query} used for?`)}`;
+    const views = {
+        empty: {
+            icon: "🔍", title: `No results for “${q}”`,
+            text: "Check the spelling, try the brand name, or scan the strip instead.",
+            actions: `<a class="btn btn-primary" href="#/scan">Scan the strip</a>
+                      <a class="btn btn-outline" href="${askHref}">Ask AI about it</a>`,
+        },
+        "ai-down": {
+            icon: "🔍", title: `“${q}” isn’t in our catalogue`,
+            text: "We tried an AI lookup too, but the AI service isn’t responding right now. Try a different spelling or scan the strip.",
+            actions: `<a class="btn btn-primary" href="#/scan">Scan the strip</a>
+                      <a class="btn btn-outline" href="#/">Back to home</a>`,
+        },
+        server: {
+            icon: "⚠️", title: "Can’t reach the server",
+            text: "The Khurakh backend isn’t responding. Make sure it’s running at 127.0.0.1:8000, then try again.",
+            actions: `<button type="button" class="btn btn-primary" data-action="retry">Try again</button>`,
+        },
+    };
+    const v = views[kind] || views.empty;
+    box.innerHTML = `
+        <div class="state">
+            <div class="state-icon" aria-hidden="true">${v.icon}</div>
+            <h2>${v.title}</h2><p>${v.text}</p>
+            <div class="state-actions">${v.actions}</div>
         </div>`;
-    showPage("page-detail");
 }
 
-function detailRow(label, value) {
-    return `<div class="detail-row"><span>${esc(label)}</span><div>${esc(value || "Not Available")}</div></div>`;
+/* ---------------- detail ---------------- */
+function openMedicine(med) {
+    state.current = med;
+    save("khurakh.current", med, sessionStorage);
+    go("#/medicine");
 }
 
-function toggleCompare(index) {
-    const med = currentResults[index];
-    if (!med) return;
+function infoBlock(icon, title, body) {
+    return `<section class="card info"><span class="info-icon" aria-hidden="true">${icon}</span>
+        <div><h3>${title}</h3>${body}</div></section>`;
+}
 
-    const existing = compareList.findIndex((item) => item.name === med.name);
-    if (existing !== -1) {
-        compareList.splice(existing, 1);
+function renderDetail() {
+    const med = state.current;
+    if (!med) return go("#/");
+    showPage("medicine");
+
+    const price = money(med.price);
+    const isAI = med.source === "ai";
+    const alts = alternatives(med);
+    const text = (v, fallback) => has(v)
+        ? (isAI ? md(v) : `<p>${esc(clean(v))}</p>`)
+        : `<p class="muted">${fallback}</p>`;
+    const added = inCompare(med);
+    const askQ = `Explain ${med.name} in simple language: what it is used for, how to take it, and common side effects.`;
+
+    $("[data-detail]").innerHTML = `
+        <a href="javascript:history.back()" class="back">← Back</a>
+        <div class="card detail-hero">
+            <div class="detail-top">
+                <div>
+                    ${sourceBadge(med)}${med.scanned ? ` <span class="badge badge-top">📷 From your scan</span>` : ""}
+                    <h1>${esc(med.name)}</h1>
+                    ${has(med.composition) ? `<p class="muted">${esc(clean(med.composition))}</p>` : ""}
+                </div>
+                <div class="price">${price || `<small>Price not listed</small>`}</div>
+            </div>
+            <div class="detail-actions">
+                <button type="button" class="btn ${added ? "btn-added" : "btn-outline"}" data-action="toggle-current">${added ? "✓ In compare" : "+ Add to compare"}</button>
+                <a class="btn btn-soft" href="#/ask/${encodeURIComponent(askQ)}">✦ Ask AI about this</a>
+            </div>
+            ${isAI ? `<div class="note note-ai"><span>✦</span><span>This medicine isn’t in our catalogue, so this summary was written by AI. It may be incomplete or wrong. Please confirm with a pharmacist.</span></div>` : ""}
+        </div>
+
+        <div class="info-grid">
+            ${infoBlock("🎯", "Used for", text(med.uses, "Not listed"))}
+            ${infoBlock("🧪", "Composition", has(med.composition) ? `<p>${esc(clean(med.composition))}</p>` : `<p class="muted">Not listed</p>`)}
+            ${infoBlock("⚠️", "Side effects", text(med.side_effects, "Not listed"))}
+            ${infoBlock("🛡️", "Precautions", text(med.precautions, "Ask your doctor or pharmacist"))}
+            ${infoBlock("🔄", "Alternatives", alts.length
+                ? `<div class="chips">${alts.map((a) => `<button type="button" class="chip" data-search="${esc(a)}">${esc(titleCase(a))} →</button>`).join("")}</div>`
+                : `<p class="muted">No alternatives listed</p>`)}
+        </div>
+
+        <div class="note"><span>ℹ️</span><span>For information only. Don’t start, stop or change a medicine without talking to your doctor.</span></div>`;
+}
+
+/* ---------------- compare ---------------- */
+function persistCompare() {
+    save("khurakh.compare", state.compare, sessionStorage);
+    const n = state.compare.length;
+    const badge = $("[data-compare-count]");
+    badge.textContent = n;
+    badge.hidden = n === 0;
+    updateTray(parseHash().page);
+}
+
+function toggleCompare(med) {
+    const idx = state.compare.findIndex((m) => m.name === med.name);
+    if (idx !== -1) {
+        state.compare.splice(idx, 1);
+        toast(`Removed ${titleCase(med.name)} from compare`);
     } else {
-        if (compareList.length >= 4) {
-            alert("Maximum 4 medicines allowed");
-            return;
-        }
-        compareList.push(med);
+        if (state.compare.length >= MAX_COMPARE) { toast(`You can compare up to ${MAX_COMPARE} medicines`); return; }
+        state.compare.push(med);
+        toast(`Added ${titleCase(med.name)} to compare`);
     }
-
-    if (!document.getElementById("page-results").hidden) renderResults();
-    if (!document.getElementById("page-detail").hidden) viewDetails(index);
+    persistCompare();
 }
 
-function goToCompare() {
-    showPage("page-compare");
-    renderCompare();
-}
-
-function clearCompare() {
-    compareList = [];
-    renderCompare();
+function updateTray(page) {
+    const n = state.compare.length;
+    const show = n > 0 && !["compare", "ask", "scan"].includes(page);
+    $("[data-tray]").hidden = !show;
+    $("[data-tray-count]").textContent = n;
+    document.body.classList.toggle("has-tray", show);
 }
 
 function renderCompare() {
-    const body = document.getElementById("compare-body");
-    if (!compareList.length) {
-        body.innerHTML = `
-        <div class="empty-panel">
-            <div class="empty-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                    <path d="M4 19V11"/><path d="M10 19V6"/><path d="M16 19v-8"/><path d="M22 19H2"/>
-                </svg>
-            </div>
-            <h2>No Medicines Selected</h2>
-            <p>Search for medicines and add them to compare.</p>
-            <button type="button" class="btn btn-green" onclick="showHome()">Browse Medicines</button>
-        </div>`;
+    const box = $("[data-compare-box]");
+    const list = state.compare;
+    $("[data-clear-compare]").hidden = !list.length;
+
+    if (!list.length) {
+        box.innerHTML = `
+            <div class="state">
+                <div class="state-icon" aria-hidden="true">⚖️</div>
+                <h2>Nothing to compare yet</h2>
+                <p>Search for a medicine and tap “+ Compare” on the ones you want to see side by side.</p>
+                <div class="state-actions"><a class="btn btn-primary" href="#/">Search medicines</a></div>
+            </div>`;
         return;
     }
 
-    body.innerHTML = `<div class="compare-grid">${compareList.map((med, index) => `
-        <article class="compare-card">
-            <h3>${esc(med.name)}</h3>
-            <p class="price">${money(med.price) || "Price unavailable"}</p>
-            <p><b>Composition:</b> ${esc(cleanText(med.composition) || "Not Available")}</p>
-            <p><b>Uses:</b> ${esc(cleanText(med.uses) || "Not Available")}</p>
-            <p><b>Side effects:</b> ${esc(med.side_effects || "Not Available")}</p>
-            <button type="button" class="btn btn-outline" onclick="removeFromCompare(${index})">Remove</button>
-        </article>
-    `).join("")}</div>`;
+    const prices = list.map((m) => Number(m.price)).filter((p) => Number.isFinite(p) && p > 0);
+    const min = prices.length > 1 ? Math.min(...prices) : null;
+    const cell = (v) => has(v) ? esc(clean(v)) : `<span class="muted">—</span>`;
+    const row = (label, fn) => `<tr><th scope="row">${label}</th>${list.map((m) => `<td>${fn(m)}</td>`).join("")}</tr>`;
+
+    box.innerHTML = `
+        <div class="compare-wrap"><table class="compare-table">
+            <thead><tr><th scope="row">Medicine</th>${list.map((m, i) => `
+                <th><div class="compare-name"><strong>${esc(m.name)}</strong>
+                <button type="button" class="icon-btn" data-remove="${i}" aria-label="Remove ${esc(m.name)}">×</button></div></th>`).join("")}
+            </tr></thead>
+            <tbody>
+                ${row("Price", (m) => {
+                    const p = money(m.price);
+                    if (!p) return `<span class="muted">Not listed</span>`;
+                    return `<b>${p}</b>${min !== null && Number(m.price) === min ? `<span class="badge badge-db cheapest">Lowest</span>` : ""}`;
+                })}
+                ${row("Composition", (m) => cell(m.composition))}
+                ${row("Used for", (m) => cell(m.uses))}
+                ${row("Side effects", (m) => cell(m.side_effects))}
+                ${row("Alternatives", (m) => alternatives(m).map(titleCase).join(", ") || `<span class="muted">—</span>`)}
+                ${row("Source", (m) => sourceBadge(m))}
+            </tbody>
+        </table></div>`;
 }
 
-function removeFromCompare(index) {
-    compareList.splice(index, 1);
-    renderCompare();
-}
-
-async function showClasses() {
-    showPage("page-classes");
-    const grid = document.getElementById("class-grid");
-    grid.innerHTML = `<div class="empty-note">Loading therapeutic classes...</div>`;
-
-    try {
-        const response = await fetch(`${API}/classes`);
-        const data = await response.json();
-        const classes = data.classes || [];
-        if (!classes.length) {
-            grid.innerHTML = `<div class="empty-note">No therapeutic classes found.</div>`;
+/* ---------------- browse ---------------- */
+async function renderCategories() {
+    const box = $("[data-categories]");
+    if (!state.categories) {
+        box.innerHTML = skeletons(2);
+        try {
+            const data = await api("/classes");
+            state.categories = data.classes || [];
+        } catch (err) {
+            console.error(err);
+            renderState(box, "server");
             return;
         }
-        grid.innerHTML = classes.map((item) => `
-            <button type="button" class="class-card" onclick="searchClass(${JSON.stringify(item.name)})">
-                <strong>${esc(titleCase(item.name))}</strong>
-                <span>${item.count} medicines</span>
-            </button>
-        `).join("");
-    } catch (error) {
-        console.error(error);
-        grid.innerHTML = `<div class="empty-note">Could not load therapeutic classes.</div>`;
     }
+    box.innerHTML = state.categories.map((c) => {
+        const info = catInfo(c.name);
+        return `<a class="category" href="#/category/${encodeURIComponent(c.name)}">
+            <span class="concern-emoji" aria-hidden="true">${info.emoji}</span>
+            <span><strong>${esc(info.label)}</strong><span class="muted">${c.count.toLocaleString()} medicines</span></span></a>`;
+    }).join("");
 }
 
-async function searchClass(name) {
-    const label = titleCase(name);
-    const input = document.getElementById("search-input");
-    input.value = label;
-    currentQuery = label;
-    showPage("page-results");
-    document.getElementById("results-crumbs").innerHTML =
-        `<button type="button" onclick="showHome()">Home</button> <span>›</span> ` +
-        `<button type="button" onclick="showClasses()">Therapeutic Classes</button> <span>›</span> ${esc(label)}`;
-    document.getElementById("results-title").textContent = `Search Results for "${label}"`;
-    document.getElementById("results-list").innerHTML = "";
-    setLoading(true);
-
-    try {
-        const response = await fetch(`${API}/class?name=${encodeURIComponent(name)}`);
-        const data = await response.json();
-        currentResults = usableResults(data.results);
-        renderResults();
-    } catch (error) {
-        console.error(error);
-        currentResults = [];
-        document.getElementById("results-list").innerHTML =
-            `<div class="empty-note">Could not load medicines for this class.</div>`;
-    } finally {
-        setLoading(false);
-    }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    const input = document.getElementById("imageInput");
-    if (!input) return;
-
-    input.addEventListener("change", function () {
-        const file = this.files[0];
-        if (!file) return;
-
-        const preview = document.getElementById("preview");
-        preview.src = URL.createObjectURL(file);
-        preview.hidden = false;
-
-        if (cropper) cropper.destroy();
-        cropper = new Cropper(preview, { viewMode: 1 });
-        document.getElementById("crop-btn").hidden = false;
-    });
-});
-
-function cropImage() {
-    if (!cropper) return;
-    const canvas = cropper.getCroppedCanvas();
-    canvas.toBlob((blob) => {
-        const file = new File([blob], "cropped.jpg", { type: "image/jpeg" });
-        const transfer = new DataTransfer();
-        transfer.items.add(file);
-        document.getElementById("imageInput").files = transfer.files;
-        document.getElementById("preview").src = URL.createObjectURL(blob);
+/* ---------------- scan ---------------- */
+function setScanStep(step) {
+    $$("[data-scan-step]").forEach((el) => { el.hidden = el.dataset.scanStep !== step; });
+    const order = { choose: 0, adjust: 1, busy: 2 };
+    $$("[data-stepper] li").forEach((li, i) => {
+        li.classList.toggle("active", i === order[step]);
+        li.classList.toggle("done", i < order[step]);
     });
 }
 
-function openCamera() {
-    const box = document.getElementById("camera-box");
-    const video = document.getElementById("camera");
-    box.hidden = false;
-
-    navigator.mediaDevices.getUserMedia({ video: true })
-        .then((stream) => {
-            cameraStream = stream;
-            video.srcObject = stream;
-            video.play();
-        })
-        .catch((error) => {
-            console.error(error);
-            alert("Unable to access camera.");
-        });
+function scanError(title, text) {
+    const el = $("[data-scan-error]");
+    if (!title) { el.hidden = true; return; }
+    el.innerHTML = `<b>${esc(title)}</b>${esc(text || "")}`;
+    el.hidden = false;
 }
 
-function captureImage() {
-    const video = document.getElementById("camera");
-    const canvas = document.getElementById("canvas");
-    canvas.width = video.videoWidth || 640;
-    canvas.height = video.videoHeight || 480;
-    canvas.getContext("2d").drawImage(video, 0, 0);
-
-    canvas.toBlob((blob) => {
-        const file = new File([blob], "camera.jpg", { type: "image/jpeg" });
-        const transfer = new DataTransfer();
-        transfer.items.add(file);
-        document.getElementById("imageInput").files = transfer.files;
-
-        const preview = document.getElementById("preview");
-        preview.src = URL.createObjectURL(blob);
-        preview.hidden = false;
-
-        if (cropper) cropper.destroy();
-        cropper = new Cropper(preview, { viewMode: 1 });
-        document.getElementById("crop-btn").hidden = false;
-
-        if (cameraStream) cameraStream.getTracks().forEach((track) => track.stop());
-        document.getElementById("camera-box").hidden = true;
-    }, "image/jpeg");
+function resetScan() {
+    stopCamera();
+    if (state.cropper) { state.cropper.destroy(); state.cropper = null; }
+    state.scanFile = null;
+    $("[data-file-input]").value = "";
+    scanError(null);
+    setScanStep("choose");
 }
 
-async function uploadImage() {
-    const input = document.getElementById("imageInput");
-    if (!input.files.length) {
-        alert("Please choose an image first.");
+function loadImage(file) {
+    if (!file || !file.type.startsWith("image/")) {
+        scanError("That file isn’t an image.", " Please choose a JPG or PNG photo.");
         return;
     }
-
-    const formData = new FormData();
-    formData.append("file", input.files[0]);
-    setLoading(true);
-
-    try {
-        const response = await fetch(`${API}/upload`, { method: "POST", body: formData });
-        const data = await response.json();
-        setLoading(false);
-
-        if (data.source === "ocr_error" || data.source === "not_found" || data.source === "error") {
-            alert(data.message || "No medicine detected. Please try a clearer image.");
-            return;
+    scanError(null);
+    state.scanFile = file;
+    const img = $("[data-preview]");
+    if (state.cropper) { state.cropper.destroy(); state.cropper = null; }
+    setScanStep("adjust");
+    img.onload = () => {
+        if (window.Cropper) {
+            state.cropper = new Cropper(img, { viewMode: 1, autoCropArea: 1, background: false, responsive: true });
         }
+    };
+    img.src = URL.createObjectURL(file);
+}
 
+function scanBlob() {
+    return new Promise((resolve) => {
+        if (!state.cropper) return resolve(state.scanFile);
+        const canvas = state.cropper.getCroppedCanvas({ maxWidth: 2000, maxHeight: 2000 });
+        if (!canvas) return resolve(state.scanFile);
+        canvas.toBlob((b) => resolve(b || state.scanFile), "image/jpeg", 0.92);
+    });
+}
+
+async function runScan() {
+    if (!state.scanFile) return;
+    const blob = await scanBlob();
+    setScanStep("busy");
+    scanError(null);
+    const label = $("[data-busy-text]");
+    label.textContent = "Reading the strip…";
+    const timer = setTimeout(() => { label.textContent = "Matching against 6,000+ medicines…"; }, 2500);
+
+    const form = new FormData();
+    form.append("file", blob, "scan.jpg");
+    try {
+        const data = await api("/upload", { method: "POST", body: form });
         if ((data.source === "database" || data.source === "ai") && data.medicine) {
-            const medicine = data.medicine;
-            medicine.source = data.source;
-            medicine.badge = data.source === "database" ? "OCR Match" : "AI Generated";
-            currentResults = [medicine];
-            currentQuery = medicine.name || "Scan";
-            document.getElementById("search-input").value = currentQuery;
-            showPage("page-results");
-            document.getElementById("results-crumbs").innerHTML =
-                `<button type="button" onclick="showHome()">Home</button> <span>›</span> Scan Medicine`;
-            document.getElementById("results-title").textContent = `Search Results for "${currentQuery}"`;
-            renderResults();
+            openMedicine({ ...data.medicine, source: data.source, scanned: true });
             return;
         }
-
-        alert("Unexpected response from the scanner.");
-    } catch (error) {
-        console.error(error);
-        setLoading(false);
-        alert("Error connecting to server. Is the API running?");
+        setScanStep("adjust");
+        scanError("We couldn’t read a medicine name.",
+            " Try cropping closer to the name, use better lighting, or search by name instead.");
+    } catch (err) {
+        console.error(err);
+        setScanStep("adjust");
+        scanError("Can’t reach the server.", " Make sure the backend is running, then try again.");
+    } finally {
+        clearTimeout(timer);
     }
 }
 
-function formatText(text) {
-    if (!text) return "";
-    return esc(text)
-        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-        .replace(/Uses:/g, "<br><br><b>Uses:</b><br>")
-        .replace(/Side Effects:/g, "<br><br><b>Side Effects:</b><br>")
-        .replace(/Precautions:/g, "<br><br><b>Precautions:</b><br>")
-        .replace(/-\s/g, "• ")
-        .replace(/\n/g, "<br>");
+async function openCamera() {
+    if (!navigator.mediaDevices?.getUserMedia) {
+        scanError("Camera isn’t available in this browser.", " Please upload a photo instead.");
+        return;
+    }
+    try {
+        state.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        const video = $("[data-video]");
+        video.srcObject = state.stream;
+        $("[data-camera]").hidden = false;
+        scanError(null);
+    } catch (err) {
+        console.error(err);
+        scanError("Camera access was blocked.", " Allow camera access in your browser, or upload a photo instead.");
+    }
 }
 
-function addMessage(text, type) {
-    const chatBox = document.getElementById("chat-box");
-    const line = document.createElement("div");
-    line.className = `chat-line ${type === "user" ? "user" : "bot"}`;
-
-    const message = document.createElement("div");
-    message.className = type === "user" ? "user-message" : "bot-message";
-    message.innerHTML = type === "user" ? esc(text) : formatText(text);
-    line.appendChild(message);
-    chatBox.appendChild(line);
-    chatBox.scrollTop = chatBox.scrollHeight;
+function stopCamera() {
+    if (state.stream) state.stream.getTracks().forEach((t) => t.stop());
+    state.stream = null;
+    const cam = $("[data-camera]");
+    if (cam) cam.hidden = true;
 }
 
-async function sendMessage() {
-    const input = document.getElementById("chat-input");
-    const message = input.value.trim();
-    if (!message) return;
+function capture() {
+    const video = $("[data-video]");
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth || 1280;
+    canvas.height = video.videoHeight || 720;
+    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob((blob) => {
+        stopCamera();
+        loadImage(new File([blob], "camera.jpg", { type: "image/jpeg" }));
+    }, "image/jpeg", 0.92);
+}
 
-    addMessage(message, "user");
-    input.value = "";
+/* ---------------- chat ---------------- */
+function addMessage(role, html) {
+    const log = $("[data-chat-log]");
+    const row = document.createElement("div");
+    row.className = `msg ${role}`;
+    row.innerHTML = `<div class="bubble">${html}</div>`;
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+    return row;
+}
+
+async function askQuestion(question, fromLink = false) {
+    question = String(question || "").trim();
+    if (!question || state.chatBusy) return;
+    if (fromLink) history.replaceState(null, "", "#/ask");
+
+    state.chatBusy = true;
+    $("[data-suggestions]").hidden = true;
+    addMessage("user", esc(question));
+    const typing = addMessage("bot", `<span class="typing" aria-label="Thinking"><i></i><i></i><i></i></span>`);
 
     try {
-        const response = await fetch(`${API}/chat`, {
+        const data = await api("/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message })
+            body: JSON.stringify({ message: question }),
         });
-        const data = await response.json();
-        addMessage(data.reply || "No response", "bot");
-    } catch (error) {
-        console.error(error);
-        addMessage("Server error. Please try again.", "bot");
+        const reply = String(data.reply || "");
+        if (!reply || reply.startsWith("Error:")) {
+            console.warn(reply);
+            typing.querySelector(".bubble").innerHTML =
+                "Sorry, the assistant isn’t available right now. Please try again in a moment.";
+        } else {
+            typing.querySelector(".bubble").innerHTML = md(reply);
+        }
+    } catch (err) {
+        console.error(err);
+        typing.querySelector(".bubble").innerHTML = "I can’t reach the server. Make sure the backend is running.";
+    } finally {
+        state.chatBusy = false;
+        $("[data-chat-log]").scrollTop = $("[data-chat-log]").scrollHeight;
     }
 }
+
+/* ---------------- events ---------------- */
+document.addEventListener("submit", (e) => {
+    const form = e.target;
+    if (form.matches("[data-search-form]")) {
+        e.preventDefault();
+        const q = form.q.value.trim();
+        if (!q) { form.q.focus(); return; }
+        form.q.blur();
+        go(`#/search/${encodeURIComponent(q)}`);
+    } else if (form.matches("[data-chat-form]")) {
+        e.preventDefault();
+        const input = form.message;
+        const q = input.value.trim();
+        if (!q) return;
+        input.value = "";
+        askQuestion(q);
+    }
+});
+
+document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-search],[data-compare],[data-open],[data-remove],[data-ask],[data-action]");
+    if (!t) return;
+
+    if (t.dataset.search !== undefined) {
+        go(`#/search/${encodeURIComponent(t.dataset.search)}`);
+    } else if (t.dataset.compare !== undefined) {
+        e.stopPropagation();
+        const med = state.results[+t.dataset.compare];
+        if (!med) return;
+        toggleCompare(med);
+        const added = inCompare(med);
+        t.className = `btn btn-sm ${added ? "btn-added" : "btn-outline"}`;
+        t.textContent = added ? "✓ Added" : "+ Compare";
+    } else if (t.dataset.open !== undefined) {
+        const med = state.results[+t.dataset.open];
+        if (med) openMedicine(med);
+    } else if (t.dataset.remove !== undefined) {
+        state.compare.splice(+t.dataset.remove, 1);
+        persistCompare();
+        renderCompare();
+    } else if (t.dataset.ask !== undefined) {
+        askQuestion(t.dataset.ask);
+    } else {
+        switch (t.dataset.action) {
+            case "toggle-current": toggleCompare(state.current); renderDetail(); break;
+            case "clear-compare": state.compare = []; persistCompare(); renderCompare(); break;
+            case "open-camera": openCamera(); break;
+            case "close-camera": stopCamera(); break;
+            case "capture": capture(); break;
+            case "reset-scan": resetScan(); break;
+            case "scan": runScan(); break;
+            case "retry": route(); break;
+        }
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches(".result")) {
+        e.preventDefault();
+        e.target.click();
+    }
+});
+
+function setupDropzone() {
+    const zone = $("[data-dropzone]");
+    $("[data-file-input]").addEventListener("change", (e) => loadImage(e.target.files[0]));
+    ["dragenter", "dragover"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add("drag"); }));
+    ["dragleave", "drop"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove("drag"); }));
+    zone.addEventListener("drop", (e) => loadImage(e.dataTransfer.files[0]));
+}
+
+window.addEventListener("hashchange", route);
+document.addEventListener("DOMContentLoaded", () => {
+    setupDropzone();
+    persistCompare();
+    route();
+});
