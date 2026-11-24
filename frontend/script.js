@@ -39,6 +39,38 @@ const HOME_CONCERNS = [
     "ANTI DIABETIC", "DERMA", "VITAMINS MINERALS NUTRIENTS", "NEURO CNS", "OPHTHAL",
 ];
 
+// Specialists: label, OpenStreetMap speciality keyword.
+const SPECIALISTS = {
+    "General physician": "general",
+    "Cardiologist": "cardiology",
+    "Dermatologist": "dermatology",
+    "Gynaecologist": "gynaecology",
+    "Paediatrician": "paediatrics",
+    "Orthopaedic": "orthopaedics",
+    "Eye specialist": "ophthalmology",
+    "ENT specialist": "otolaryngology",
+    "Neurologist": "neurology",
+    "Diabetologist": "diabetology",
+    "Pulmonologist": "pulmonology",
+    "Gastroenterologist": "gastroenterology",
+    "Urologist": "urology",
+    "Oncologist": "oncology",
+    "Endocrinologist": "endocrinology",
+    "Dentist": "dentist",
+};
+
+// Which specialist treats each medicine category.
+const CLASS_SPECIALIST = {
+    "CARDIAC": "Cardiologist", "DERMA": "Dermatologist", "ANTI DIABETIC": "Diabetologist",
+    "NEURO CNS": "Neurologist", "OPHTHAL": "Eye specialist", "OPHTHAL OTOLOGICALS": "Eye specialist",
+    "OTOLOGICALS": "ENT specialist", "GYNAECOLOGICAL": "Gynaecologist", "RESPIRATORY": "Pulmonologist",
+    "GASTRO INTESTINAL": "Gastroenterologist", "UROLOGY": "Urologist", "ANTI NEOPLASTICS": "Oncologist",
+    "HORMONES": "Endocrinologist", "STOMATOLOGICALS": "Dentist",
+};
+
+const CARE_LABELS = { hospital: "Hospital", clinic: "Clinic", doctors: "Doctor", dentist: "Dentist", pharmacy: "Pharmacy" };
+const CARE_COLORS = { hospital: "#d92d20", clinic: "#0b7a6a", doctors: "#6d4bd8", dentist: "#1d5fb8", pharmacy: "#2f7a2f" };
+
 /* ---------------- state ---------------- */
 const state = {
     results: [],
@@ -51,6 +83,11 @@ const state = {
     cropper: null,
     stream: null,
     scanFile: null,
+    care: { city: load("khurakh.city", ""), category: "", q: "", lat: null, lon: null, specialist: "" },
+    cities: null,
+    places: [],
+    map: null,
+    markers: null,
 };
 
 /* ---------------- helpers ---------------- */
@@ -161,6 +198,7 @@ function route() {
         case "ask": showPage("ask"); if (arg) askQuestion(arg, true); return $("[data-chat-form] input").focus();
         case "compare": showPage("compare"); return renderCompare();
         case "browse": showPage("browse"); return renderCategories();
+        case "care": showPage("care"); return openCare(arg);
         case "about": return showPage("about");
         default: showPage("home"); return renderHome();
     }
@@ -354,6 +392,7 @@ function renderDetail() {
         : `<p class="muted">${fallback}</p>`;
     const added = inCompare(med);
     const askQ = `Explain ${med.name} in simple language: what it is used for, how to take it, and common side effects.`;
+    const specialist = CLASS_SPECIALIST[String(med.therapeutic_class || "").toUpperCase()] || "General physician";
 
     $("[data-detail]").innerHTML = `
         <a href="javascript:history.back()" class="back">← Back</a>
@@ -369,6 +408,7 @@ function renderDetail() {
             <div class="detail-actions">
                 <button type="button" class="btn ${added ? "btn-added" : "btn-outline"}" data-action="toggle-current">${added ? "✓ In compare" : "+ Add to compare"}</button>
                 <a class="btn btn-soft" href="#/ask/${encodeURIComponent(askQ)}">✦ Ask AI about this</a>
+                <a class="btn btn-outline" href="#/care/${encodeURIComponent(specialist)}">🩺 Find a ${esc(specialist.toLowerCase())} near you</a>
             </div>
             ${med.habit_forming ? `<div class="note"><span>⚠️</span><span><b>Habit forming.</b> Take only as prescribed and don’t stop suddenly without your doctor’s advice.</span></div>` : ""}
             ${isAI ? `<div class="note note-ai"><span>✦</span><span>This medicine isn’t in our catalogue, so this summary was written by AI. It may be incomplete or wrong. Please confirm with a pharmacist.</span></div>` : ""}
@@ -603,6 +643,193 @@ function capture() {
     }, "image/jpeg", 0.92);
 }
 
+/* ---------------- find care ---------------- */
+function mapsSearchUrl(what) {
+    const where = state.care.lat !== null ? "near me" : `in ${state.care.city || "Delhi NCR"}`;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${what} ${where}`)}`;
+}
+
+async function openCare(specialist) {
+    state.care.specialist = SPECIALISTS[specialist] !== undefined ? specialist : "";
+    if (state.care.specialist) {
+        // Arriving from a medicine page: start from a clean filter.
+        state.care.category = "";
+        state.care.q = "";
+    }
+    if (!state.cities) {
+        try {
+            state.cities = (await api("/cities")).cities || [];
+        } catch (err) {
+            console.error(err);
+            renderState($("[data-care-list]"), "server");
+            return;
+        }
+    }
+    if (!state.care.city && state.care.lat === null && state.cities.length) state.care.city = state.cities[0].name;
+    renderCareControls();
+    loadPlaces();
+}
+
+function renderCareControls() {
+    const c = state.care;
+    $("[data-city-chips]").innerHTML = state.cities.map((city) =>
+        `<button type="button" class="chip ${c.city === city.name && c.lat === null ? "active" : ""}" data-care-city="${esc(city.name)}">
+            ${esc(city.name)} <small>${city.count.toLocaleString()}</small></button>`).join("")
+        + (c.lat !== null ? `<button type="button" class="chip active">📍 Near you</button>` : "");
+
+    $$("[data-care-cat]").forEach((t) => t.classList.toggle("active", t.dataset.careCat === c.category));
+    $("[data-care-search] input").value = c.q;
+
+    $("[data-specialist-chips]").innerHTML = Object.keys(SPECIALISTS).map((s) =>
+        `<a class="chip" href="${mapsSearchUrl(s)}" target="_blank" rel="noopener">${esc(s)} ↗</a>`).join("");
+
+    const banner = $("[data-specialist-banner]");
+    if (c.specialist) {
+        banner.innerHTML = `
+            <span>Looking for a <b>${esc(c.specialist.toLowerCase())}</b>? Below are nearby places that list this speciality, or hospitals that usually have one.</span>
+            <a class="btn btn-primary btn-sm" href="${mapsSearchUrl(c.specialist)}" target="_blank" rel="noopener">Search ${esc(c.specialist.toLowerCase())}s on Google Maps ↗</a>`;
+        banner.hidden = false;
+    } else {
+        banner.hidden = true;
+    }
+}
+
+async function loadPlaces() {
+    const c = state.care;
+    const list = $("[data-care-list]");
+    list.innerHTML = skeletons(3);
+    $("[data-care-count]").textContent = "";
+
+    const params = new URLSearchParams({ limit: "60" });
+    if (c.lat !== null) { params.set("lat", c.lat); params.set("lon", c.lon); } else if (c.city) params.set("city", c.city);
+    if (c.category) params.set("category", c.category);
+    if (c.q) params.set("q", c.q);
+
+    try {
+        let data;
+        let note = "";
+        const keyword = SPECIALISTS[c.specialist];
+        if (keyword && !c.category && !c.q) {
+            params.set("speciality", keyword);
+            data = await api(`/places?${params}`);
+            if (!data.total) {
+                params.delete("speciality");
+                params.set("category", "hospital");
+                data = await api(`/places?${params}`);
+                note = ` No places here list this speciality, so showing hospitals instead.`;
+            }
+        } else {
+            data = await api(`/places?${params}`);
+        }
+        state.places = data.results || [];
+        const where = c.lat !== null ? "near you" : `in ${c.city}`;
+        const shown = state.places.length < data.total ? `Showing ${state.places.length} of ${data.total.toLocaleString()}` : `${data.total.toLocaleString()} found`;
+        $("[data-care-count]").textContent = `${shown} ${where}.${note}`;
+        renderPlaces();
+    } catch (err) {
+        console.error(err);
+        renderState(list, "server");
+    }
+}
+
+function placeCard(p, i) {
+    const label = CARE_LABELS[p.category] || p.category;
+    const addr = [p.address, p.postcode && `PIN ${p.postcode}`].filter(Boolean).join(" · ");
+    const directions = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
+    const website = /^https?:\/\//i.test(p.website) ? p.website : "";
+    return `
+    <article class="place" data-place="${i}">
+        <div class="place-top">
+            <h3>${esc(p.name)}</h3>
+            ${p.distance_km !== null ? `<span class="distance">${p.distance_km} km</span>` : ""}
+        </div>
+        <div class="place-meta">
+            <span class="badge cat-${esc(p.category)}">${esc(label)}</span>
+            ${p.speciality ? `<span class="badge badge-db">${esc(titleCase(p.speciality.replace(/_/g, " ")))}</span>` : ""}
+        </div>
+        <p>${esc(addr || p.city)}</p>
+        ${p.opening_hours ? `<p>🕒 ${esc(p.opening_hours)}</p>` : ""}
+        <div class="place-actions">
+            <a class="btn btn-primary btn-sm" href="${directions}" target="_blank" rel="noopener">Directions ↗</a>
+            ${website ? `<a class="btn btn-ghost btn-sm" href="${esc(website)}" target="_blank" rel="noopener">Website ↗</a>` : ""}
+        </div>
+    </article>`;
+}
+
+function renderPlaces() {
+    const list = $("[data-care-list]");
+    if (!state.places.length) {
+        list.innerHTML = `
+            <div class="state">
+                <div class="state-icon" aria-hidden="true">📍</div>
+                <h2>No places found</h2>
+                <p>Try another category or city, or search on Google Maps.</p>
+                <div class="state-actions"><a class="btn btn-primary" href="${mapsSearchUrl(state.care.specialist || "hospital")}" target="_blank" rel="noopener">Search Google Maps ↗</a></div>
+            </div>`;
+    } else {
+        list.innerHTML = state.places.map(placeCard).join("");
+    }
+    renderMap();
+}
+
+function renderMap() {
+    if (!window.L) return;
+    const el = $("[data-care-map]");
+    if (!state.map) {
+        state.map = L.map(el, { scrollWheelZoom: false });
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        }).addTo(state.map);
+        state.markers = L.layerGroup().addTo(state.map);
+    }
+    state.map.invalidateSize();
+    state.markers.clearLayers();
+
+    const points = [];
+    state.places.forEach((p, i) => {
+        const marker = L.circleMarker([p.lat, p.lon], {
+            radius: 7, weight: 2, color: "#fff", fillColor: CARE_COLORS[p.category] || "#0b7a6a", fillOpacity: 0.95,
+        }).bindPopup(`<b>${esc(p.name)}</b><br>${esc(CARE_LABELS[p.category] || "")}`);
+        marker.on("click", () => focusPlace(i, false));
+        marker.addTo(state.markers);
+        p._marker = marker;
+        points.push([p.lat, p.lon]);
+    });
+    if (state.care.lat !== null) {
+        L.circleMarker([state.care.lat, state.care.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#2563eb", fillOpacity: 1 })
+            .bindPopup("You are here").addTo(state.markers);
+        points.push([state.care.lat, state.care.lon]);
+    }
+    if (points.length) state.map.fitBounds(points, { padding: [30, 30], maxZoom: 15 });
+    else if (state.cities?.length) state.map.setView([28.6, 77.25], 10);
+}
+
+function focusPlace(i, fromList = true) {
+    const p = state.places[i];
+    if (!p) return;
+    $$(".place.focus").forEach((el) => el.classList.remove("focus"));
+    const card = $(`[data-place="${i}"]`);
+    card?.classList.add("focus");
+    if (fromList && state.map && p._marker) {
+        state.map.setView([p.lat, p.lon], Math.max(state.map.getZoom(), 15));
+        p._marker.openPopup();
+    } else {
+        card?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+}
+
+function locate() {
+    if (!navigator.geolocation) { toast("Location isn’t available in this browser"); return; }
+    toast("Finding your location…");
+    navigator.geolocation.getCurrentPosition((pos) => {
+        state.care.lat = +pos.coords.latitude.toFixed(5);
+        state.care.lon = +pos.coords.longitude.toFixed(5);
+        renderCareControls();
+        loadPlaces();
+    }, () => toast("Couldn’t get your location. Please pick a city instead."), { timeout: 10000 });
+}
+
 /* ---------------- chat ---------------- */
 function addMessage(role, html) {
     const log = $("[data-chat-log]");
@@ -701,6 +928,35 @@ document.addEventListener("click", (e) => {
             case "retry": route(); break;
         }
     }
+});
+
+// Find care controls
+document.addEventListener("click", (e) => {
+    const city = e.target.closest("[data-care-city]");
+    const cat = e.target.closest("[data-care-cat]");
+    const place = e.target.closest("[data-place]");
+    if (city) {
+        state.care.city = city.dataset.careCity;
+        state.care.lat = state.care.lon = null;
+        save("khurakh.city", state.care.city);
+        renderCareControls();
+        loadPlaces();
+    } else if (cat) {
+        state.care.category = cat.dataset.careCat;
+        renderCareControls();
+        loadPlaces();
+    } else if (place && !e.target.closest("a")) {
+        focusPlace(+place.dataset.place);
+    } else if (e.target.closest('[data-action="locate"]')) {
+        locate();
+    }
+});
+
+document.addEventListener("submit", (e) => {
+    if (!e.target.matches("[data-care-search]")) return;
+    e.preventDefault();
+    state.care.q = e.target.q.value.trim();
+    loadPlaces();
 });
 
 document.addEventListener("keydown", (e) => {

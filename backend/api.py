@@ -25,6 +25,7 @@ from services import ai  # noqa: E402
 from services.dataset import load_dataset  # noqa: E402
 from services.matcher import MedicineIndex, parse_ingredients  # noqa: E402
 from services.ocr_service import read_lines  # noqa: E402
+from services.places import Places  # noqa: E402
 
 # -------------------------------
 # APP
@@ -46,6 +47,7 @@ DATASET_PATH = DATASET_FILE if os.path.isabs(DATASET_FILE) else os.path.normpath
 df = load_dataset(DATASET_PATH)
 index = MedicineIndex(df)
 class_key = df["therapeutic_class"].str.strip().str.lower()
+places = Places(os.path.normpath(os.path.join(BASE_DIR, "..", "datasets", "places.csv")))
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 EMPTY = {"", "nan", "n/a", "na", "none", "not available"}
@@ -194,6 +196,24 @@ def medicines_by_class(name: str, limit: int = 24):
         len(df.at[i, "name"]),
     ))[: max(1, min(limit, 100))]
     return {"results": [row_payload(i) for i in ranked]}
+
+
+# -------------------------------
+# FIND CARE (hospitals, clinics, doctors, dentists, pharmacies)
+# -------------------------------
+@app.get("/cities")
+def list_cities():
+    return {"cities": places.cities(), "source": "© OpenStreetMap contributors"}
+
+
+@app.get("/places")
+def find_places(city: str = "", category: str = "", q: str = "", speciality: str = "",
+                lat: float | None = None, lon: float | None = None, limit: int = 50):
+    if category and category not in ("hospital", "clinic", "doctors", "dentist", "pharmacy"):
+        category = ""
+    return places.search(city=city or None, category=category or None, q=q.strip() or None,
+                         speciality=speciality.strip() or None, lat=lat, lon=lon,
+                         limit=max(1, min(limit, 200)))
 
 
 # -------------------------------

@@ -8,8 +8,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=9">
     <script src="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.js" defer></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 </head>
 <body>
 
@@ -36,6 +38,10 @@
             <a href="#/browse" data-nav="browse">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
                 <span>Browse</span>
+            </a>
+            <a href="#/care" data-nav="care">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><path d="M12 7v6M9 10h6"/></svg>
+                <span>Find care</span>
             </a>
             <a href="#/ask" data-nav="ask">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z"/></svg>
@@ -278,6 +284,59 @@
         </div>
     </section>
 
+    <!-- ============ FIND CARE ============ -->
+    <section data-page="care" hidden>
+        <div class="wrap page">
+            <a href="#/" class="back">← Home</a>
+            <div class="page-head">
+                <div>
+                    <h1>Find care near you</h1>
+                    <p class="muted">Hospitals, clinics, doctors, dentists and pharmacies in Delhi NCR.</p>
+                </div>
+            </div>
+
+            <div class="specialist-banner" data-specialist-banner hidden></div>
+
+            <div class="card care-controls">
+                <div class="care-row">
+                    <span class="care-label">City</span>
+                    <div class="chips care-cities" data-city-chips></div>
+                    <button type="button" class="btn btn-soft btn-sm" data-action="locate">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+                        Use my location
+                    </button>
+                </div>
+                <div class="care-row">
+                    <div class="tabs" data-care-tabs role="tablist">
+                        <button type="button" class="tab active" data-care-cat="">All</button>
+                        <button type="button" class="tab" data-care-cat="hospital">🏥 Hospitals</button>
+                        <button type="button" class="tab" data-care-cat="clinic">🩺 Clinics</button>
+                        <button type="button" class="tab" data-care-cat="doctors">👩‍⚕️ Doctors</button>
+                        <button type="button" class="tab" data-care-cat="dentist">🦷 Dentists</button>
+                        <button type="button" class="tab" data-care-cat="pharmacy">💊 Pharmacies</button>
+                    </div>
+                    <form class="care-search" data-care-search>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" name="q" placeholder="Search by name or area" autocomplete="off" aria-label="Search places">
+                    </form>
+                </div>
+            </div>
+
+            <p class="muted small care-count" data-care-count></p>
+            <div class="care-layout">
+                <div class="care-list" data-care-list></div>
+                <div class="care-map-wrap"><div class="care-map" data-care-map></div></div>
+            </div>
+
+            <div class="card specialists">
+                <h2>Looking for a specialist?</h2>
+                <p class="muted">Search for specialists on Google Maps, with ratings and up-to-date timings.</p>
+                <div class="chips" data-specialist-chips></div>
+            </div>
+            <p class="fineprint">Place data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Details may be out of date, so please check before visiting. In an emergency, call 112.</p>
+        </div>
+    </section>
+
     <!-- ============ ABOUT ============ -->
     <section data-page="about" hidden>
         <div class="wrap page narrow">
@@ -314,6 +373,7 @@
             <a href="#/scan">Scan</a>
             <a href="#/browse">Browse</a>
             <a href="#/ask">Ask AI</a>
+            <a href="#/care">Find care</a>
             <a href="#/compare">Compare</a>
             <a href="#/about">About &amp; privacy</a>
         </nav>
@@ -323,6 +383,6 @@
     </div>
 </footer>
 
-<script src="script.js?v=6"></script>
+<script src="script.js?v=10"></script>
 </body>
 </html>
