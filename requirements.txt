@@ -7,3 +7,4 @@ numpy==2.5.5
 openai==3.58.0
 easyocr==1.7.2
 opencv-python==5.1.0.95
+Pillow==13.0.0

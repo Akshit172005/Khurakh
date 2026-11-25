@@ -57,8 +57,16 @@ use tables. Never diagnose or prescribe doses for a specific person. End by sugg
 they confirm with a doctor or pharmacist when the question involves taking a medicine."""
 
 
+MAX_CACHE_ENTRIES = 5000
+
+
 def _key(text):
-    return re.sub(r"\s+", " ", str(text).lower()).strip()
+    return re.sub(r"\s+", " ", str(text).lower()).strip()[:100]
+
+
+def is_cached(query):
+    """True if a lookup for this query is already cached (no AI call needed)."""
+    return _key(query) in _cache
 
 
 def _as_bullets(value):
@@ -106,6 +114,8 @@ def lookup(query, ocr_text=None):
         "precautions": _as_bullets(data.get("precautions")),
     }
     with _lock:
+        if len(_cache) >= MAX_CACHE_ENTRIES:
+            _cache.pop(next(iter(_cache)))  # drop the oldest entry
         _cache[key] = medicine
         try:
             with open(CACHE_FILE, "w", encoding="utf-8") as f:

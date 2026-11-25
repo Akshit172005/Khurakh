@@ -1,3 +1,4 @@
+import os
 import re
 
 import cv2
@@ -40,7 +41,9 @@ def read_lines(image_path):
         lines.append((top, left, text, float(conf)))
 
     lines.sort(key=lambda item: (round(item[0] / 20), item[1]))
-    print("OCR lines:", [(t, round(c, 2)) for _, _, t, c in lines])
+    # Photos can show personal details (e.g. prescriptions): log the text only when debugging.
+    if os.environ.get("KHURAKH_DEBUG") == "1":
+        print("OCR lines:", [(t, round(c, 2)) for _, _, t, c in lines])
     return [(text, conf) for _, _, text, conf in lines]
 
 

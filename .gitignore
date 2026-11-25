@@ -8,3 +8,6 @@ notes
 .env
 backend/.env
 datasets/ai_learned.json
+
+# Uploaded or captured images saved by older versions of the app
+backend/temp_*

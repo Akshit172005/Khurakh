@@ -206,6 +206,7 @@ button { cursor: pointer; }
 .narrow { max-width: 760px; }
 .back { display: inline-flex; color: var(--muted); font-weight: 600; font-size: 14px; margin-bottom: 14px; }
 .back:hover { color: var(--primary); }
+.back-btn { background: none; border: 0; padding: 0; cursor: pointer; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
 .page-head p { margin-top: 4px; }
 .center-head { flex-direction: column; align-items: center; text-align: center; }

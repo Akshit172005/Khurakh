@@ -161,7 +161,12 @@ function toast(message) {
 
 async function api(path, options) {
     const res = await fetch(API + path, options);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+        const err = new Error(`HTTP ${res.status}`);
+        err.status = res.status;
+        if (res.status === 429) toast("Too many requests. Please wait a minute and try again.");
+        throw err;
+    }
     return res.json();
 }
 
@@ -398,7 +403,7 @@ function renderDetail() {
     const specialist = CLASS_SPECIALIST[String(med.therapeutic_class || "").toUpperCase()] || "General physician";
 
     $("[data-detail]").innerHTML = `
-        <a href="javascript:history.back()" class="back">← Back</a>
+        <button type="button" class="back back-btn" data-action="back">← Back</button>
         <div class="card detail-hero">
             <div class="detail-top">
                 <div>
@@ -499,7 +504,7 @@ function renderCompare() {
                 ${row("Composition", (m) => cell(m.composition))}
                 ${row("Used for", (m) => cell(m.uses))}
                 ${row("Side effects", (m) => cell(m.side_effects))}
-                ${row("Alternatives", (m) => alternatives(m).map(titleCase).join(", ") || `<span class="muted">—</span>`)}
+                ${row("Alternatives", (m) => esc(alternatives(m).map(titleCase).join(", ")) || `<span class="muted">—</span>`)}
                 ${row("Source", (m) => sourceBadge(m))}
             </tbody>
         </table></div>`;
@@ -604,7 +609,8 @@ async function runScan() {
     } catch (err) {
         console.error(err);
         setScanStep("adjust");
-        scanError("Can’t reach the server.", " Make sure the backend is running, then try again.");
+        if (err.status === 429) scanError("Too many scans.", " Please wait a minute and try again.");
+        else scanError("Can’t reach the server.", " Make sure the backend is running, then try again.");
     } finally {
         clearTimeout(timer);
     }
@@ -864,7 +870,10 @@ async function askQuestion(question, fromLink = false) {
             body: JSON.stringify({ message: question }),
         });
         const reply = String(data.reply || "");
-        if (!reply || reply.startsWith("Error:")) {
+        if (data.error === "rate_limited") {
+            typing.querySelector(".bubble").innerHTML =
+                "You’ve asked a lot of questions in a short time. Please wait a minute and try again.";
+        } else if (!reply || reply.startsWith("Error:")) {
             console.warn(reply);
             typing.querySelector(".bubble").innerHTML =
                 "Sorry, the assistant isn’t available right now. Please try again in a moment.";
@@ -932,6 +941,7 @@ document.addEventListener("click", (e) => {
             case "reset-scan": resetScan(); break;
             case "scan": runScan(); break;
             case "retry": route(); break;
+            case "back": if (history.length > 1) history.back(); else go("#/"); break;
         }
     }
 });

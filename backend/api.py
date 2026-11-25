@@ -1,13 +1,16 @@
 """Khurakh API: medicine search, strip scanning (OCR), categories and chat."""
 
+import asyncio
+import math
 import os
-import re
 import tempfile
 
-from fastapi import FastAPI, File, UploadFile
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -27,17 +30,46 @@ from services.dataset import load_dataset  # noqa: E402
 from services.matcher import MedicineIndex, parse_ingredients  # noqa: E402
 from services.ocr_service import read_lines  # noqa: E402
 from services.places import Places  # noqa: E402
+from services import security  # noqa: E402
 
 # -------------------------------
 # APP
 # -------------------------------
-app = FastAPI(title="Khurakh API")
+# Interactive API docs at /docs; set ENABLE_DOCS=0 in .env to hide them when sharing publicly.
+_docs = os.environ.get("ENABLE_DOCS", "1") != "0"
+app = FastAPI(title="Khurakh API", docs_url="/docs" if _docs else None,
+              redoc_url=None, openapi_url="/openapi.json" if _docs else None)
+
+# The website is served from this same origin, so CORS is only needed for the
+# optional separate dev server on port 5500.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=["http://127.0.0.1:5500", "http://localhost:5500"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
+
+API_PATHS = ("/search", "/upload", "/chat", "/classes", "/class", "/cities", "/places", "/health")
+MAX_BODY_BYTES = security.MAX_UPLOAD_BYTES + 1024 * 1024  # upload + form overhead
+
+
+@app.middleware("http")
+async def security_middleware(request: Request, call_next):
+    path = request.url.path
+    # Refuse oversized bodies before they are read or spooled to disk.
+    length = request.headers.get("content-length")
+    if length and length.isdigit() and int(length) > MAX_BODY_BYTES:
+        response = JSONResponse({"detail": "Request too large."}, status_code=413)
+    elif path.startswith(API_PATHS):
+        try:
+            security.check_rate(request, "api")
+            response = await call_next(request)
+        except HTTPException as exc:
+            response = JSONResponse({"detail": exc.detail}, status_code=exc.status_code)
+    else:
+        response = await call_next(request)
+    security.add_security_headers(path, response.headers)
+    return response
 
 # -------------------------------
 # DATA
@@ -50,8 +82,19 @@ index = MedicineIndex(df)
 class_key = df["therapeutic_class"].str.strip().str.lower()
 places = Places(os.path.normpath(os.path.join(BASE_DIR, "..", "datasets", "places.csv")))
 
-MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 EMPTY = {"", "nan", "n/a", "na", "none", "not available"}
+MAX_QUERY = 100          # characters accepted in a search or filter
+OCR_SLOTS = asyncio.Semaphore(2)  # at most 2 scans read at once (CPU heavy)
+
+
+def _short(text, limit=MAX_QUERY):
+    return str(text or "").strip()[:limit]
+
+
+def _looks_like_medicine_name(query):
+    """Only short, word-like queries go to the paid AI lookup."""
+    words = query.split()
+    return 2 <= len(query) <= 60 and len(words) <= 6 and any(c.isalpha() for c in query)
 
 
 def _clean(value):
@@ -114,8 +157,8 @@ def health():
 # SEARCH
 # -------------------------------
 @app.get("/search")
-def search(query: str):
-    query = query.strip()
+def search(request: Request, query: str):
+    query = _short(query)
     if len(query) < 2:
         return {"results": []}
 
@@ -124,6 +167,10 @@ def search(query: str):
         return {"results": [row_payload(i, score) for i, score in matches]}
 
     # Not in the catalogue: ask the AI, which first checks it's a real medicine.
+    if not _looks_like_medicine_name(query):
+        return {"results": []}
+    if not ai.is_cached(query) and not security.check_ai_budget(request):
+        return {"results": [], "ai_unavailable": True}
     try:
         medicine = ai.lookup(query)
     except ai.AIUnavailable:
@@ -135,23 +182,26 @@ def search(query: str):
 # SCAN (OCR)
 # -------------------------------
 @app.post("/upload")
-async def upload_image(file: UploadFile = File(...)):
-    if file.content_type and not file.content_type.startswith("image/"):
-        return {"source": "error", "message": "Please upload an image file (JPG or PNG)."}
+async def upload_image(request: Request, file: UploadFile = File(...)):
+    security.check_rate(request, "upload")
 
-    data = await file.read(MAX_UPLOAD_BYTES + 1)
-    if len(data) > MAX_UPLOAD_BYTES:
+    data = await file.read(security.MAX_UPLOAD_BYTES + 1)
+    if len(data) > security.MAX_UPLOAD_BYTES:
         return {"source": "error", "message": "That image is too large. Please use one under 10 MB."}
+    # Check the bytes are a real image of sane size; the browser's type and name aren't trusted.
+    try:
+        suffix = security.inspect_image(data)
+    except ValueError as exc:
+        return {"source": "error", "message": str(exc)}
 
-    suffix = os.path.splitext(file.filename or "")[1].lower()
-    if not re.fullmatch(r"\.[a-z0-9]{1,5}", suffix):
-        suffix = ".jpg"
-    # Random temp name: never trust the uploaded filename for paths.
+    # Random temp name: never use the uploaded filename for paths.
     with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
         tmp.write(data)
         temp_path = tmp.name
     try:
-        lines = [text for text, _ in read_lines(temp_path)]
+        # OCR is slow and CPU heavy: run it off the event loop, two at a time.
+        async with OCR_SLOTS:
+            lines = [text for text, _ in await run_in_threadpool(read_lines, temp_path)]
     finally:
         os.remove(temp_path)
 
@@ -164,9 +214,10 @@ async def upload_image(file: UploadFile = File(...)):
         medicine = row_payload(found["row"])
         return {"source": "database", "medicine": medicine, "confidence": found["confidence"], "read_text": read_text}
 
-    if found["brand_word"]:
+    brand_word = found["brand_word"]
+    if brand_word and (ai.is_cached(brand_word) or security.check_ai_budget(request)):
         try:
-            medicine = ai.lookup(found["brand_word"], ocr_text=read_text)
+            medicine = ai.lookup(brand_word, ocr_text=read_text[:500])
             if medicine:
                 return {"source": "ai", "medicine": ai_payload(medicine), "read_text": read_text}
         except ai.AIUnavailable:
@@ -189,7 +240,7 @@ def list_classes():
 
 @app.get("/class")
 def medicines_by_class(name: str, limit: int = 24):
-    rows = df.index[class_key == name.strip().lower()]
+    rows = df.index[class_key == _short(name).lower()]
     # Show medicines still on sale with a listed price first.
     ranked = sorted(rows, key=lambda i: (
         index.discontinued[i],
@@ -212,8 +263,12 @@ def find_places(city: str = "", category: str = "", q: str = "", speciality: str
                 lat: float | None = None, lon: float | None = None, limit: int = 50):
     if category and category not in ("hospital", "clinic", "doctors", "dentist", "pharmacy"):
         category = ""
-    return places.search(city=city or None, category=category or None, q=q.strip() or None,
-                         speciality=speciality.strip() or None, lat=lat, lon=lon,
+    # Ignore impossible coordinates (NaN, infinity, out of range) instead of crashing.
+    if lat is None or lon is None or not (math.isfinite(lat) and math.isfinite(lon)) \
+            or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        lat = lon = None
+    return places.search(city=_short(city) or None, category=category or None, q=_short(q) or None,
+                         speciality=_short(speciality) or None, lat=lat, lon=lon,
                          limit=max(1, min(limit, 200)))
 
 
@@ -221,14 +276,16 @@ def find_places(city: str = "", category: str = "", q: str = "", speciality: str
 # CHAT
 # -------------------------------
 class ChatRequest(BaseModel):
-    message: str
+    message: str = Field(max_length=2000)
 
 
 @app.post("/chat")
-def chat(req: ChatRequest):
-    message = req.message.strip()[:2000]
+def chat(request: Request, req: ChatRequest):
+    message = req.message.strip()
     if not message:
         return {"reply": ""}
+    if not security.check_ai_budget(request):
+        return {"reply": "", "error": "rate_limited"}
     try:
         return {"reply": ai.chat(message)}
     except ai.AIUnavailable:
