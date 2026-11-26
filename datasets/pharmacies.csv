@@ -1,0 +1,677 @@
+id,name,type,ownership,ownership_source,chain,jan_aushadhi,collection_only,speciality,address,city,postcode,opening_hours,website,lat,lon
+n6888435308,All India Institute of Medical Sciences (AIIMS) Blood Bank,blood_bank,government,tagged,,,,,,Delhi,110029,24/7,https://www.aiims.edu/,28.567314,77.210181
+n6895526384,"Apollo Hospital Blood Bank, Srita Vihar",blood_bank,private,tagged,,,,,,Delhi,110044,24/7,http://www.apollohospdelhi.com/contact-us,28.540667,77.283379
+n6895185767,Armed Forces Transfusion Centre Blood Bank,blood_bank,government,tagged,,,,,,Delhi,110010,24/7,https://delhi.gov.in/wps/wcm/connect/doit_drug/DoIT_Drug/Home/Blood+Bank,28.586587,77.117726
+n6888422586,Batra Hospital and Medical Research Centre Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110062,24/7,https://www.batrahospitaldelhi.org/,28.513065,77.245721
+n6895185764,Bensups Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110078,24/7,,28.592755,77.044193
+n6895185766,Bhagat Chandra Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110045,24/7,,28.593337,77.081147
+n6885031708,Blood Bank,blood_bank,private,assumed,,,,,,Delhi,,,https://www.sphdelhi.org,28.677691,77.224148
+n6885031763,Blood Bank Organisation,blood_bank,private,tagged,,,,,,Delhi,110005,24/7,http://www.bloodbank.org.com,28.642516,77.181747
+n6895185758,Brahm Shakti Hospital and Research Centre Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110084,24/7,http://www.brahmshaktihospital.com/index.php,28.71238,77.081229
+n6888422292,"Cardio Neuro Centre Blood Bank, AIIMS",blood_bank,government,tagged,,,,,,Delhi,110029,24/7,https://www.aiims.edu/en.html,28.566535,77.211341
+n6888422049,Central Poly Clinic Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110051,24/7,,28.636566,77.296432
+n6888422314,Deen Dayal Upadhayay Government Hospital's Blood Bank,blood_bank,government,tagged,,,,,,Delhi,,24/7,,28.62834,77.112112
+n6885031749,Delhi Heart and Lung Institute Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110055,24/7,http://www.dhli.com,28.641711,77.20539
+n6885031764,Dr. B. L. Kapoor Memorial Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110005,24/7,https://www.blkhospital.com/,28.643486,77.179588
+n6895180740,Dr. Baba Sahab Ambedkar Hospital Blood Bank,blood_bank,government,tagged,,,,,,Delhi,110085,24/7,https://delhi.gov.in/wps/wcm/connect/DOIT_DBSAH/dbsah/our+services/blood+bank,28.714838,77.113439
+n6888421996,Dr. Hedgewar Arogaya Sansthan Blood bank,blood_bank,government,tagged,,,,,,Delhi,110032,24/7,,28.655841,77.29362
+n6895185775,Dr. Ram Manohar Lohia Hospital Blood Bank,blood_bank,government,tagged,,,,,,Delhi,110001,24/7,https://rmlh.nic.in/,28.626484,77.2007
+n6895180737,E. S. I. Hospital Blood Bank,blood_bank,government,tagged,,,,,,Delhi,110015,24/7,http://www.esihospital.org/cont/index.php?jai=9,28.657388,77.129737
+n6895526383,Fortis Escort Heart Institute Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110025,24/7,https://www.fortisescorts.in/,28.56025,77.273465
+n6895185774,Fortis Flt. Lt. Rajan Dhall Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110070,24/7,https://www.fortishealthcare.com/,28.519371,77.160459
+n6895180750,"Fortis Hospital Blood Bank, Shalimar Bagh",blood_bank,private,tagged,,,,,,Delhi,110088,24/7,https://www.fortishealthcare.com/,28.709643,77.169174
+n6888421994,Guru Tegh Bahadur Hospital Blood Bank,blood_bank,government,tagged,,,,,,Delhi,110095,24/7,https://delhi.gov.in/wps/wcm/connect/doit_gtbh/GTBH/Home,28.684145,77.309352
+n6888422585,Hakeem Abdul Hameed Centenary Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110062,24/7,http://himsr.org/,28.514575,77.251981
+n6885031709,Hindu Rao Hospital Blood Bank,blood_bank,government,tagged,,,,,,Delhi,110007,24/7,http://www.hindurao.com/,28.67578,77.212151
+n6895526382,"Holy Family Hospital Blood Bank, South Delhi",blood_bank,private,tagged,,,,,,Delhi,110025,24/7,,28.562295,77.276864
+n6888422313,"Indian Red Cross Society (IRCS) Blood Bank, Central Delhi",blood_bank,private,tagged,,,,,,Delhi,110001,24/7,https://www.indianredcross.org/,28.618592,77.21078
+n6895185773,Indian Spinal Injuries Centre Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110070,24/7,,28.532759,77.141847
+n6888422591,Institute of Liver and Biliary Sciences Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110070,24/7,https://www.ilbs.in/,28.506402,77.165351
+n6888422273,Jai Prakash Narayan Apex Trauma Centre Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110029,24/7,http://www.jpnatc.com/,28.568208,77.200889
+n6895525797,Kalra Hospital and Shri Ram Cardiothoracic and Neurosciences Center (SRCNC) Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110015,24/7,,28.655234,77.13873
+n6885031723,"Kasturba Hospital Blood Bank, Daryaganj",blood_bank,government,tagged,,,,,,Delhi,110006,24/7,http://www.kasturbahospital.org/,28.649214,77.237333
+n6895180731,Lal Bahadur Shastri Hospital Blood Bank,blood_bank,government,tagged,,,,,,Delhi,110091,24/7,,28.617978,77.31174
+n6888422054,"Lions Blood Bank, East Delhi",blood_bank,private,tagged,,,,,,Delhi,110092,24/7,,28.641264,77.309468
+n6895180745,"Lions Blood Bank, Shlimar Bagh",blood_bank,private,tagged,,,,,,Delhi,110088,24/7,,28.704052,77.162382
+n6895180738,Maharaja Agrasen Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110026,24/7,https://www.mahdelhi.com/,28.674001,77.133795
+n6895185765,Mata Chanan Devi Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110058,24/7,https://mcdh.in/index.aspx,28.61895,77.078222
+n6888422055,"Max Super Specialty Hospital Blood Bank, Patparganj",blood_bank,private,tagged,,,,,,Delhi,110092,24/7,https://www.maxhealthcare.in/index.php/hospital-network/max-super-speciality-hospital-patparganj,28.633217,77.30892
+n6888422590,"Max Super Specialty Hospital Blood Bank, Saket",blood_bank,private,tagged,,,,,,Delhi,110017,24/7,,28.527454,77.211926
+n6888422584,Mission Jan Jagriti Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110041,24/7,http://www.missionjanjagriti.org/,28.681359,77.082131
+n6895180736,"Mission Jan Jagriti Blood Bank, North East Delhi",blood_bank,private,tagged,,,,,,Delhi,110026,9:30-17:30,http://www.missionjanjagriti.org/,28.673887,77.135754
+n6888422293,Moolchand hospitals blood bank,blood_bank,private,tagged,,,,,,Delhi,110024,24/7,https://www.moolchandhealthcare.com/,28.566845,77.235568
+n6888422301,National Heart Institute Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110065,24/7,https://www.nationalheartinstitute.com/,28.557391,77.245581
+n6885031739,Northern Railway Central Hospital Blood Bank,blood_bank,government,tagged,,,,,,Delhi,110029,24/7,,28.636617,77.21737
+n6895218156,"Park Hospital Blood Bank, North West Delhi",blood_bank,private,tagged,,,,,,Delhi,110018,24/7,https://parkhospital.in/,28.651744,77.093129
+n6895180743,Pitampura Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110034,24/7,http://www.pitampurabloodbank.org,28.699971,77.125515
+n6888422272,Primus Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110021,24/7,,28.592926,77.181352
+n6888422588,Pushpawati Singhania Research Institute Blood bank,blood_bank,private,tagged,,,,,,Delhi,110017,24/7,https://www.psrihospital.com/,28.532943,77.225497
+n6895180741,Rajiv Gandhi Cancer Institute and Research Center Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110085,24/7,https://www.rgcirc.org/,28.716808,77.111406
+n6888422587,"Rotary Blood Bank, Tughlakabad",blood_bank,private,tagged,,,,,,Delhi,110062,24/7,https://www.rotarybloodbank.org/,28.51343,77.24266
+n6888422312,Safdarjung Hospital Blood Bank,blood_bank,government,tagged,,,,,,Delhi,110029,24/7,https://www.vmmc-sjh.nic.in/,28.567785,77.205596
+n6888422589,Saket City Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110017,24/7,http://www.saketcityhospital.com,28.527537,77.214403
+n6895180744,Saroj Super Speciality Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110085,24/7,https://www.sarojhospital.com/,28.706679,77.129405
+n6885031762,Sir Ganga Ram Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,,24/7,,28.638201,77.189305
+n6895180739,Sri Balaji Action Medical Institute Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110063,24/7,,28.673721,77.110231
+n6885031722,St. Stephen's Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110054,24/7,https://www.ststephenshospital.org/,28.666895,77.214344
+n6885031740,Sucheta Kriplani Hospital's Blood Bank,blood_bank,government,tagged,,,,,,Delhi,110001,24/7,,28.635422,77.213189
+n6885031693,Sunder Lal Jain Charitable Hospital Blood Bank,blood_bank,private,tagged,,,,,,Delhi,110052,24/7,http://www.sljhospital.com/,28.691817,77.181463
+n6885031707,Sushruta Trauma Centre Blood Bank,blood_bank,government,tagged,,,,,,Delhi,110054,24/7,http://www.mamc.delhiGovernmentnic.in/stc-blood.htm,28.679808,77.228384
+n6888422294,"White Cross Blood Bank, New Delhi",blood_bank,private,tagged,,,,,,Delhi,110065,24/7,,28.560704,77.253603
+n10901628317,13 Pharmacy,general_store,private,assumed,,,,,,Delhi,,,,28.741558,77.132171
+n12828356140,Aggarwal Medicose,general_store,private,assumed,,,,,,Delhi,,,,28.709704,77.122542
+n9958195063,Ambey Medical and Opticals,general_store,private,assumed,,,,,,Delhi,,,,28.567835,77.237101
+n14292547981,Amit Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.677922,77.205852
+n12896513996,Arora AG & Medical Store,general_store,private,assumed,,,,,,Delhi,,,,28.632488,77.206674
+n12896513991,Beli Ram Chemist,general_store,private,assumed,,,,,,Delhi,,,,28.633461,77.206242
+n13110018830,Bharat Chemists,general_store,private,assumed,,,,,,Delhi,,,,28.683131,77.201052
+n14093702369,ChemCos Pharmacy,general_store,private,assumed,,,,,,Delhi,,,,28.690939,77.201448
+n12896534723,Chemist,general_store,private,assumed,,,,,53,Delhi,,,,28.632646,77.206655
+n12046734574,Chemist,general_store,private,assumed,,,,,,Delhi,,,,28.525995,77.236775
+n14064275427,Chemist Shop,general_store,private,assumed,,,,,,Delhi,,,,28.688213,77.209785
+n10893067287,Delhi Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.627218,77.279577
+n12135560708,Delhi Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.646396,77.187857
+n12067645950,Durga Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.736383,77.120763
+n14093702379,Durga Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.689884,77.201708
+n11949229003,Gopi Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.584981,77.071513
+n11916137244,Goyal Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.617386,77.03068
+n12495412616,Heema Medical Store,general_store,private,assumed,,,,,,Delhi,,,,28.70019,77.208321
+n12828232563,Himalaya Welness Company,general_store,private,assumed,,,,,,Delhi,,,,28.706869,77.123481
+n13185876115,Jan Aushadaliya,general_store,private,assumed,,,,,,Delhi,,,,28.600962,77.316066
+n12896607635,Jan Ayush Kendra,general_store,private,assumed,,,,,,Delhi,,,,28.633457,77.207323
+n12492387151,Keshav Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.617562,77.030675
+n13814207887,Khatu Shyam Medicos,general_store,private,assumed,,,,,"42/1, Gali No. 1",Delhi,,,,28.562642,77.195168
+n12401365360,Long Life Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.585441,77.071483
+n8984990861,Manoj Chemist,general_store,private,assumed,,,,,,Delhi,,,,28.68711,77.18348
+n14093702375,Medi Plus Pharma,general_store,private,assumed,,,,,,Delhi,,,,28.690305,77.20166
+n2969360764,Mediways Chemist,general_store,private,assumed,,,,,,Delhi,,24/7,,28.597654,77.295024
+n12896534724,Mohon Lal,general_store,private,assumed,,,,,,Delhi,,,,28.632606,77.206771
+n12495392452,Nulife Chemist,general_store,private,assumed,,,,,,Delhi,,24/7,,28.700845,77.208557
+n13204299229,Pharmacy,general_store,private,assumed,,,,,,Delhi,,,,28.716613,77.113457
+n12046734575,Pharmacy Chemist,general_store,private,assumed,,,,,,Delhi,,,,28.525866,77.236565
+n13814393103,Piplani Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.560742,77.197235
+w1492873258,Ram Medicos,general_store,private,assumed,,,,,,Delhi,110080,,,28.4971,77.249306
+n12135624520,Raman Medicos,general_store,private,assumed,,,,,"15A/28, Saraswati Marg",Delhi,,,,28.646761,77.187968
+n13626640998,Sai Kirpa Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.608923,77.292421
+n10690514227,Shanti store,general_store,private,assumed,,,,,,Delhi,,,,28.60081,77.225763
+n11916137242,Shivam Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.617243,77.030678
+n14292547983,Shivaye Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.677904,77.205733
+n13814207882,Shri Krishna Pharma,general_store,private,assumed,,,,,,Delhi,,,,28.562678,77.194899
+n11802232771,Skinos Pharmacy,general_store,private,assumed,,,,,,Delhi,,,,28.68082,77.20776
+n9641236116,Umed Medicos,general_store,private,assumed,,,,,Mandawali Fazalpur,Delhi,110092,"Mo-Su 09:00-15:00, 17:00-23:00",,28.622668,77.290312
+n12135624526,Unique Medicos,general_store,private,assumed,,,,,"15A/44, Saraswati Marg",Delhi,,,,28.647065,77.188226
+n13185870804,Vansh Pharmacy,general_store,private,assumed,,,,,,Delhi,,,,28.600946,77.316003
+n11916094461,Vinod Medicos,general_store,private,assumed,,,,,,Delhi,,,,28.616824,77.030663
+n13204299230,Zeelab Pharmacy,general_store,private,assumed,,,,,,Delhi,,,,28.714158,77.110128
+n12373166493,पाल मेडिकल स्टोर,general_store,private,assumed,,,,,,Delhi,,,,28.616475,77.027906
+n11985412785,Doctor Anand Imaging,imaging,private,assumed,,,,,,Delhi,,,,28.643652,77.298456
+n9111080043,Malhotra Clinic,imaging,private,assumed,,,,"gynaecology, radiology",A-131,Delhi,,,,28.634961,77.304156
+n11264480525,Molecular imaging & therapy,imaging,private,assumed,,,,,,Delhi,,,,28.559877,77.206016
+n12451177806,Moon Star Imaging And Path Lab,imaging,private,assumed,,,,radiology,,Delhi,,,,28.616496,77.033165
+n11946557046,Agilus Diagnostics,lab,private,assumed,,,,,,Delhi,,,,28.613603,77.032646
+n7184365605,Anmol Multispeciality Polyclinic and Diagnostic Center,lab,private,assumed,,,,"general, gynaecology, orthopaedics, physiotherapy, laproscopy",,Delhi,,,,28.50535,77.198575
+n12896611359,Apollo Diagnostica Bones & Joints Clinic,lab,private,assumed,,,,,,Delhi,,,,28.632536,77.207086
+n10593786418,Asha Wellness Health Care Blood Collection Centre,lab,private,assumed,,,,blood check,47,Delhi,110033,,,28.731077,77.174311
+n7545203165,Atul Path Labs and Eye Clinic,lab,private,assumed,,,,,,Delhi,110085,,,28.710135,77.116688
+n13830892560,Bansal Dental Clinic,lab,private,assumed,Dr Lal PathLabs,,,,,Delhi,,,,28.680984,77.204256
+n12647123169,Cee Dee Diagnosis,lab,private,assumed,,,,,,Delhi,,,,28.595215,77.041192
+n13227552214,Central Diagnostics,lab,private,assumed,,,,,,Delhi,,,,28.594275,77.047453
+n13569451051,Chandan Diagnostics,lab,private,assumed,,,,,,Delhi,,,,28.715181,77.138792
+n12647113745,City Imaging & Clinical Labs,lab,private,assumed,,,,,,Delhi,,,,28.59611,77.040575
+n4472287192,CRL diagnostics,lab,private,assumed,,,,,,Delhi,,,,28.671663,77.156219
+n12426311439,CRL Diagnostics,lab,private,assumed,,,yes,,,Delhi,,,,28.617488,77.030678
+n7544955440,Delhi Diagnostic Centre,lab,private,assumed,,,,,,Delhi,110025,,,28.572765,77.272467
+n13094410506,Diagnum Healthcare,lab,private,assumed,,,yes,,,Delhi,,,,28.540753,77.278291
+n7171438584,Doctor Lal Path Labs,lab,private,assumed,Dr Lal PathLabs,,,,,Delhi,,,,28.621987,77.291893
+n7813122578,Doctor Lal Path Labs,lab,private,assumed,Dr Lal PathLabs,,,,,Delhi,,,,28.627942,77.308173
+n11455256725,Doctor Lal Path Labs,lab,private,assumed,Dr Lal PathLabs,,,,,Delhi,,,,28.737663,77.116288
+n10823572374,Doctor Lal PathLabs,lab,private,assumed,Dr Lal PathLabs,,,clinical pathology,,Delhi,,,,28.717631,77.171015
+n11091110562,Doctor Lal PathLabs,lab,private,assumed,Dr Lal PathLabs,,,,,Delhi,,Mo-Sa 06:30-21:00; Su 06:30-19:30,,28.63933,77.292718
+n5799063063,Doctor Lal Pathlabs,lab,private,assumed,Dr Lal PathLabs,,,,,Delhi,,,,28.629632,77.217057
+n10888962472,Doctor Lal PathLabs,lab,private,assumed,Dr Lal PathLabs,,,,,Delhi,,,,28.714513,77.17697
+n11982456709,Doctor Path Labs,lab,private,assumed,,,,blood check,,Delhi,,,,28.659918,77.282962
+n11876288782,Dr Dangs Lab,lab,private,assumed,,,yes,,,Delhi,,,,28.563172,77.268931
+n12208769447,Dr Lal Path Labs,lab,private,assumed,Dr Lal PathLabs,,,pathology,,Delhi,,,,28.567953,77.24689
+n12647113748,Dr Lal Path Labs,lab,private,assumed,Dr Lal PathLabs,,,,,Delhi,,,,28.595558,77.040632
+n13097409633,Dr. Charu Kohli clinic,lab,private,assumed,,,,,,Delhi,,,,28.57063,77.229985
+n11802205277,Dr. Dangs Lab,lab,private,assumed,,,,,,Delhi,,,,28.679014,77.208
+n11816413426,Dr. Lal Path Lab,lab,private,assumed,Dr Lal PathLabs,,,,,Delhi,,,,28.710602,77.215123
+n3486491563,Dr. Lal Pathlabs,lab,private,assumed,Dr Lal PathLabs,,,,"Sector-18, Rohini",Delhi,10089,,,28.738959,77.136321
+n8985895114,Dr. Lal Pathlabs,lab,private,assumed,Dr Lal PathLabs,,,,,Delhi,,,,28.692055,77.177165
+n11648825608,Dr. Lalchandani Labs,lab,private,assumed,,,,,,Delhi,,,,28.549313,77.234819
+n13180524582,Dr. LalPathLabs,lab,private,assumed,Dr Lal PathLabs,,,pathology,,Delhi,,,,28.601704,77.314553
+n12828293687,Dr.Lal PathLabs,lab,private,assumed,Dr Lal PathLabs,,,,"148, Rohini",Delhi,,,,28.706832,77.126607
+n7543715757,Durga Diagnostic Centre,lab,private,assumed,,,,,,Delhi,110041,,,28.679309,77.049841
+n12185761735,Eskay Lab,lab,private,assumed,,,,clinical pathology,321,Delhi,,"Mo-Su 08:00-12:00, 18:00-19:00",,28.617555,77.295389
+n13453273194,H.O.D. - Blood Test Centre,lab,private,assumed,,,yes,,,Delhi,,,,28.608048,77.292511
+n12647158005,Har Asha,lab,private,assumed,,,,,,Delhi,,,,28.591684,77.045179
+n10049925996,HOD Rohini - House Of Diagnostics,lab,private,tagged,,,,"clinical pathology, clinical laboratory, radiology, diagnostic radiology","1/4, Outer Ring Road",Delhi,110085,,https://www.hod.care/locate-us/north-delhi/rohini,28.710642,77.136425
+n14397972396,House of Diagnostics,lab,private,assumed,,,,blood check,,Delhi,,,,28.642428,77.178764
+n12647123157,House of Diagnostics,lab,private,assumed,,,,,,Delhi,,,,28.594744,77.041887
+n12784288699,House of Diagnostics,lab,private,assumed,,,,,,Delhi,,,,28.622017,77.291977
+n13094422472,Immuno Diagnostics Private Limited,lab,private,assumed,,,,clinical pathology,,Delhi,,,,28.536625,77.275487
+n11513601188,KC Pathology,lab,private,assumed,,,,,,Delhi,,,,28.737312,77.109695
+n7132767304,Kegan Path Labs,lab,private,assumed,,,,,,Delhi,,,,28.538212,77.21146
+n9085975369,Max Lab,lab,private,assumed,,,,,B Block,Delhi,110095,,,28.679766,77.311269
+n13462305601,Max Lab,lab,private,assumed,,,,,,Delhi,,,,28.723475,77.127711
+n13227576859,Medanta Labs,lab,private,assumed,,,,blood check,,Delhi,,,,28.593227,77.046589
+n11876277181,Medanta Labs,lab,private,assumed,,,yes,,,Delhi,,,,28.563093,77.269031
+n12647123144,Metropolis,lab,private,assumed,Metropolis,,,,,Delhi,,,,28.595231,77.041159
+n12828302099,Nasa Pathology,lab,private,assumed,,,,blood check,,Delhi,,,,28.706838,77.126707
+n7292326028,National Centre for Disease Control's Diagnostics,lab,private,assumed,,,,,,Delhi,110054,,https://www.ncdc.gov.in/,28.67934,77.223528
+n12390139062,NDNC Diagnostics,lab,private,assumed,,,,"blood check, diagnostic radiology",,Delhi,,,,28.615229,77.032844
+n13192478575,"Nobel Diagnostics, Nobel Gynae Clinic",lab,private,assumed,,,,,,Delhi,,,,28.561878,77.253194
+n8987550834,North Delhi Pathological Clinic,lab,private,assumed,,,,,,Delhi,,,,28.678612,77.194385
+n11218264034,O2 diagnostics,lab,private,assumed,,,,,,Delhi,,,,28.630728,77.275559
+n11579800256,Orbit+,lab,private,assumed,,,,,,Delhi,,,,28.710898,77.136696
+n7116531172,Paramount Diagnostic Centre,lab,private,assumed,,,,,,Delhi,,,,28.537146,77.268803
+n9111080040,Pathkind Labs,lab,private,assumed,Pathkind Labs,,,,,Delhi,,"Mo-Sa 07:00-20:00, Su 07:00-14:00",,28.634909,77.304285
+n11837484610,Pushkar Path Lab,lab,private,assumed,,,,,,Delhi,,,,28.596694,77.123139
+n12495423238,Rudra Diagnostic Centre,lab,private,assumed,,,,blood check,"140, Kingway Camp, Mahatma Gandhi Marg",Delhi,110009,,,28.698226,77.205415
+n12424520101,Saras Medical Services,lab,private,assumed,,,yes,,"D-40, Service Road",Delhi,,Mo-Sa 09:00-18:00,,28.615976,77.031594
+n12535573543,SGD Diagnostic Centre,lab,private,assumed,,,,,,Delhi,,,,28.65726,77.203419
+n6545010369,Shivinya Pathlabs,lab,private,assumed,,,,,D-1A/3,Delhi,110068,Mo-Sa 08:00-21:00; Su 08:00-14:30,,28.507612,77.19939
+n11048830038,Shreya Diagnostic Centre,lab,private,assumed,,,,,"361, Bhalswa Dairy",Delhi,,,,28.742294,77.16597
+n11837682532,SM Diagnostics,lab,private,assumed,,,,,,Delhi,,,,28.623129,77.291073
+n11878988058,Sood Medical Centre,lab,private,assumed,,,,,,Delhi,,24/7,,28.594461,77.122016
+n12647084500,Soulaia Healthcare,lab,private,assumed,,,,,,Delhi,,,,28.591644,77.045179
+n12647158006,Supersijo Pharmacia,lab,private,assumed,,,,,,Delhi,,,,28.591669,77.045151
+n11938596745,Tycho Healthcare Diagnostics,lab,private,assumed,,,,,,Delhi,,,,28.584011,77.07113
+n12909608801,Aapka Dawa Bazaar,medical_supply,private,assumed,,,,,Chotu Ram Marg,Delhi,110085,Mo-Su 09:00-22:00,,28.71297,77.108942
+n13227545051,Aastha medicos,medical_supply,private,assumed,,,,,,Delhi,,,,28.59302,77.046388
+n6063364579,Chawla Medicos,medical_supply,private,assumed,,,,,,Delhi,,,,28.653706,77.189157
+n11688160169,Chirag Medicos,medical_supply,private,assumed,,,,,,Delhi,,,,28.515759,77.107432
+n9081969384,Cloudy CGHS Dispensary,medical_supply,government,name,,,,,"Block G, Sri Niwaspuri",Delhi,110065,Mo-Sa 07:30-15:00,,28.564251,77.256281
+n11693538337,GAUTAM MEDICOSE,medical_supply,private,assumed,,,,,,Delhi,,,,28.689334,77.29981
+n13227576858,Goodwill Medicos,medical_supply,private,assumed,,,,,,Delhi,,,,28.593249,77.046612
+n11690587736,GUPTA MEDICAL STORE,medical_supply,private,assumed,,,,,,Delhi,,,,28.687876,77.291872
+n13911997192,Home Health Rental,medical_supply,private,assumed,,,,,"A-49/50, opposite lal mandir, Block C, Ram Datt Enclave, Uttam Nagar",Delhi,110059,Mo-Su 11:00-21:00,https://home-health-rental.grexa.site/,28.622006,77.06518
+n11896843340,Monarch Scientific,medical_supply,private,assumed,,,,,,Delhi,,,,28.596412,77.133936
+n8984990836,MS Medicals,medical_supply,private,assumed,,,,,,Delhi,,,,28.687724,77.186036
+n13626633401,Rachit Medical store,medical_supply,private,assumed,,,,,,Delhi,,,,28.608537,77.291585
+n11818530464,Sai Medicos,medical_supply,private,assumed,,,,,,Delhi,,,,28.587358,77.169366
+w953265985,Sanyam medicos,medical_supply,private,assumed,,,,,,Delhi,,,,28.606537,77.063641
+n7704992044,Singla Medicos,medical_supply,private,assumed,,,,,,Delhi,,,,28.713704,77.109375
+n12896537197,SNG Surgical,medical_supply,private,assumed,,,,,,Delhi,,,,28.633221,77.207306
+n13236412279,Vardhaman Medicose,medical_supply,private,assumed,,,,,,Delhi,,,,28.660792,77.273046
+n993723109,98.3,pharmacy,private,assumed,,,,,,Delhi,,,,28.590284,77.058961
+n6459196251,98.4°,pharmacy,private,assumed,,,,,,Delhi,,,,28.540632,77.257395
+n13626745470,A+ Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.608132,77.292612
+n10015351985,AGARWAL MEDICAL STORE,pharmacy,private,assumed,,,,,MAIN ROAD MAUJPUR,Delhi,110053,,,28.68997,77.270838
+n6411418990,Aggarwal Medical Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.501321,77.182852
+n13073526114,AGGARWAL MEDICOS,pharmacy,private,assumed,,,,,,Delhi,,"Mo-Su,PH 09:00-22:00",,28.562139,77.207654
+n10706594899,Aggarwal Mediways,pharmacy,private,assumed,,,,,,Delhi,,,,28.73263,77.162117
+n6911979912,Aggarwal Sons Medical Mart,pharmacy,private,assumed,,,,,,Delhi,,,,28.507109,77.17649
+n13982684000,Agroha Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.568483,77.219493
+n13982741957,Akash Medicos,pharmacy,private,assumed,,,,,G-60,Delhi,,,,28.573694,77.217152
+n9104868777,Akshay Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.520123,77.179679
+n6168884755,All India Chemist,pharmacy,private,assumed,,,,,IGNOU Road,Delhi,,Mo-Su 09:00-22:30,,28.507423,77.199882
+n6221536872,All India Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.52514,77.155133
+n6120508692,All India Medicos,pharmacy,private,assumed,,,,,,Delhi,,24/7,,28.561857,77.207623
+n13546472887,All India Pharmacy,pharmacy,private,assumed,,,,,Lajpat Nagar 4,Delhi,110024,,,28.562887,77.237813
+n13227568240,All Well pharmacy,pharmacy,private,assumed,,,,,,Delhi,,"Mo-Su,PH 08:00-22:30",,28.594597,77.047778
+n4566329195,Amanjot Herbal India,pharmacy,private,assumed,,,,,"D-43, Ranjeet vihar",Delhi,110041,Mo-Sa 10:00-19:00,https://www.imcbusiness.com/,28.654694,77.069034
+n4005319497,Anand Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.493577,77.184468
+n10576036741,Anand Drug Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.600129,77.227432
+n5136990526,Anand Medical Stores,pharmacy,private,assumed,,,,,"21, Malcha Marg",Delhi,110021,,,28.602377,77.1869
+n12644674893,Annapurna Medical,pharmacy,private,assumed,,,,,,Delhi,,,,28.589626,77.071797
+n5909689001,Anupam Chemist,pharmacy,private,assumed,,,,,"65, IGNOU Road",Delhi,110068,,,28.516427,77.205962
+n12647087327,Apical Medicine And Health Care Products,pharmacy,private,assumed,,,,,,Delhi,,,,28.592383,77.045167
+n11876276360,Apna Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.563137,77.26898
+n5784310847,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,8,Delhi,,24/7,,28.633791,77.217038
+n14162780394,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,Rajeswar Arya Marg,Delhi,,Mo-Su 07:00-23:00,,28.570759,77.219941
+n6053796781,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,Mo-Su 07:00-23:00,,28.575225,77.241556
+n6640868219,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,Mo-Su 08:00-23:00,,28.56914,77.237617
+n11242142957,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,24/7,,28.548675,77.167079
+n13227545612,Apollo pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,"Mo-Su,PH 07:00-23:00",,28.594627,77.047818
+n993722911,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.588872,77.062204
+n3476213754,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.694317,77.204053
+n5342570534,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.736466,77.12092
+n5433538363,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.522071,77.2151
+n5534281912,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.660058,77.317221
+n5550775605,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.53368,77.231106
+n5586450861,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.536507,77.212196
+n6458623082,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.54221,77.253233
+n10287043734,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.618648,77.284763
+n12052474063,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.633726,77.208513
+n12592577912,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.630892,77.305956
+n12647146205,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.592265,77.041785
+n12754622519,Apollo Pharmacy,pharmacy,private,tagged,Apollo Pharmacy,,,,,Delhi,,,,28.723533,77.127358
+n12800054372,Apollo Pharmacy,pharmacy,private,tagged,Apollo Pharmacy,,,,,Delhi,,,,28.553228,77.240702
+n13301671968,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.600855,77.316082
+n13626578185,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.607891,77.293805
+n13780597064,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.572439,77.167134
+n13811229501,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.714287,77.129494
+n13816044077,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.537202,77.248588
+n13894936631,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.633416,77.281401
+n14412247721,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.574995,77.175689
+w1097550743,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Delhi,,,,28.5458,77.187854
+n11837484625,Army Medical And General Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.596339,77.122953
+n14201308591,Arogya Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.570584,77.219676
+n2969360765,Arora Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,Mo-Su 08:30-22:00,,28.597566,77.294998
+n10772656194,Ashirwad Ayurvedic Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.72359,77.165837
+n10630268912,Astha Medicare,pharmacy,private,assumed,,,,,1600,Delhi,110033,,,28.727288,77.164642
+n14016820489,Ayushman Arogya Mandir,pharmacy,private,assumed,,,,,,Delhi,,,,28.584011,77.215174
+n6620973565,Baba Nanak Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.538156,77.198593
+n9562708320,Bade Miyan & Sons Medicos,pharmacy,private,assumed,,,,,"E-145, Gali #5",Delhi,,,,28.623234,77.294854
+n11837484620,Balaji Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.59646,77.123007
+n2474266967,Batra Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.525109,77.205755
+n6064335435,Batra Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.533689,77.208772
+n14041377387,Baxico Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.568722,77.242434
+n11341232376,Bhagat medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.500749,77.313875
+n4076672535,Bhagwati Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.646701,77.213244
+n13644931673,Bhagwati Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.681379,77.200535
+n14344937789,Bharat Chemists Plus,pharmacy,private,assumed,,,,,,Delhi,,,,28.671284,77.184729
+n1305481204,Bharat Medical Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.618614,77.286395
+n13624573652,Bharat Medical Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.556949,77.232827
+n12669938834,Bharat Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.721327,77.136605
+n11886528852,Bhartiya Medical General Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.593479,77.121953
+n14177569071,Bhutani Medical Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.574875,77.210185
+n13569624288,Bhutani Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.704515,77.140734
+n11224985474,Binni medicose,pharmacy,private,assumed,,,,,,Delhi,,Mo-Su 10:00-22:00,,28.495666,77.324755
+n10015351974,BRIJWASI MEDICAL,pharmacy,private,assumed,,,,,MAUJPUR MAIN ROAD,Delhi,110053,Mo-Su 10:00-22:00,,28.689806,77.271467
+n14107314066,Brothers Medicare,pharmacy,private,assumed,,,,,,Delhi,,,,28.691949,77.207479
+n14107341430,Brothers Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.691885,77.20766
+n5487020905,Care,pharmacy,private,assumed,,,,,23,Delhi,,,,28.537712,77.213384
+n14398243555,Care Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.64245,77.178926
+n14039794510,Central Government Health Scheme (Dispensary),pharmacy,government,name,,,,,,Delhi,,,,28.582595,77.225009
+w436880394,CGHS Dispensary,pharmacy,government,name,,,,,,Delhi,,,,28.684878,77.131531
+n11022387613,Chauhan Mediways,pharmacy,private,assumed,,,,,,Delhi,,,,28.745238,77.160316
+n12513788842,Chaurasiya Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.616933,77.026695
+n7389802099,chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.713968,77.21656
+n13833575919,Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.574154,77.210059
+n13301682621,Chemist Point,pharmacy,private,assumed,,,,,,Delhi,,,,28.600878,77.316101
+n4927146057,Chemist shop,pharmacy,private,assumed,,,,,,Delhi,,,,28.560589,77.207053
+n7389579740,chemist shop,pharmacy,private,assumed,,,,,,Delhi,,,,28.702617,77.20755
+n10589065506,Chemist Shop,pharmacy,private,assumed,,,,,,Delhi,,,,28.591634,77.243462
+n10951313541,Chhabra Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.743671,77.160185
+n11938596744,City Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.583775,77.071164
+n13266053777,City Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.6285,77.278239
+n13982741903,Cosmedo,pharmacy,private,assumed,,,,,G-99,Delhi,,,,28.573787,77.217155
+n12525428191,Cosmos Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.586828,77.071211
+n14398243541,Crown Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.642429,77.178797
+n13404073405,Crown Vet,pharmacy,private,assumed,,,,,,Delhi,,,,28.565091,77.248515
+n12430666828,Cure Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.618007,77.031982
+n13644931669,Davaindia,pharmacy,private,assumed,,,,,,Delhi,,,,28.680885,77.20088
+n7138493174,Delhi Government Dispensary,pharmacy,government,name,,,,,,Delhi,,,,28.600973,77.068381
+w1154724897,Delhi Government Dispensary (North District),pharmacy,government,name,,,,,,Delhi,110033,,,28.722591,77.169795
+n13227533998,DN Discount Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.592871,77.045615
+n5960767986,Durga chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.532863,77.217777
+n12669938833,Durga Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.721661,77.136463
+n5960793691,eeshwar,pharmacy,private,assumed,,,,,,Delhi,,,,28.534086,77.217041
+n11891024856,Empire Stores Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.596404,77.134674
+w1388569377,Employee State Insurance Dispensary,pharmacy,private,assumed,,,,,Grand Trunk Road,Delhi,110032,07:30-19:30; Sa[2] 07:30-13:30,,28.673638,77.275014
+n11210270018,Fairdeal enterprises,pharmacy,private,assumed,,,,,street number 10,Delhi,,,,28.63103,77.276464
+n5433538543,Fortis Healthworld,pharmacy,private,assumed,,,,,,Delhi,,,,28.522551,77.214504
+n14100954587,Fruit Corner Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.567621,77.221063
+n11113323429,GACSS Pharmarcy,pharmacy,private,assumed,,,,,"9;10, Indraprastha Extension",Delhi,110092,,,28.636733,77.304862
+n14384519676,Gandhi Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.644247,77.17847
+n11953844745,Ganpati Chemist Cosmetic Opticals,pharmacy,private,assumed,,,,,,Delhi,110096,,,28.599696,77.317637
+n2910617423,Gaurav Medical Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.538515,77.262822
+n12135662432,Geeta Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.648016,77.188728
+n8880000362,Girdhar Garden Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,08:30-10:00,,28.597607,77.294962
+n8943610678,Globe Medicos,pharmacy,private,assumed,,,,,HS-6,Delhi,,,,28.552565,77.241993
+n12800054383,Globe Medicoz,pharmacy,private,assumed,,,,,,Delhi,,,,28.552524,77.241989
+n5960760891,gotam medical stor,pharmacy,private,assumed,,,,,,Delhi,,,,28.534861,77.216801
+n10723171539,Goyal Medicos,pharmacy,private,assumed,,,,,1001,Delhi,110033,,,28.731432,77.169107
+n10864790221,Guardian Pharmacy,pharmacy,private,assumed,Guardian Pharmacy,,,,,Delhi,,,,28.536289,77.211963
+n14166955058,Guardian Pharmacy,pharmacy,private,assumed,Guardian Pharmacy,,,,,Delhi,,,,28.70728,77.184624
+n6309157277,Gupta Brothers Druggist Private Limited,pharmacy,private,assumed,,,,,,Delhi,,,,28.546435,77.124617
+n10766095911,Hanuman Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.732872,77.164309
+n12451179085,Harinder Medical Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.617681,77.033165
+n10572375259,Health Care Medicos,pharmacy,private,assumed,,,,,502,Delhi,110033,,,28.729215,77.173801
+n5960821087,health care medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.53472,77.216874
+n14107314096,Health Care Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.695653,77.203971
+n12628508448,Health First Medicos,pharmacy,private,assumed,,,,,"242, Mandawali Fazalpur",Delhi,110092,,,28.622898,77.28981
+n13227650811,Healthcare Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.596327,77.049288
+n11210333063,Healthcare Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.63719,77.279149
+n12525417464,HealthKart,pharmacy,private,assumed,,,,,,Delhi,,,,28.586747,77.071217
+n14107314059,HealthKart,pharmacy,private,assumed,,,,,,Delhi,,,,28.695508,77.203941
+n10864790209,Healthskool Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.537433,77.21314
+n14002488866,HealthSy Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.568403,77.225201
+n6282682554,Healthy Life Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,Mo-Su 10:00-10:00,,28.566497,77.248487
+n13566074761,Himalaya Wellness Company,pharmacy,private,assumed,,,,,,Delhi,,,,28.705645,77.190538
+n13073521198,INDER MEDICOS,pharmacy,private,assumed,,,,,,Delhi,,"Mo-Su,PH 08:30-23:00",,28.562124,77.207658
+n10574470609,Indian Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.528436,77.210582
+n10574470709,Irex Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.528472,77.210283
+n11212489757,Jagdamba chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.634484,77.283133
+n14102225934,Jai Shri Ram Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.711561,77.124568
+n6076216285,Jain Medicos,pharmacy,private,assumed,,,,,"c4/94, Chotu Ram Marg, Sector 6",Delhi,,,,28.713518,77.109542
+n11590988873,Jain Medicos,pharmacy,private,assumed,,,,,,Delhi,,24/7,,28.700137,77.141226
+n13566153995,Jain Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.703765,77.190438
+n13626685220,Jain Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.608534,77.293354
+n8536155698,Jan Aushadhi,pharmacy,government,name,Jan Aushadhi Kendra,yes,,,"143, Block G, Dilshad Extension 1, Dilshad Colony, Seemapuri",Delhi,,Mo-Sa 09:00-17:00,janaudhadhi.gov.in,28.682158,77.330463
+w351555549,Jan Aushadhi,pharmacy,government,name,Jan Aushadhi Kendra,yes,,,A Block Preet Vihar,Delhi,,Mo-Su 10:00-22:00,,28.634618,77.290906
+n13472718914,Jan Aushadhi,pharmacy,government,name,Jan Aushadhi Kendra,yes,,,,Delhi,,,,28.681321,77.17767
+n13814331011,Jan Aushadhi,pharmacy,government,name,Jan Aushadhi Kendra,yes,,,,Delhi,,,,28.562099,77.197376
+n12495408219,Jan Seva Medicos,pharmacy,private,assumed,,,,,,Delhi,,09:30-22:00,,28.698176,77.205594
+n14384519699,Jan Seva Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.644182,77.178465
+n14318533472,Jeewan Parkash Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.579659,77.200484
+n5960921987,JKM medecos,pharmacy,private,assumed,,,,,,Delhi,,,,28.534405,77.222078
+n6817191952,JMD Medical Store,pharmacy,private,assumed,,,,,,Delhi,,24/7,,28.632714,77.280457
+n10593889335,Jyoti Medicose,pharmacy,private,assumed,,,,,,Delhi,,,,28.730503,77.174929
+n7813122579,Kailash Chemists,pharmacy,private,assumed,,,,,,Delhi,,,,28.628125,77.308688
+n14101585264,Kairo Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.560574,77.272719
+n10931188071,Kalra Medical Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.622088,77.293781
+n12020153456,Kanak Homoeo Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.661253,77.286595
+n12647121746,Kanha Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.592447,77.045132
+n11013582456,Kanhaiya Medicos,pharmacy,private,assumed,,,,,"Gali Number 2, Bhalaswa",Delhi,110042,,,28.743378,77.163871
+n5909689007,Kaushik Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.518938,77.206715
+n11242142958,KC Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,Mo-Fr 09:00-20:00; Sa-Su off,,28.548609,77.16701
+n14349219819,King Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.701422,77.227749
+n13621275515,Kinshuk Medicos,pharmacy,private,assumed,,,,,"4/167, Khudiram Bose Marg",Delhi,,,,28.604306,77.293037
+n11085551684,Kiran Medical Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.744362,77.16788
+n10574470610,Krishna Help Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.528483,77.210256
+n6458625086,Krishna Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.542237,77.25312
+n13094408700,Krishna Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.540686,77.278347
+n14107341473,Krishna Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.696197,77.204058
+n11837484594,Krishna Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.596377,77.122971
+n6785996658,Kunal Medicos,pharmacy,private,assumed,,,,,"168, Chaudhary Harsukh Marg",Delhi,110029,"Mo-Su,PH 10:00+",,28.561453,77.193971
+n5695692633,Kunal Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.565991,77.176575
+n13227590081,Leeford Balaji Medicine Shop,pharmacy,private,assumed,,,,,,Delhi,,,,28.595583,77.048556
+n8163204980,Life Care Medicos,pharmacy,private,assumed,,,,,82;83,Delhi,110092,,,28.622645,77.290491
+n11242142978,Life Care Medicos,pharmacy,private,assumed,,,,,,Delhi,,10:00-20:00,,28.552662,77.169444
+n11207867419,Life Line Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.582972,77.24494
+n10899400007,Life Line Medicose,pharmacy,private,assumed,,,,,,Delhi,,,,28.622118,77.293708
+n12223937542,Lifeline Medicos And Cosmetics,pharmacy,private,assumed,,,,,,Delhi,,,,28.587658,77.071651
+n14100954468,Link Drug Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.570386,77.219878
+n12208793786,Lucknow medical agencies,pharmacy,private,assumed,,,,,"L- 37, Basement & First floor, Lajpat Nagar - II, New Delhi 110024",Delhi,,,,28.568564,77.245554
+n10299807155,Luthra Chemist,pharmacy,private,assumed,,,,,,Delhi,110013,,,28.589692,77.25253
+n6115748986,Maa Nav Durga Medicos,pharmacy,private,assumed,,,,,Khasra No.117;Khasra No.117/1,Delhi,,,,28.507517,77.199595
+n5301839163,Mahabir Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.615881,77.286964
+n10569099215,Mahadev Medicos,pharmacy,private,assumed,,,,,952,Delhi,110033,,,28.724372,77.172646
+n6112993599,Mahesh Chemists,pharmacy,private,assumed,,,,,,Delhi,,,,28.567774,77.247278
+n5827193784,Maxwell Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.534075,77.209378
+n12570457900,Med Cure Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.588506,77.07142
+n13969467529,Med Square Plus,pharmacy,private,assumed,,,,,G-15,Delhi,,,,28.573735,77.217681
+n12754622525,Medi-Shoppe,pharmacy,private,assumed,,,,,,Delhi,,,,28.723465,77.12773
+n11215991493,Medical store,pharmacy,private,assumed,,,,,,Delhi,,,,28.632326,77.280651
+n11411777336,Medicine Bazaar,pharmacy,private,assumed,,,,,,Delhi,,,,28.73575,77.109498
+n14177904488,Medicine Bazzar,pharmacy,private,assumed,,,,,,Delhi,,,,28.710086,77.185768
+n6112993598,Medicine Care,pharmacy,private,assumed,,,,,,Delhi,,,,28.567931,77.247379
+w221529847,Medicine Cell,pharmacy,private,assumed,,,,,,Delhi,,,,28.691487,77.164713
+n5276887492,Medicine Corner,pharmacy,private,assumed,,,,,32/B,Delhi,,,,28.611755,77.288853
+n5784312301,Medicine House,pharmacy,private,assumed,,,,,"04, D00",Delhi,110001,,,28.633887,77.217328
+n11818675681,Medicine House,pharmacy,private,assumed,,,,,,Delhi,110021,,,28.587572,77.168987
+n14192058546,Medicine Hub,pharmacy,private,assumed,,,,,,Delhi,,,,28.708919,77.185285
+n14192058566,Medicine Mart,pharmacy,private,assumed,,,,,,Delhi,,,,28.706904,77.184458
+n5960810292,medicine point,pharmacy,private,assumed,,,,,,Delhi,,,,28.534113,77.219189
+n13904238275,Medicine Point,pharmacy,private,assumed,,,,,,Delhi,,,,28.682126,77.205164
+n11022926405,Medipoint Medicos,pharmacy,private,assumed,,,,,"251, Adarsh Nagar",Delhi,110033,,,28.716816,77.174965
+n7280004314,Mediways Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.627071,77.279751
+n12896628035,Medsurg Pharma,pharmacy,private,assumed,,,,,,Delhi,,,,28.632805,77.207297
+n13644931653,Mehak Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.682483,77.203078
+n13705276520,Metro City Pharmacy,pharmacy,private,assumed,,,,,7,Delhi,110001,,https://www.metrocitypharmacy.com,28.633861,77.21708
+n14100954607,Mini Mart,pharmacy,private,assumed,,,,,,Delhi,,,,28.56726,77.221219
+n13516692801,Mittal Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.716601,77.113568
+n14177569087,Nagpal Chemist,pharmacy,private,assumed,,,,,252,Delhi,,,,28.574725,77.209958
+n12647109295,Naman Pharmaceuticals,pharmacy,private,assumed,,,,,,Delhi,,,,28.590812,77.043424
+n12752323507,Narang medical store,pharmacy,private,assumed,,,,,,Delhi,,,,28.656427,77.225678
+n12828346401,Narula Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.707004,77.123205
+n5784312302,Nath Brothers,pharmacy,private,assumed,,,,,,Delhi,,Mo-Sa 10:00-20:30,,28.633867,77.217359
+n14349219780,Nath Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.701694,77.227762
+n14107341456,National Agencies,pharmacy,private,assumed,,,,,,Delhi,,,,28.696117,77.204043
+n7146792805,Nav Durga Medicos,pharmacy,private,assumed,,,,,56,Delhi,110068,,,28.507192,77.199981
+n14318533443,Navjeevan Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.579753,77.201213
+n11091069271,Neelkanth,pharmacy,private,assumed,,,,,,Delhi,,,,28.637509,77.304093
+n9167498263,Neethi Medical Store,pharmacy,private,assumed,,,,,Rajpur Khurd Road,Delhi,110068,Mo-Su 09:00-21:00,,28.495328,77.189388
+n11982171879,NEETU MEDICO,pharmacy,private,assumed,,,,,,Delhi,,,,28.669621,77.307974
+n14384519688,New Crown Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.644364,77.178475
+n14398243552,New Delhi Medicos Private Limited,pharmacy,private,assumed,,,,,,Delhi,,,,28.642418,77.178689
+n10816807248,Next Door Pharma,pharmacy,private,assumed,,,,,,Delhi,,,,28.678139,77.208136
+n6845188086,NG Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.509715,77.201639
+n11409067269,NK Pharmacy,pharmacy,private,assumed,,,,,Shop 3 House 1,Delhi,,,,28.538106,77.207847
+n14398243524,Oberai Medico Private Limited,pharmacy,private,assumed,,,,,,Delhi,,,,28.643145,77.178462
+n11210262491,Om Medicos,pharmacy,private,assumed,,,,,CR road,Delhi,,,,28.631813,77.277785
+n10570198595,Pal Pharmacy,pharmacy,private,assumed,,,,,1181,Delhi,110033,,,28.723036,77.16936
+n11830035752,Parkash Medical Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.744031,77.142395
+n10308480092,Parkash Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.589522,77.252524
+n10775835830,Parth Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.619373,77.285917
+n4352366514,Patanjali Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.684712,77.130196
+n11212461189,Pharmaville,pharmacy,private,assumed,,,,,,Delhi,,,,28.631118,77.278674
+n12647146208,Pharmizen Pharmacy and Chemist,pharmacy,private,assumed,,,,,"Shop G-39, ground floor, city center, Plot No 5, sector 12",Delhi,110078,,https://pharmizen.com,28.592284,77.041803
+w1533964605,Pharmville,pharmacy,private,assumed,,,,,,Delhi,,Mo-Su 09:00-21:00,,28.640207,77.298877
+n11575886671,Pradhan Mantri Bharatiya Jan Aushadhi Kendra,pharmacy,government,name,Jan Aushadhi Kendra,yes,,,7,Delhi,,Mo-Su 09:00-22:00,,28.637447,77.304149
+n14192058529,Pradhan Mantri Bharatiya Jan Aushdhi Kendra,pharmacy,government,name,,,,,,Delhi,,,,28.709048,77.18535
+n12033127332,Pradhan Mantri Bhartiya Jan Aushadhi Kendra,pharmacy,government,name,Jan Aushadhi Kendra,yes,,,,Delhi,,,,28.721387,77.136482
+n14397972395,Pradhan Mantri Jan Aushadhi Kendra,pharmacy,government,name,Jan Aushadhi Kendra,yes,,,,Delhi,,,,28.642423,77.17873
+n14192058543,Pradhan Mantri Jan Aushdhi Kendra,pharmacy,government,name,,,,,,Delhi,,,,28.706977,77.184491
+n9465673757,Preet Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.54983,77.23338
+n10570545209,Preet Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.600252,77.227026
+n11262648510,Prem medical store,pharmacy,private,assumed,,,,,,Delhi,,,,28.637656,77.27904
+n14192058534,R Kay Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.709073,77.185363
+n13814217542,R R Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.561403,77.194751
+n12896513993,R. K. Health Care,pharmacy,private,assumed,,,,,,Delhi,,,,28.632493,77.20673
+n4076659278,R. S. Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.646708,77.212933
+n5732544228,Radikha Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.526746,77.25727
+n14101196169,Raghu Medical Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.59623,77.080644
+n13951519610,Rahul Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.559737,77.210205
+n993723048,Rai Medico,pharmacy,private,assumed,,,,,,Delhi,,,,28.589229,77.056322
+n12753521540,Rai Sahab Seth Girdhari Lal,pharmacy,private,assumed,,,,,27,Delhi,,"Mo-Su 10:00-12:00,17:00-19:30; PH closed",,28.658782,77.224527
+n10908114876,Raj Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.745131,77.165752
+n5552867865,Rajdhani Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.516169,77.227032
+n13569656603,Rajeev Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.704532,77.140724
+n10845341289,Rama Medicos,pharmacy,private,assumed,,,,,"A-1/2, Bhalswa Dairy",Delhi,110042,,,28.741422,77.162634
+n13925738072,Raman Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.715103,77.216373
+n11235990461,Ravi Medicos,pharmacy,private,assumed,,,,,"30, Nanda Road",Delhi,110033,,,28.718068,77.171623
+n10825977293,Red Dot Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.719547,77.174088
+n13283780227,Reliable Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.580858,77.238875
+n5906904544,Ritu Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.514324,77.205159
+n8065767897,RK Medical Store,pharmacy,private,assumed,,,,,8,Delhi,110092,24/7,,28.617955,77.286747
+n13546472892,Royal Pharmacy,pharmacy,private,assumed,,,,,Lajpat Nagar 4,Delhi,110024,,,28.562914,77.237813
+n5885381450,S.S. Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.58808,77.168767
+n12105834075,Sai Raj Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.633071,77.281682
+n6459315290,Sanjivani,pharmacy,private,assumed,,,,,,Delhi,,24/7,,28.513857,77.23383
+n13110035510,Satyawati Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.682645,77.199861
+n5136712319,Sawhney Medicos,pharmacy,private,assumed,,,,,"22, Malcha Marg",Delhi,110021,,,28.602389,77.186886
+n9485904210,SCI Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.549539,77.233758
+n14046155231,Semwal Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.579383,77.214984
+n11886578480,Sethi Medical And General Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.593392,77.121913
+n10699232065,Shakuntala Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.729008,77.162722
+n11210260649,Shiv medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.63107,77.276479
+n11411777360,Shiv Medicos Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.735792,77.109438
+n12752311326,Shiv Pharmaceuticals,pharmacy,private,assumed,,,,,,Delhi,,,,28.656823,77.225289
+n11446011915,Shiva Ayurvedic Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.735357,77.110097
+n10706635433,Shivam Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.731997,77.162684
+n11904083747,Shivam Medicos Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.593413,77.120684
+n10574467809,Shree Narayan Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.528449,77.210834
+n10750406570,Shri Balaji Medicos,pharmacy,private,assumed,,,,,"A-16, Mahendra Park",Delhi,110033,,,28.721817,77.169314
+n11025053713,Shri Balaji Medicos,pharmacy,private,assumed,,,,,49;50,Delhi,110042,,,28.746611,77.161155
+n9104868773,Shri Banke Bihari Medical Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.519859,77.179699
+n10739029981,Shri Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.722316,77.169716
+n5630006583,Shri Kamal Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.525294,77.205683
+n5896241638,Shri Krishna Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.514867,77.205404
+n11455256732,Shri Parshuram Medicos,pharmacy,private,assumed,,,,,"369, Rohini",Delhi,110085,,,28.737777,77.116388
+n6310354764,Shri Ram Medicos,pharmacy,private,assumed,,,,,5,Delhi,110030,Mo-Su 09:00-22:30,,28.514331,77.204682
+n10614096228,Shri Ram Medicos,pharmacy,private,assumed,,,,,1992,Delhi,110033,,,28.730573,77.168512
+n5407772021,Shri Ram Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.73949,77.123267
+n13814217525,Shri Shyam Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.562067,77.193278
+n13814216429,Shri Shyam Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.562732,77.193694
+n11594245904,Singh Medicos,pharmacy,private,assumed,,,,,"8, Greater Kailash",Delhi,110048,,,28.549821,77.234033
+n11207804324,Sitara pharmacy,pharmacy,private,assumed,,,,,Jangpura extension,Delhi,,,,28.582994,77.245077
+n6833896550,SK Medicos,pharmacy,private,assumed,,,,,111/9,Delhi,110070,Mo-Su,,28.522132,77.168998
+n14335662763,Soni Medicos,pharmacy,private,assumed,,,,,Rajan Babu Road,Delhi,,11:00-22:00,,28.719322,77.173564
+n12135643544,SR Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.647878,77.188638
+n544510424,Sree Durga Chemist,pharmacy,private,assumed,,,,,,Delhi,,,,28.532145,77.215931
+n5960774587,Suhani Medicos and Cosmetics,pharmacy,private,assumed,,,,,,Delhi,,,,28.530915,77.216769
+n10936907331,Sunrise Medicose,pharmacy,private,assumed,,,,,"I-27, Mahendra Park",Delhi,110033,,,28.724014,77.168362
+n10994545641,Surender Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.74653,77.160467
+n13569646459,Sushil Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.704402,77.140633
+n10709021545,Sushmita Medicos,pharmacy,private,assumed,,,,,F-7,Delhi,,,,28.722886,77.167043
+w1533964604,Tandon Medicose,pharmacy,private,assumed,,,,,,Delhi,,,,28.640221,77.298894
+n13404073406,Taneja Medicine Store,pharmacy,private,assumed,,,,,"99, Shiv Mandir Marg, Lajpat Nagar 2",Delhi,110024,,,28.567175,77.24651
+n11242951702,Tata 1mg,pharmacy,private,assumed,,,,,,Delhi,,,,28.698868,77.207667
+n10574458710,The Helpline Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,24/7,,28.528309,77.21103
+n11434502160,The Metro Medicos,pharmacy,private,assumed,,,,,"26, Rohini",Delhi,,,,28.735459,77.109932
+n11207893846,U.A. Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.582899,77.244845
+n13063080683,U.K. MEDICOS,pharmacy,private,assumed,,,,,,Delhi,,,,28.573001,77.241485
+n6217178329,Unique Chemist,pharmacy,private,assumed,,,,,"81, Veer Savarkar Marg",Delhi,110024,Mo-Sa 09:30-22:00; Su 09:30-18:00,,28.568013,77.245924
+n5960793696,v.g and co.,pharmacy,private,assumed,,,,,,Delhi,,,,28.535201,77.216739
+n13227622830,V.N. Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.596676,77.049293
+n13692422951,Vardhman Chemicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.720326,77.17507
+n11235990466,Vardhman Medicos,pharmacy,private,assumed,,,,,"18, Rajan Babu Road",Delhi,110033,,,28.717328,77.170809
+n12615380101,Vi Care Pharmacy,pharmacy,private,assumed,,,,,Shop No 4,Delhi,110075,Mo-Su 08:00-22:00,,28.586104,77.056374
+n544510422,Vihan Medico,pharmacy,private,assumed,,,,,,Delhi,,,,28.534559,77.214573
+n12052465818,Vinod Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.637794,77.211451
+n7280004312,Vishal Medical Store,pharmacy,private,assumed,,,,,,Delhi,,,,28.627192,77.279597
+n10893067291,Vishnu Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.628575,77.278195
+n5903909960,VS Chemist and Cosmetics,pharmacy,private,assumed,,,,,,Delhi,,,,28.514657,77.205316
+n13301671969,Wellcare Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.600938,77.316313
+n13094344879,Yadav Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.540674,77.278318
+n14008764596,Yamuna Chemists,pharmacy,private,assumed,,,,,,Delhi,,,,28.58467,77.22325
+n5442979845,Yana Medicos,pharmacy,private,assumed,,,,,,Delhi,,,,28.517992,77.203512
+n10570545409,Youplus,pharmacy,private,assumed,,,,,,Delhi,,,,28.600632,77.227186
+n12495428273,Zeelab Pharmacy,pharmacy,private,assumed,,,,,,Delhi,110009,,,28.699664,77.208101
+n10941972227,Zeelab Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.627262,77.279526
+n13455403512,Zeelab Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.622732,77.110458
+n14070731114,Zeelab Pharmacy,pharmacy,private,assumed,,,,,,Delhi,,,,28.708441,77.185115
+n6905275933,Bhagwan Buddha Charitable Blood Bank,blood_bank,private,tagged,,,,,,Ghaziabad,201012,24/7,,28.670666,77.37971
+n6902109864,Family Health Care Hospital Blood Bank,blood_bank,private,tagged,,,,,,Ghaziabad,201012,24/7,http://www.familyhealthcare.nic.in,28.653026,77.36038
+n6888421988,"Life Line Blood Bank, Ghaziabad",blood_bank,private,tagged,,,,,,Ghaziabad,201001,24/7,,28.662799,77.442297
+n6888421992,M/s Shanti Gopal Hospital Blood Bank,blood_bank,private,tagged,,,,,,Ghaziabad,201014,24/7,,28.641907,77.379342
+n6888422056,Max Superspeciality Hospital's blood bank,blood_bank,private,tagged,,,,,,Ghaziabad,201012,24/7,,28.634814,77.333021
+n6888421991,MMG District Hospital Blood Bank,blood_bank,government,tagged,,,,,,Ghaziabad,201001,24/7,,28.662385,77.423518
+n6906240215,Modern Pathology and Blood Bank,blood_bank,private,tagged,,,,,,Ghaziabad,201002,24/7,,28.67283,77.459506
+n6888421989,Narinder Mohan Hospital and Heart Centre's Blood Bank,blood_bank,private,tagged,,,,,,Ghaziabad,201007,24/7,https://www.narindermohanhospital.net/,28.679387,77.384841
+n6888421990,Santosh Medical and Dental College's Blood Bank,blood_bank,private,tagged,,,,,,Ghaziabad,201009,24/7,http://www.santoshuniversity.com/,28.648877,77.408582
+n6888354482,"Yashoda Hospital and Research Centre Limited's Blood Bank , Kaushambi",blood_bank,private,tagged,,,,,,Ghaziabad,201001,24/7,https://www.yashodahospital.org/,28.644981,77.328748
+n6888421987,Yashoda Hospital and Research's Blood Bank,blood_bank,private,tagged,,,,,,Ghaziabad,201001,24/7,,28.660029,77.438673
+n12595808698,jatin medical store,general_store,private,assumed,,,,,,Ghaziabad,,,,28.690792,77.48412
+n14318617367,Jeet Medicos,general_store,private,assumed,,,,,,Ghaziabad,,,,28.653763,77.415395
+n14318617365,Laxmi Medical Store,general_store,private,assumed,,,,,,Ghaziabad,,,,28.654853,77.415525
+n11796827447,Naina Medicos,general_store,private,assumed,,,,,,Ghaziabad,,,,28.645426,77.442429
+n13334052243,Sneha Medical Center,general_store,private,assumed,,,,,,Ghaziabad,,,,28.697136,77.332182
+n7027683516,Dr. Ajit Dinker's Centre For Ultrasound,imaging,private,assumed,,,,,,Ghaziabad,201102,,,28.671113,77.430184
+n11738162178,Dental Park - Dental & Maxillofacial Centre,lab,private,assumed,,,,"dentist, orthodontics, dental oral maxillo facial surgery, pathology, dental hospital, dental clinic, endodontist, cosmetic dentist, dental implant periodontist, prosthodontist, oral & maxillofacial surgeon, best dentist in ghaziabad, best dental clinic in ghaziabad","SD 375, Dental Park Road",Ghaziabad,201002,24/7,https://dentalpark.in,28.672655,77.467525
+n5534226218,Dr Lal Path Labs,lab,private,assumed,Dr Lal PathLabs,,,,,Ghaziabad,,,,28.663813,77.322127
+n12627866655,Kailash Path Labs,lab,private,assumed,,,yes,,"Shop No. GF 05, Parsvanath Majestic Arcade, Vaibhav Khand, Indirapuram",Ghaziabad,201014,Mo-Su 07:00-20:00,https://www.kailashpathlabs.com/,28.636648,77.368787
+n11932509027,Medical Mantra Multispeciality Clinic & Diagnostic centre,lab,private,tagged,,,,"orthodontics, physiotherapy, dermatology, neurology, paediatrics, gynaecology","Plot no 477, Ground Floor, near Patanjali store, opposite to SHIPRA SRISHTI, Niti Khand 2",Ghaziabad,201014,,,28.641715,77.372064
+n8266759426,Platinum Orthopedic & Diagnostic Center,lab,private,assumed,,,,orthopaedics,"2nd Floor, Gc 204, Aditya Gold Crest , Above Nathu Sweets, Vaibhav Khand, Indirapuram",Ghaziabad,201014,,https://www.drvishalortho.com/drvishalortho,28.636216,77.360457
+w1364319034,A1 Pharmacy,medical_supply,private,assumed,,,,,,Ghaziabad,,,,28.650978,77.35326
+n11693100778,Amar Medical Store,medical_supply,private,assumed,,,,,Vivekanand Nagar,Ghaziabad,201002,,,28.654636,77.452508
+n11697502915,Arora Medicine Centre,medical_supply,private,assumed,,,,,,Ghaziabad,,,,28.654579,77.445815
+n12595808660,balaji medical store,medical_supply,private,assumed,,,,,,Ghaziabad,,,,28.686252,77.487943
+n12595808630,medical storre,medical_supply,private,assumed,,,,,,Ghaziabad,,,,28.691933,77.491738
+n11697399938,Mittal Medical Agencies,medical_supply,private,assumed,,,,,,Ghaziabad,,,,28.654156,77.45207
+n12595820607,rana medical store,medical_supply,private,assumed,,,,,,Ghaziabad,,,,28.687904,77.48086
+w1364313704,Santosh Medical Store,medical_supply,private,assumed,,,,,,Ghaziabad,,,,28.647999,77.352314
+w1364315924,Satyarth Medical Store,medical_supply,private,assumed,,,,,,Ghaziabad,,,,28.6462,77.348596
+n11693100777,Shivam Medical Agencies,medical_supply,private,assumed,,,,,,Ghaziabad,,,,28.654466,77.45223
+n13447609601,Shri Balaji Medical Store,medical_supply,private,assumed,,,,,Chiranjiv Vihar Road,Ghaziabad,201002,Mo-Su 08:00-23:00,,28.666654,77.471776
+n12595808649,soumya medical store,medical_supply,private,assumed,,,,,,Ghaziabad,,,,28.692198,77.490927
+n11693104070,Vishnu Medical Store,medical_supply,private,assumed,,,,,,Ghaziabad,,,,28.651738,77.452109
+n3316266551,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Ghaziabad,,,,28.639222,77.36202
+n5455135434,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Ghaziabad,,,,28.637134,77.376025
+n6352740524,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Ghaziabad,,,,28.638344,77.368931
+n12997288857,Family Care Medicos,pharmacy,private,assumed,,,,,,Ghaziabad,,PH open,,28.64491,77.338722
+n12997331780,Good Will Medicos,pharmacy,private,assumed,,,,,,Ghaziabad,,,,28.644621,77.338829
+n11569376996,Jan Aushadhi,pharmacy,government,name,Jan Aushadhi Kendra,yes,,,,Ghaziabad,,,,28.648419,77.443752
+n11559662593,Mahi Medical Store,pharmacy,private,assumed,,,,,,Ghaziabad,,,,28.646718,77.444312
+n1743184050,Neelkanth,pharmacy,private,assumed,,,,,,Ghaziabad,,,,28.641765,77.379407
+n5534307413,Om Medicos,pharmacy,private,assumed,,,,,,Ghaziabad,,,,28.664503,77.323046
+n9103840592,Santoshi Medicos,pharmacy,private,assumed,,,,,,Ghaziabad,,,,28.637392,77.369458
+n11691628679,Supplyco Medical Store,pharmacy,private,assumed,,,,,,Ghaziabad,,,,28.736054,77.296411
+n1355999060,Vikas Mediacl Store,pharmacy,private,assumed,,,,,,Ghaziabad,,,,28.640874,77.320478
+n6902109866,Naveen Hospital's Blood Bank,blood_bank,private,tagged,,,,,,Greater Noida,201310,,,28.54987,77.55001
+n6895218259,Sharda Hospital's Blood Bank,blood_bank,private,tagged,,,,,,Greater Noida,201306,24/7,https://shardahospital.org/,28.474588,77.482579
+n6902109865,Shri Krishna Life Line Hospital's Blood Bank,blood_bank,private,tagged,,,,,,Greater Noida,201310,,,28.461339,77.528718
+n13675051534,ganesh medicos,general_store,private,assumed,,,,,,Greater Noida,,,,28.610886,77.436816
+n13685138049,Abhishek Pharmacy,pharmacy,private,assumed,,,,,,Greater Noida,,,,28.608265,77.44411
+n13675051533,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Greater Noida,,,,28.611283,77.436688
+n13685027991,medimart pharmacy,pharmacy,private,assumed,,,,,,Greater Noida,,,,28.608278,77.444043
+w1330195549,Pharmacy,pharmacy,private,assumed,,,,,,Greater Noida,,,,28.527536,77.572698
+n13681599962,Shri PM Modi Janaushadi Kendra,pharmacy,private,assumed,,,,,,Greater Noida,,,,28.609109,77.437859
+n6895185781,Artemis Medicare Services Limited Blood Bank,blood_bank,private,tagged,,,,,,Gurugram,122001,24/7,https://www.artemishospitals.com/,28.431739,77.072353
+n6905007361,Columbia Asia Hospital's Blood Bank,blood_bank,private,tagged,,,,,,Gurugram,122017,,http://india.columbiaasia.com/hospitals/palam-vihar,28.509224,77.041781
+n6895185779,Fortis Memorial Research Institute Blood Bank,blood_bank,private,tagged,,,,,,Gurugram,122002,24/7,https://www.fmri.in/,28.456906,77.072825
+n6895218278,Medanta The Medicity Hospital Blood Bank,blood_bank,private,tagged,,,,,,Gurugram,122001,24/7,https://www.medanta.org/,28.439098,77.04098
+n6895185780,Paras Health Care Private Limited Blood Bank,blood_bank,private,tagged,,,,,,Gurugram,122002,24/7,http://www.parashealthcare.com,28.450855,77.087553
+n6895185776,Park Hospital Blood Bank,blood_bank,private,tagged,,,,,,Gurugram,122001,24/7,https://www.parkhospital.in/,28.420051,77.048224
+n6895185763,SGT Medical College Hospital and Research Institute Blood Bank,blood_bank,private,tagged,,,,,,Gurugram,122505,24/7,http://www.sgtmedicalcollege.org/,28.478259,76.902529
+n6905015385,Umkal Blood Bank,blood_bank,private,tagged,,,,,,Gurugram,122017,,,28.518148,77.038619
+n6904997056,Vande Mataram Samajik Samstha - Jeevandhara Blood Bank,blood_bank,private,tagged,,,,,,Gurugram,416008,24/7,,28.518209,77.036777
+n10951960296,Dava India Generic Pharmacy,general_store,private,assumed,,,,,,Gurugram,122101,,,28.394382,77.032363
+n11929097626,First Choice Pharmacy,general_store,private,assumed,,,,,,Gurugram,,,,28.453253,77.08249
+n10951960286,Health Plus Pharmacy,general_store,private,assumed,,,,,,Gurugram,122101,,,28.394475,77.031745
+n10951988909,Healthkart,general_store,private,assumed,,,,,,Gurugram,122101,,,28.394473,77.031605
+n14112525877,Live Pharmacy,general_store,private,assumed,,,,,,Gurugram,,09:30-23:00,,28.425628,77.057757
+n14133355637,My Chemist,general_store,private,assumed,,,,,,Gurugram,,,,28.424726,77.059039
+n10951960294,Nearby Pharmacy,general_store,private,assumed,,,,,,Gurugram,122101,,,28.394443,77.032966
+n12270870749,OXYCARE,general_store,private,assumed,,,,,,Gurugram,,,,28.392447,77.059063
+n14173153339,Poonam Medical Store,general_store,private,assumed,,,,,,Gurugram,,,,28.450984,77.090783
+n14183072727,Rapid Pharmacy,general_store,private,assumed,,,,,,Gurugram,,,,28.432777,77.105273
+n10952751931,Sanjivini Pharmacy,general_store,private,assumed,,,,,,Gurugram,122101,,,28.394721,77.031627
+n10951988906,Tata 1mg,general_store,private,assumed,,,,,,Gurugram,122101,,,28.395089,77.031434
+n11929097632,Tata 1mg,general_store,private,assumed,,,,,"ROF Portico, Vyapar Kendra Road",Gurugram,,,,28.452884,77.082315
+n14133355639,The Chemist,general_store,private,assumed,,,,,"Shop 3, B-Block, Mayfield Garden",Gurugram,,,,28.424631,77.059152
+n10951960285,Well Health Pharmacy,general_store,private,assumed,,,,,,Gurugram,122101,,,28.394474,77.031721
+n13205582669,Miracles Mediclinic,imaging,private,tagged,,,,"cardiology, dentistry, endocrinology, otolaryngology, fertility, gastroenterology, surgery, gynaecology, internal, neonatology, nephrology, dialysis, neurology, ophthalmology, orthopaedics, paediatrics, physiotherapy, pulmonology, radiology, urology",SCO 68-69,Gurugram,122011,24/7,https://www.miracleshealth.com/miracles-mediclinic-sec-56,28.427986,77.098628
+n12091722671,Agilus Diagnostic,lab,private,assumed,,,,,,Gurugram,,,,28.460943,77.079244
+n13176643012,Apollo Diagnostics,lab,private,assumed,,,,,,Gurugram,,,,28.474827,77.093428
+n5220810372,HCL HealthCare,lab,private,assumed,,,,general,"Unit No. 9, Suncity Business Tower, Sector - 54",Gurugram,122001,Mo-Sa 08:00-20:00; Su 08:00-14:00,https://hclhealthcare.in/,28.433408,77.105476
+n10951960297,Medanta Labs,lab,private,assumed,,,,,,Gurugram,122101,,,28.394384,77.032423
+n14173153341,Meditrust Pathlabs,lab,private,assumed,,,,,,Gurugram,,,,28.450929,77.090992
+n13952333601,PathCare Diagnostics,lab,private,assumed,,,,,,Gurugram,,,https://www.pathcarediagnostics.in/,28.498307,77.085286
+n14297231709,Sahai Clinic & Diagnostics,lab,private,assumed,,,,,"DLF Club 5, Club Drive",Gurugram,,,,28.447384,77.095152
+n14307075435,Whitecoats Clinic,lab,private,assumed,,,,"dentist, physiotherapy, blood check, general",,Gurugram,122002,,,28.460618,77.101605
+n7287534916,New Deepanshi Medicose,medical_supply,private,assumed,,,,,"Shop 193, HUDA Market, Sector 31",Gurugram,122001,Mo-Su 08:00-22:00,,28.453571,77.051577
+n537994221,98.4,pharmacy,private,assumed,,,,,,Gurugram,,24/7,,28.481024,77.086036
+n12091657276,98.6° Healthcare Pharmacy,pharmacy,private,assumed,,,,,"-, Sushant Shopping Arcade, Sushant Lok 1",Gurugram,,,,28.460589,77.079455
+n11813552617,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,G-46,Gurugram,122003,Mo-Su 07:00-23:00,,28.425,77.068148
+n5248190629,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,Suncity Market,Gurugram,,Mo-Su 09:00-22:00,,28.435761,77.111856
+n14334895533,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,Vyapar Kendra,Gurugram,,07:00-23:00,,28.460222,77.084076
+n4446365689,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Gurugram,,Mo-Su 10:00-22:00,,28.417228,77.046707
+n10541975316,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Gurugram,122101,,,28.394728,77.031536
+n11929097634,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,"ROF Portico, Vyapar Kendra Road",Gurugram,,,,28.453071,77.082433
+n14265712519,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Gurugram,,24/7,,28.443386,77.100827
+n14281518174,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Gurugram,,24/7,,28.467267,77.081901
+n14297231718,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,,Gurugram,,24/7,,28.428822,77.099625
+n14334879368,Apollo Pharmacy,pharmacy,private,assumed,Apollo Pharmacy,,,,Sector 14 Market,Gurugram,,,,28.473793,77.04753
+n1372597043,Chikitsa,pharmacy,private,assumed,,,,,,Gurugram,,,,28.462637,77.087041
+n14281518181,City Chemist,pharmacy,private,assumed,,,,,,Gurugram,,,,28.467469,77.081258
+n613342446,City Medical,pharmacy,private,assumed,,,,,,Gurugram,,,,28.45691,77.063443
+n13246708727,Dr. Morepen Pharmacy,pharmacy,private,assumed,,,,,,Gurugram,,08:00-23:00,,28.457066,77.096741
+n14183072738,Firstcare Pharmacy,pharmacy,private,assumed,,,,,,Gurugram,,,,28.453515,77.090196
+n266729557,Gardian Pharmacy,pharmacy,private,assumed,,,,,,Gurugram,,,,28.416928,77.046782
+n417741646,Gardian Pharmacy,pharmacy,private,assumed,,,,,,Gurugram,,,,28.453076,77.050445
+n1668936675,Genius,pharmacy,private,assumed,,,,,,Gurugram,,,,28.416902,77.046781
+n11813552616,Goodwill Pharmacy,pharmacy,private,assumed,,,,,G-33,Gurugram,,Mo-Su 09:00-22:00,,28.425581,77.068328
+n537994222,Guardian,pharmacy,private,assumed,Guardian Pharmacy,,,,,Gurugram,,24/7,,28.481262,77.086031
+n417741645,Guardian Pharmacy,pharmacy,private,assumed,Guardian Pharmacy,,,,,Gurugram,,,,28.456989,77.063482
+n417741647,Guardian Pharmacy,pharmacy,private,assumed,Guardian Pharmacy,,,,,Gurugram,,,,28.462298,77.087271
+n13996916128,Health Wellness Pharmacy,pharmacy,private,assumed,,,,,GF-39,Gurugram,,Mo-Su 09:00-22:00,,28.426452,77.058931
+n11028982014,Laxmi Pharmacy,pharmacy,private,assumed,,,,,,Gurugram,,,,28.450254,77.090685
+n14281518184,Mangalam Chemist,pharmacy,private,assumed,,,,,,Gurugram,,,,28.467014,77.082328
+n2399657372,Medisca,pharmacy,private,assumed,,,,,,Gurugram,,,,28.424908,77.099205
+n14334895534,Meditime Pharmacy,pharmacy,private,assumed,,,,,"GF-52, Vyapar Kendra, Sushant Lok-1",Gurugram,,,,28.46024,77.084023
+n14267179732,MedZo Pharmacy,pharmacy,private,assumed,,,,,,Gurugram,,,,28.444562,77.059503
+n14297231710,My Chemist,pharmacy,private,assumed,,,,,"DLF Club 5, Club Drive",Gurugram,,,,28.447674,77.095392
+n9703764298,Neelkanth Medicos,pharmacy,private,assumed,,,,,,Gurugram,,,,28.488179,77.0728
+n1420745419,Pernod Ricard Charitable Dispensary,pharmacy,private,assumed,,,,,,Gurugram,,,,28.443802,77.068611
+n12091658731,Rang Pharmacy,pharmacy,private,assumed,,,,,"-, Sushant Shopping Arcade, Sushant Lok 1",Gurugram,,,,28.460632,77.079451
+n537994220,Religare Wellness,pharmacy,private,assumed,,,,,,Gurugram,,24/7,,28.480923,77.086042
+w133485169,Sec-40 Dispensary,pharmacy,private,assumed,,,,,,Gurugram,,,,28.45041,77.059564
+n4219527516,Shri Balaji Medical Store,pharmacy,private,assumed,,,,,"49-50, U-13",Gurugram,122002,,,28.494246,77.09535
+n14297231721,Simhon Medihub,pharmacy,private,assumed,,,,,,Gurugram,,,,28.428704,77.099667
+n14281518175,Tata 1mg,pharmacy,private,assumed,,,,,"SG057, DLF Galleria",Gurugram,122009,24/7,,28.467443,77.081967
+n14307075432,Welmed Pharmacy,pharmacy,private,assumed,,,,,,Gurugram,,,,28.461773,77.096382
+n4446365489,पार्क अस्पताल,pharmacy,private,assumed,,,,,,Gurugram,,24/7,,28.420081,77.048541
+n6888354478,Dr. Bhimrao Ambedkar Multi Specialty Hospital's Blood Bank,blood_bank,private,tagged,,,,,,Noida,201303,24/7,,28.57669,77.337283
+n6888354475,Jaypee Hospital's Blood Bank,blood_bank,private,tagged,,,,,,Noida,201304,24/7,https://www.jaypeehealthcare.com/,28.515435,77.371355
+n6888354481,Metro Hospital and Heart Institute's Blood Bank,blood_bank,private,tagged,,,,,,Noida,201301,24/7,,28.597438,77.337963
+n6905518342,Noida Charitable Blood Bank,blood_bank,private,tagged,,,,,,Noida,,,,28.598877,77.345249
+n6888354480,Prakash Hospital's Blood Bank,blood_bank,private,tagged,,,,,,Noida,201301,24/7,,28.58556,77.349485
+n6888354477,Prayag Hospital and Research Centre's Blood Bank,blood_bank,private,tagged,,,,,,Noida,201301,,,28.563635,77.365404
+n6888354479,Rotary Noida Research and Social Welfare Trust's Blood Bank,blood_bank,private,tagged,,,,,,Noida,201308,24/7,http://www.rotarynoidabloodbank.org,28.576974,77.339385
+n6888354476,Yatharth Wellness Super Speciality Hospital and Heart Care's Blood Bank,blood_bank,private,tagged,,,,,,Noida,201304,24/7,,28.532207,77.384439
+n14318268031,Jai Medicos,general_store,private,assumed,,,,,,Noida,,,,28.53952,77.367234
+n11648442674,MediServe,imaging,private,tagged,,,,"gynaecology, radiology, abortion, blood check, fertility","CM 21, Sector 122",Noida,201307,,https://gynecologistnoida.com,28.590446,77.397855
+n14344909247,Anamaya Clinics - Multi Speciality,lab,private,tagged,,,,"allergology, blood check, clinical pathology, fertility, paediatrics, orthopaedics, child psychiatry, otolaryngology, internal, neonatology, cardiology, dermatology, diabetology, gynaecology, ophthalmology, infectious diseases, paediatric surgery, pathology, urolog, otorhin","CM - 19, Sector 122",Noida,201316,,https://anamayaclinics.com/,28.590802,77.397535
+n14318268041,izen,lab,private,assumed,,,,pathology,,Noida,,,,28.539943,77.367519
+n7018342533,Tanvi Clinic And Diagnostic,lab,private,assumed,,,,,,Noida,201303,,,28.541767,77.387651
+n11576809450,Davaindia generic pharmacy,pharmacy,private,assumed,,,,,"334, Thapar Rd, near Electricity Transfermer, near Kallu cement agency, Shiv Vihar, Shital Vihar, Khora Colony, Sector 62, Noida, Uttar Pradesh 201309, Thapar road",Noida,201309,24/7,https://davaindia.xyz,28.614106,77.345565
+n14318282879,Jan Aushadhi,pharmacy,government,name,Jan Aushadhi Kendra,yes,,,,Noida,,,,28.540153,77.368203
+n13684975664,Krishna Medicos,pharmacy,private,assumed,,,,,,Noida,,,,28.597105,77.337452
+n12909378921,Life Line Medicos,pharmacy,private,assumed,,,,,,Noida,,,,28.597968,77.335396
+n12595031886,Nagaji Homoeo Pharmacy,pharmacy,private,assumed,,,,,,Noida,,,,28.563904,77.389674
+n2084319643,Religare Wellness,pharmacy,private,assumed,,,,,,Noida,,,,28.566015,77.335627

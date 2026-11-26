@@ -77,6 +77,16 @@ Ask questions in plain language, with suggested questions to start:
 - Specialist search via Google Maps (cardiologist, dermatologist, paediatrician…)
 - Each medicine page links to the right specialist, e.g. heart medicines → "Find a cardiologist near you"
 
+### 💊 Pharmacy & Labs
+
+- Pharmacies, general medicine stores, medical supply shops, diagnostic labs, imaging and scan centres, and blood banks in the same five cities
+- **Government and private shown differently**: a green "Government" badge and square map pins for government places (Jan Aushadhi Kendras, Delhi Government Dispensaries, CGHS, ESIC, government hospital blood banks); private places use round pins
+- Combine type filters, with live counts on each one; filter by Government or Private
+- **Open now**, from each place's opening hours (read in Indian time, including hours past midnight); 24×7 places marked
+- With your location: a 1, 2, 5 or 10 km radius, nearest first, with walking time
+- Chain badges (Dr Lal PathLabs, Pathkind, Apollo Pharmacy…), and sample-collection-only centres marked
+- "Find a pharmacy near you" on every medicine page
+
 ### 🛡️ Safety
 
 - Habit-forming medicines show a warning
@@ -152,7 +162,9 @@ Khurakh
 │   │   ├── dataset.py         # loads the catalogue, maps column names
 │   │   ├── ocr_service.py     # EasyOCR: reads text lines from photos
 │   │   ├── ai.py              # Groq: medicine lookup and chat
-│   │   └── places.py          # Find care: search and distance sorting
+│   │   ├── places.py          # Find care: search and distance sorting
+│   │   ├── stores.py          # Pharmacy & Labs: filters, distance, open now
+│   │   └── security.py        # rate limits, upload checks, security headers
 │   ├── tools
 │   │   ├── build_dataset.py   # builds datasets/medicines.csv.gz
 │   │   └── build_places.py    # builds datasets/places.csv from OpenStreetMap
@@ -163,6 +175,7 @@ Khurakh
 ├── datasets
 │   ├── medicines.csv.gz       # medicine catalogue (2,22,832 medicines)
 │   ├── places.csv             # hospitals, clinics, pharmacies (2,345 places)
+│   ├── pharmacies.csv         # pharmacies, medicine stores, labs, blood banks
 │   └── FINAL_DATASET.csv      # original catalogue (source for composition and price)
 ├── frontend
 │   ├── index.html
@@ -291,6 +304,8 @@ The link only works while your computer and the backend are running. Everyone us
 | GET | `/class?name=CARDIAC` | Medicines in a category |
 | GET | `/cities` | Cities available in Find care, with counts |
 | GET | `/places?city=Noida&category=hospital` | Places, filtered by `city`, `category`, `speciality` and `q`; pass `lat` and `lon` to sort by distance |
+| GET | `/stores/cities` | Cities in Pharmacy & Labs, with counts by type and how many are government |
+| GET | `/stores?city=Delhi&types=pharmacy,lab&ownership=government&open_now=true` | Pharmacies, stores and labs. `types`: pharmacy, general_store, medical_supply, lab, imaging, blood_bank; `ownership`: government or private; `lat`, `lon` and `radius_km` (0.5–50) for nearby places |
 | POST | `/chat` | Ask the assistant: `{"message": "What is Crocin used for?"}` |
 
 Interactive API docs: `http://127.0.0.1:8000/docs`
@@ -303,6 +318,7 @@ Interactive API docs: `http://127.0.0.1:8000/docs`
 |---|---|---|
 | `medicines.csv.gz` | [All India Drug Bank](https://www.kaggle.com/datasets/ankushpoddar/all-india-drug-bank-database) (Kaggle) + `FINAL_DATASET.csv` | 2,22,832 medicines with uses, side effects, substitutes and categories. Composition for 61.6% (most of it inferred from substitutes, which share ingredients). Price for about 6,000. |
 | `places.csv` | [OpenStreetMap](https://www.openstreetmap.org/copyright) via the Overpass API | 2,345 named places. Cities assigned using OpenStreetMap boundaries. © OpenStreetMap contributors, ODbL. |
+| `pharmacies.csv` | [OpenStreetMap](https://www.openstreetmap.org/copyright) via the Overpass API | Places tagged `amenity`/`healthcare=pharmacy`, `shop=chemist`, `shop=medical_supply`, `healthcare=laboratory`, [`healthcare=sample_collection`](https://wiki.openstreetmap.org/wiki/Tag:healthcare=laboratory), `healthcare=blood_donation`, plus labs and scan centres found by speciality or name. A place is "government" only if tagged `operator:type=government` or its name matches a known government scheme; others are shown as private. The official Jan Aushadhi register ([janaushadhi.gov.in](http://www.janaushadhi.gov.in)) has no map positions, so few kendras appear yet. |
 
 Map tiles © Esri. AI responses by Groq.
 
@@ -316,6 +332,13 @@ python tools/build_dataset.py "path/to/all_medicine databased.csv"
 
 # Places: fetches fresh data from OpenStreetMap
 python tools/build_places.py
+
+# Pharmacies, stores and labs (recommended): export the rectangle query from
+# overpass-turbo.eu as CSV to datasets/pharmacies_export.csv, then:
+python tools/build_pharmacies.py --from-csv ../datasets/pharmacies_export.csv
+# or download city by city (slow when the free Overpass servers are busy;
+# finished cities are saved, so re-running only fetches the missing ones):
+python tools/build_pharmacies.py
 ```
 
 ### Run the accuracy test

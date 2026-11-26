@@ -1,0 +1,856 @@
+@type,@id,@lat,@lon,name,amenity,shop,healthcare,healthcare:speciality,operator,operator:type,brand,opening_hours,website,addr:housenumber,addr:street,addr:suburb,addr:postcode
+node,266376824,28.4742925,77.0477650,,pharmacy,,,,,,,,,,,,
+node,266439699,28.4541495,77.0393347,,pharmacy,,pharmacy,,,,,,,,,,
+node,266442449,28.5097958,77.1676347,,pharmacy,,,,,,,,,,,,
+node,266599678,28.4619300,77.0310110,,pharmacy,,pharmacy,,,,,,,,,,
+node,266729557,28.4169284,77.0467817,Gardian Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,266729878,28.4174128,77.0511674,,pharmacy,,pharmacy,,,,,,,,,,
+node,417741645,28.4569893,77.0634821,Guardian Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,417741646,28.4530763,77.0504451,Gardian Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,417741647,28.4622981,77.0872705,Guardian Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,449449825,28.4606552,77.0332367,,pharmacy,,pharmacy,,,,,,,,,,
+node,449449845,28.4612136,77.0323526,,pharmacy,,pharmacy,,,,,,,,,,
+node,484198840,28.4950876,77.1033984,,pharmacy,,pharmacy,,,,,,,,,,
+node,537994220,28.4809232,77.0860422,Religare Wellness,pharmacy,,pharmacy,,,,,24/7,,,,,
+node,537994221,28.4810242,77.0860364,98.4,pharmacy,,pharmacy,,,,,24/7,,,,,
+node,537994222,28.4812617,77.0860307,Guardian,pharmacy,,pharmacy,,,,,24/7,,,,,
+node,544510422,28.5345590,77.2145726,Vihan Medico,pharmacy,,pharmacy,,,,,,,,,,
+node,544510424,28.5321445,77.2159310,Sree Durga Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,571595057,28.6342666,77.3698195,,pharmacy,,pharmacy,,,,,,,,,,
+node,613342446,28.4569104,77.0634431,City Medical,pharmacy,,pharmacy,,,,,,,,,,
+node,712875907,28.5120076,77.1660199,,pharmacy,,,,,,,,,,,,
+node,762031680,28.7981223,77.0352125,,pharmacy,,,,,,,,,,,,
+node,762031734,28.7979343,77.0343328,,pharmacy,,,,,,,,,,,,
+node,762031745,28.8003599,77.0355129,,pharmacy,,,,,,,,,,,,
+node,993722911,28.5888720,77.0622043,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,993723048,28.5892292,77.0563222,Rai Medico,pharmacy,,,,,,,,,,,,
+node,993723109,28.5902843,77.0589614,98.3,pharmacy,,,,,,,,,,,,
+node,1135146944,28.5467274,77.2439260,,pharmacy,,pharmacy,,,,,,,,,,
+node,1305481204,28.6186140,77.2863948,Bharat Medical Store,pharmacy,,pharmacy,,,,,,,,,,
+node,1355999060,28.6408743,77.3204776,Vikas Mediacl Store,pharmacy,,,,,,,,,,,,
+node,1372597043,28.4626369,77.0870406,Chikitsa,pharmacy,,pharmacy,,,,,,,,,,
+node,1420745419,28.4438018,77.0686111,Pernod Ricard Charitable Dispensary,pharmacy,,,,,,,,,,,,
+node,1442029382,28.5625256,77.2689870,,pharmacy,,pharmacy,,,,,,,,,,
+node,1668936675,28.4169016,77.0467808,Genius,pharmacy,,pharmacy,,,,,,,,,,
+node,1743184050,28.6417646,77.3794073,Neelkanth,pharmacy,,,,,,,,,,,,
+node,1772573817,28.6171539,76.9840237,,pharmacy,,,,,,,,,,,,
+node,1776076749,28.6131192,76.9858019,,pharmacy,,,,,,,,,,,,
+node,1776076750,28.6133994,76.9857858,,pharmacy,,,,,,,,,,,,
+node,1776142768,28.6136443,76.9856061,,pharmacy,,,,,,,,,,,,
+node,1776156874,28.6078918,76.9854827,,pharmacy,,,,,,,,,,,,
+node,1792704243,28.6169341,76.9835652,,pharmacy,,,,,,,,,,,,
+node,1792744361,28.6133667,76.9855341,,pharmacy,,,,,,,,,,,,
+node,1792744390,28.6124908,76.9851934,,pharmacy,,,,,,,,,,,,
+node,1792744391,28.6126203,76.9849896,,pharmacy,,,,,,,,,,,,
+node,1796122217,28.5668414,77.2463633,,pharmacy,,pharmacy,,,,,,,,,,
+node,1811342193,28.5705987,76.9072214,,pharmacy,,,,,,,,,,,,
+node,2084263777,28.5863876,77.3679445,,pharmacy,,,,,,,,,,,,
+node,2084273405,28.5954714,77.3623628,,pharmacy,,,,,,,,,,,,
+node,2084278124,28.5953984,77.3625881,,pharmacy,,,,,,,,,,,,
+node,2084305418,28.5673485,77.3350901,,pharmacy,,,,,,,,,,,,
+node,2084319643,28.5660152,77.3356266,Religare Wellness,pharmacy,,,,,,,,,,,,
+node,2318172256,28.5647144,77.1893283,Goyal MRI & Diagnostic Centre,hospital,,,,,,,,,B-1/12,Safdarjung Enclave,,110029
+node,2399657372,28.4249077,77.0992046,Medisca,pharmacy,,pharmacy,,,,,,,,,,
+node,2399657394,28.4250345,77.0989491,,pharmacy,,pharmacy,,,,,,,,,,
+node,2474266967,28.5251093,77.2057547,Batra Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,2910617423,28.5385149,77.2628221,Gaurav Medical Store,pharmacy,,,,,,,,,,,,
+node,2969360764,28.5976538,77.2950244,Mediways Chemist,,chemist,,,,,,24/7,,,,,
+node,2969360765,28.5975656,77.2949976,Arora Pharmacy,pharmacy,,,,,,,Mo-Su 08:30-22:00,,,,,
+node,3316266551,28.6392220,77.3620199,Apollo Pharmacy,pharmacy,,pharmacy,,Apollo,,Apollo Pharmacy,,,,,,
+node,3476213754,28.6943167,77.2040527,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,3486491563,28.7389593,77.1363215,Dr. Lal Pathlabs,,,laboratory,,,,Dr Lal Path Labs,,,,"Sector-18, Rohini",,10089
+node,4005319497,28.4935774,77.1844678,Anand Chemist,pharmacy,,,,,,,,,,,,
+node,4076659278,28.6467075,77.2129328,R. S. Medicos,pharmacy,,,,,,,,,,,,
+node,4076672535,28.6467013,77.2132438,Bhagwati Medicos,pharmacy,,,,,,,,,,,,
+node,4077570689,28.6466897,77.2128151,,pharmacy,,,,,,,,,,,,
+node,4219527516,28.4942455,77.0953503,Shri Balaji Medical Store,pharmacy,,pharmacy,,,,,,,49-50,U-13,,122002
+node,4226396265,28.8639773,77.2848818,Gupta Medical Store,,medical_supply,,,,,,,,,Bada Bazaar,,250101
+node,4352366514,28.6847116,77.1301961,Patanjali Store,pharmacy,,,,,,,,,,,,
+node,4352366529,28.6851022,77.1287772,,pharmacy,,,,,,,,,,,,
+node,4352366534,28.6856563,77.1317974,,pharmacy,,,,,,,,,,,,
+node,4438975397,28.6280990,77.3089463,,,chemist,,,,,,,,,,,110092
+node,4438975398,28.6280390,77.3090120,,,chemist,,,,,,,,,,,110092
+node,4438975399,28.6279966,77.3090375,,,chemist,,,,,,,,,,,110092
+node,4446365389,28.4200861,77.0475942,,pharmacy,,pharmacy,,,,,,,,,,
+node,4446365489,28.4200809,77.0485408,पार्क अस्पताल,pharmacy,,pharmacy,,,,,24/7,,,,,
+node,4446365689,28.4172278,77.0467067,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,Mo-Su 10:00-22:00,,,,,
+node,4472287192,28.6716634,77.1562194,CRL diagnostics,clinic,,,,,,,,,,,,
+node,4566329195,28.6546940,77.0690340,Amanjot Herbal India,pharmacy,,,,,,,Mo-Sa 10:00-19:00,https://www.imcbusiness.com/,D-43,Ranjeet vihar,,110041
+node,4927146057,28.5605891,77.2070525,Chemist shop,pharmacy,,,,,,,,,,,,
+node,5116593625,28.5605958,77.2070448,,pharmacy,,,,,,,,,,,,
+node,5136712319,28.6023889,77.1868863,Sawhney Medicos,pharmacy,,,,,,,,,22,Malcha Marg,,110021
+node,5136990526,28.6023768,77.1869003,Anand Medical Stores,pharmacy,,,,,,,,,21,Malcha Marg,,110021
+node,5220810372,28.4334081,77.1054762,HCL HealthCare,,,laboratory,general,HCL Healthcare,,,Mo-Sa 08:00-20:00; Su 08:00-14:00,https://hclhealthcare.in/,Unit No. 9,"Suncity Business Tower, Sector - 54",,122001
+node,5245900921,28.5847100,77.2203736,,pharmacy,,,,,,,,,,,,
+node,5248190629,28.4357607,77.1118561,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,Mo-Su 09:00-22:00,,,Suncity Market,,
+node,5276887492,28.6117550,77.2888525,Medicine Corner,pharmacy,,,,,,,,,32/B,,,
+node,5301839163,28.6158810,77.2869640,Mahabir Medicos,pharmacy,,,,,,,,,,,,
+node,5342570534,28.7364658,77.1209198,Apollo Pharmacy,pharmacy,,,,,,,,,,,,
+node,5401642227,28.4256275,77.3554246,"Amrita Hospital, Faridabad",hospital,,hospital,,Mata Amritanandamayi math,private,,,,,,,
+node,5407772021,28.7394895,77.1232675,Shri Ram Medicos,pharmacy,,,,,,,,,,,,
+node,5433538363,28.5220709,77.2150996,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,5433538543,28.5225508,77.2145037,Fortis Healthworld,pharmacy,,pharmacy,,,,,,,,,,
+node,5442979845,28.5179925,77.2035120,Yana Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,5455135434,28.6371339,77.3760252,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,5487020905,28.5377121,77.2133844,Care,pharmacy,,pharmacy,,,,,,,23,,,
+node,5534226218,28.6638130,77.3221270,Dr Lal Path Labs,doctors,,,,,,,,,,,,
+node,5534281912,28.6600580,77.3172210,Apollo Pharmacy,pharmacy,,,,,,,,,,,,
+node,5534307413,28.6645034,77.3230460,Om Medicos,pharmacy,,,,,,,,,,,,
+node,5550775605,28.5336799,77.2311056,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,5552867865,28.5161687,77.2270320,Rajdhani Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,5586450861,28.5365075,77.2121964,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,5630006583,28.5252939,77.2056830,Shri Kamal Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,5695692633,28.5659914,77.1765755,Kunal Medicos,pharmacy,,,,,,,,,,,,
+node,5732544228,28.5267457,77.2572699,Radikha Pharmacy,pharmacy,,,,,,,,,,,,
+node,5784310847,28.6337914,77.2170380,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,24/7,,8,,,
+node,5784312301,28.6338871,77.2173285,Medicine House,pharmacy,,,,,,,,,04,D00,,110001
+node,5784312302,28.6338668,77.2173585,Nath Brothers,pharmacy,,,,,,,Mo-Sa 10:00-20:30,,,,,
+node,5799063063,28.6296322,77.2170566,Doctor Lal Pathlabs,,,laboratory,,,,,,,,,,
+node,5827193784,28.5340749,77.2093782,Maxwell Chemist,pharmacy,,,,,,,,,,,,
+node,5885381450,28.5880799,77.1687667,S.S. Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,5896241638,28.5148672,77.2054037,Shri Krishna Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,5903909960,28.5146574,77.2053158,VS Chemist and Cosmetics,pharmacy,,pharmacy,,,,,,,,,,
+node,5906904544,28.5143241,77.2051592,Ritu Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,5909689001,28.5164274,77.2059622,Anupam Chemist,pharmacy,,pharmacy,,,,,,,65,IGNOU Road,,110068
+node,5909689007,28.5189379,77.2067153,Kaushik Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,5960760891,28.5348606,77.2168007,gotam medical stor,pharmacy,,pharmacy,,,,,,,,,,
+node,5960767986,28.5328634,77.2177772,Durga chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,5960774587,28.5309146,77.2167688,Suhani Medicos and Cosmetics,pharmacy,,pharmacy,,,,,,,,,,
+node,5960793687,28.5335648,77.2219706,Amrit vani mandir,place_of_worship,,,,,,,,,,,,
+node,5960793691,28.5340857,77.2170413,eeshwar,pharmacy,,pharmacy,,,,,,,,,,
+node,5960793696,28.5352006,77.2167394,v.g and co. ,pharmacy,,pharmacy,,,,,,,,,,
+node,5960810292,28.5341134,77.2191890,medicine point,pharmacy,,pharmacy,,,,,,,,,,
+node,5960820192,28.5347868,77.2168915,,,chemist,,,,,,,,,,,
+node,5960821087,28.5347196,77.2168741,health care medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,5960921987,28.5344046,77.2220785,JKM medecos,pharmacy,,pharmacy,,,,,,,,,,
+node,6053796781,28.5752251,77.2415558,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,Mo-Su 07:00-23:00,,,,,
+node,6063364579,28.6537063,77.1891570,Chawla Medicos,,medical_supply,,,,,,,,,,,
+node,6064335435,28.5336885,77.2087722,Batra Medicos,pharmacy,,,,,,,,,,,,
+node,6075069485,28.6944136,77.1287968,Saral Diagnostics,hospital,,,,,,,,,,Maharishi Parshuram Marg,,110034
+node,6076216285,28.7135177,77.1095424,Jain Medicos,pharmacy,,,,,,,,,c4/94,"Chotu Ram Marg, Sector 6",,
+node,6112993598,28.5679314,77.2473791,Medicine Care,pharmacy,,pharmacy,,,,,,,,,,
+node,6112993599,28.5677740,77.2472784,Mahesh Chemists,pharmacy,,pharmacy,,,,,,,,,,
+node,6115748986,28.5075171,77.1995949,Maa Nav Durga Medicos,pharmacy,,,,,,,,,Khasra No.117;Khasra No.117/1,,,
+node,6120508692,28.5618572,77.2076233,All India Medicos,pharmacy,,,,,,,24/7,,,,,
+node,6168884755,28.5074226,77.1998817,All India Chemist,pharmacy,,,,,,,Mo-Su 09:00-22:30,,,IGNOU Road,,
+node,6217178329,28.5680128,77.2459237,Unique Chemist,pharmacy,,pharmacy,,,,,Mo-Sa 09:30-22:00; Su 09:30-18:00,,81,Veer Savarkar Marg,,110024
+node,6221536872,28.5251396,77.1551331,All India Chemist,pharmacy,,,,,,,,,,,,
+node,6282682554,28.5664970,77.2484873,Healthy Life Pharmacy,pharmacy,,pharmacy,,,,,Mo-Su 10:00-10:00,,,,,
+node,6309157277,28.5464347,77.1246175,Gupta Brothers Druggist Private Limited,pharmacy,,,,,,,,,,,,
+node,6310354764,28.5143312,77.2046819,Shri Ram Medicos,pharmacy,,pharmacy,,,,,Mo-Su 09:00-22:30,,5,,,110030
+node,6352740524,28.6383442,77.3689305,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,6411389716,28.5407863,77.1850008,,pharmacy,,,,,,,,,,,,
+node,6411418990,28.5013209,77.1828519,Aggarwal Medical Store,pharmacy,,,,,,,,,,,,
+node,6411571299,28.4571837,77.1838628,,pharmacy,,,,,,,,,,,,
+node,6458623082,28.5422098,77.2532333,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,6458625086,28.5422366,77.2531203,Krishna Medicos,pharmacy,,pharmacy,,Just Relief,,,,,,,,
+node,6459196251,28.5406322,77.2573949,98.4°,pharmacy,,,,,,,,,,,,
+node,6459315290,28.5138568,77.2338300,Sanjivani,pharmacy,,pharmacy,,,,,24/7,,,,,
+node,6490310060,28.5233637,77.2312756,,pharmacy,,,,,,,,,,,,
+node,6545010369,28.5076121,77.1993897,Shivinya Pathlabs,,,laboratory,,,,,Mo-Sa 08:00-21:00; Su 08:00-14:30,,D-1A/3,,,110068
+node,6620973565,28.5381556,77.1985930,Baba Nanak Medicos,pharmacy,,,,,,,,,,,,
+node,6640868219,28.5691403,77.2376172,Apollo Pharmacy,pharmacy,,pharmacy,,Avon Medicos,,Apollo Pharmacy,Mo-Su 08:00-23:00,,,,,
+node,6785996658,28.5614532,77.1939710,Kunal Medicos,pharmacy,,,,,,,"Mo-Su,PH 10:00+",,168,Chaudhary Harsukh Marg,,110029
+node,6817191936,28.6327625,77.2805113,,pharmacy,,pharmacy,,,,,,,,,,
+node,6817191952,28.6327144,77.2804575,JMD Medical Store,pharmacy,,pharmacy,,,,,24/7,,,,,
+node,6833896550,28.5221317,77.1689977,SK Medicos,pharmacy,,pharmacy,,,,,Mo-Su,,111/9,,,110070
+node,6845188086,28.5097146,77.2016392,NG Pharmacy,pharmacy,,,,,,,,,,,,
+node,6859268985,28.5463443,77.2304009,,pharmacy,,pharmacy,,,,,,,,,,
+node,6885031693,28.6918169,77.1814630,Sunder Lal Jain Charitable Hospital Blood Bank,blood_bank,,,,,private,,24/7,http://www.sljhospital.com/,,,,110052
+node,6885031707,28.6798078,77.2283840,Sushruta Trauma Centre Blood Bank,blood_bank,,,,,government,,24/7,http://www.mamc.delhiGovernmentnic.in/stc-blood.htm,,,,110054
+node,6885031708,28.6776906,77.2241475,Blood Bank,blood_bank,,blood_bank,,,,,,https://www.sphdelhi.org,,,,
+node,6885031709,28.6757799,77.2121508,Hindu Rao Hospital Blood Bank,blood_bank,,,,,government,,24/7,http://www.hindurao.com/,,,,110007
+node,6885031722,28.6668948,77.2143441,St. Stephen's Hospital Blood Bank,blood_bank,,,,,private,,24/7,https://www.ststephenshospital.org/,,,,110054
+node,6885031723,28.6492143,77.2373334,"Kasturba Hospital Blood Bank, Daryaganj",blood_bank,,,,,government,,24/7,http://www.kasturbahospital.org/,,,,110006
+node,6885031739,28.6366170,77.2173697,Northern Railway Central Hospital Blood Bank,blood_bank,,,,,government,,24/7,,,,,110029
+node,6885031740,28.6354223,77.2131895,Sucheta Kriplani Hospital's Blood Bank,,,blood_donation,,,government,,24/7,,,,,110001
+node,6885031749,28.6417112,77.2053896,Delhi Heart and Lung Institute Blood Bank,blood_bank,,,,,private,,24/7,http://www.dhli.com,,,,110055
+node,6885031762,28.6382010,77.1893054,Sir Ganga Ram Hospital Blood Bank,blood_bank,,,,,private,,24/7,,,,,
+node,6885031763,28.6425157,77.1817472,Blood Bank Organisation,blood_bank,,,,,private,,24/7,http://www.bloodbank.org.com,,,,110005
+node,6885031764,28.6434861,77.1795881,Dr. B. L. Kapoor Memorial Hospital Blood Bank,blood_bank,,,,,private,,24/7,https://www.blkhospital.com/,,,,110005
+node,6888354474,28.4261350,77.3000032,Asian Institute of Medical Sciences Blood Bank,blood_bank,,,,,private,,24/7,https://www.aimsindia.com/,,,,121001
+node,6888354475,28.5154352,77.3713553,Jaypee Hospital's Blood Bank,blood_bank,,,,,private,,24/7,https://www.jaypeehealthcare.com/,,,,201304
+node,6888354476,28.5322074,77.3844391,Yatharth Wellness Super Speciality Hospital and Heart Care's Blood Bank,blood_bank,,,,,private,,24/7,,,,,201304
+node,6888354477,28.5636354,77.3654041,Prayag Hospital and Research Centre's Blood Bank,blood_bank,,,,,private,,,,,,,201301
+node,6888354478,28.5766901,77.3372832,Dr. Bhimrao Ambedkar Multi Specialty Hospital's Blood Bank,blood_bank,,,,,private,,24/7,,,,,201303
+node,6888354479,28.5769745,77.3393847,Rotary Noida Research and Social Welfare Trust's Blood Bank,blood_bank,,,,,private,,24/7,http://www.rotarynoidabloodbank.org,,,,201308
+node,6888354480,28.5855604,77.3494846,Prakash Hospital's Blood Bank,blood_bank,,,,,private,,24/7,,,,,201301
+node,6888354481,28.5974385,77.3379625,Metro Hospital and Heart Institute's Blood Bank,blood_bank,,,,,private,,24/7,,,,,201301
+node,6888354482,28.6449809,77.3287484,"Yashoda Hospital and Research Centre Limited's Blood Bank , Kaushambi",blood_bank,,,,,private,,24/7,https://www.yashodahospital.org/,,,,201001
+node,6888421987,28.6600287,77.4386727,Yashoda Hospital and Research's Blood Bank,blood_bank,,,,,private,,24/7,,,,,201001
+node,6888421988,28.6627986,77.4422970,"Life Line Blood Bank, Ghaziabad",blood_bank,,,,,private,,24/7,,,,,201001
+node,6888421989,28.6793872,77.3848414,Narinder Mohan Hospital and Heart Centre's Blood Bank,blood_bank,,,,,private,,24/7,https://www.narindermohanhospital.net/,,,,201007
+node,6888421990,28.6488765,77.4085817,Santosh Medical and Dental College's Blood Bank,blood_bank,,,,,private,,24/7,http://www.santoshuniversity.com/,,,,201009
+node,6888421991,28.6623855,77.4235176,MMG District Hospital Blood Bank,blood_bank,,,,,government,,24/7,,,,,201001
+node,6888421992,28.6419066,77.3793416,M/s Shanti Gopal Hospital Blood Bank,blood_bank,,,,,private,,24/7,,,,,201014
+node,6888421994,28.6841452,77.3093520,Guru Tegh Bahadur Hospital Blood Bank,,,blood_donation,,,government,,24/7,https://delhi.gov.in/wps/wcm/connect/doit_gtbh/GTBH/Home,,,,110095
+node,6888421996,28.6558413,77.2936195,Dr. Hedgewar Arogaya Sansthan Blood bank,blood_bank,,,,,government,,24/7,,,,,110032
+node,6888422049,28.6365664,77.2964318,Central Poly Clinic Blood Bank,blood_bank,,,,,private,,24/7,,,,,110051
+node,6888422054,28.6412639,77.3094684,"Lions Blood Bank, East Delhi",blood_bank,,,,,ngo,,24/7,,,,,110092
+node,6888422055,28.6332171,77.3089195,"Max Super Specialty Hospital Blood Bank, Patparganj",blood_bank,,,,,private,,24/7,https://www.maxhealthcare.in/index.php/hospital-network/max-super-speciality-hospital-patparganj,,,,110092
+node,6888422056,28.6348138,77.3330212,Max Superspeciality Hospital's blood bank,blood_bank,,,,,private,,24/7,,,,,201012
+node,6888422272,28.5929262,77.1813516,Primus Hospital Blood Bank,blood_bank,,,,,private,,24/7,,,,,110021
+node,6888422273,28.5682078,77.2008888,Jai Prakash Narayan Apex Trauma Centre Blood Bank,blood_bank,,,,,private,,24/7,http://www.jpnatc.com/,,,,110029
+node,6888422292,28.5665347,77.2113414,"Cardio Neuro Centre Blood Bank, AIIMS",blood_bank,,,,,government,,24/7,https://www.aiims.edu/en.html,,,,110029
+node,6888422293,28.5668450,77.2355685,Moolchand hospitals blood bank,blood_bank,,,,,private,,24/7,https://www.moolchandhealthcare.com/,,,,110024
+node,6888422294,28.5607042,77.2536026,"White Cross Blood Bank, New Delhi",blood_bank,,,,,private,,24/7,,,,,110065
+node,6888422301,28.5573907,77.2455805,National Heart Institute Blood Bank,blood_bank,,,,,private,,24/7,https://www.nationalheartinstitute.com/,,,,110065
+node,6888422312,28.5677853,77.2055955,Safdarjung Hospital Blood Bank,blood_bank,,,,,government,,24/7,https://www.vmmc-sjh.nic.in/,,,,110029
+node,6888422313,28.6185924,77.2107795,"Indian Red Cross Society (IRCS) Blood Bank, Central Delhi",blood_bank,,,,,ngo,,24/7,https://www.indianredcross.org/,,,,110001
+node,6888422314,28.6283396,77.1121117,Deen Dayal Upadhayay Government Hospital's Blood Bank,blood_bank,,,,,government,,24/7,,,,,
+node,6888422584,28.6813592,77.0821314,Mission Jan Jagriti Blood Bank,,,blood_donation,,,private,,24/7,http://www.missionjanjagriti.org/,,,,110041
+node,6888422585,28.5145749,77.2519809,Hakeem Abdul Hameed Centenary Hospital Blood Bank,blood_bank,,,,,private,,24/7,http://himsr.org/,,,,110062
+node,6888422586,28.5130653,77.2457206,Batra Hospital and Medical Research Centre Blood Bank,blood_bank,,,,,private,,24/7,https://www.batrahospitaldelhi.org/,,,,110062
+node,6888422587,28.5134295,77.2426602,"Rotary Blood Bank, Tughlakabad",blood_bank,,,,,private,,24/7,https://www.rotarybloodbank.org/,,,,110062
+node,6888422588,28.5329426,77.2254968,Pushpawati Singhania Research Institute Blood bank,blood_bank,,,,,private,,24/7,https://www.psrihospital.com/,,,,110017
+node,6888422589,28.5275368,77.2144031,Saket City Hospital Blood Bank,,,blood_donation,,,private,,24/7,http://www.saketcityhospital.com,,,,110017
+node,6888422590,28.5274543,77.2119261,"Max Super Specialty Hospital Blood Bank, Saket",,,blood_donation,,,private,,24/7,,,,,110017
+node,6888422591,28.5064022,77.1653509,Institute of Liver and Biliary Sciences Blood Bank,blood_bank,,,,,ngo,,24/7,https://www.ilbs.in/,,,,110070
+node,6888435308,28.5673145,77.2101813,All India Institute of Medical Sciences (AIIMS) Blood Bank,blood_bank,,,,,government,,24/7,https://www.aiims.edu/,,,,110029
+node,6895180731,28.6179779,77.3117405,Lal Bahadur Shastri Hospital Blood Bank,blood_bank,,,,,government,,24/7,,,,,110091
+node,6895180736,28.6738866,77.1357541,"Mission Jan Jagriti Blood Bank, North East Delhi",blood_bank,,,,,ngo,,9:30-17:30,http://www.missionjanjagriti.org/,,,,110026
+node,6895180737,28.6573877,77.1297365,E. S. I. Hospital Blood Bank,blood_bank,,,,,government,,24/7,http://www.esihospital.org/cont/index.php?jai=9,,,,110015
+node,6895180738,28.6740007,77.1337947,Maharaja Agrasen Hospital Blood Bank,blood_bank,,,,,private,,24/7,https://www.mahdelhi.com/,,,,110026
+node,6895180739,28.6737207,77.1102315,Sri Balaji Action Medical Institute Blood Bank,blood_bank,,,,,private,,24/7,,,,,110063
+node,6895180740,28.7148385,77.1134395,Dr. Baba Sahab Ambedkar Hospital Blood Bank,blood_bank,,,,,government,,24/7,https://delhi.gov.in/wps/wcm/connect/DOIT_DBSAH/dbsah/our+services/blood+bank,,,,110085
+node,6895180741,28.7168075,77.1114063,Rajiv Gandhi Cancer Institute and Research Center Blood Bank,blood_bank,,,,,private,,24/7,https://www.rgcirc.org/,,,,110085
+node,6895180743,28.6999706,77.1255147,Pitampura Blood Bank,blood_bank,,,,,private,,24/7,http://www.pitampurabloodbank.org,,,,110034
+node,6895180744,28.7066786,77.1294050,Saroj Super Speciality Hospital Blood Bank,blood_bank,,,,,private,,24/7,https://www.sarojhospital.com/,,,,110085
+node,6895180745,28.7040524,77.1623817,"Lions Blood Bank, Shlimar Bagh",blood_bank,,,,,ngo,,24/7,,,,,110088
+node,6895180750,28.7096432,77.1691744,"Fortis Hospital Blood Bank, Shalimar Bagh",blood_bank,,,,,private,,24/7,https://www.fortishealthcare.com/,,,,110088
+node,6895185758,28.7123803,77.0812288,Brahm Shakti Hospital and Research Centre Blood Bank,blood_bank,,,,,private,,24/7,http://www.brahmshaktihospital.com/index.php,,,,110084
+node,6895185763,28.4782591,76.9025293,SGT Medical College Hospital and Research Institute Blood Bank,blood_bank,,,,,ngo,,24/7,http://www.sgtmedicalcollege.org/,,,,122505
+node,6895185764,28.5927555,77.0441928,Bensups Hospital Blood Bank,blood_bank,,,,,private,,24/7,,,,,110078
+node,6895185765,28.6189503,77.0782220,Mata Chanan Devi Hospital Blood Bank,blood_bank,,,,,private,,24/7,https://mcdh.in/index.aspx,,,,110058
+node,6895185766,28.5933374,77.0811471,Bhagat Chandra Hospital Blood Bank,blood_bank,,blood_bank,,,private,,24/7,,,,,110045
+node,6895185767,28.5865873,77.1177256,Armed Forces Transfusion Centre Blood Bank,blood_bank,,,,,government,,24/7,https://delhi.gov.in/wps/wcm/connect/doit_drug/DoIT_Drug/Home/Blood+Bank,,,,110010
+node,6895185773,28.5327588,77.1418467,Indian Spinal Injuries Centre Blood Bank,blood_bank,,,,,private,,24/7,,,,,110070
+node,6895185774,28.5193710,77.1604586,Fortis Flt. Lt. Rajan Dhall Hospital Blood Bank,blood_bank,,,,,private,,24/7,https://www.fortishealthcare.com/,,,,110070
+node,6895185775,28.6264844,77.2006997,Dr. Ram Manohar Lohia Hospital Blood Bank,blood_bank,,,,,government,,24/7,https://rmlh.nic.in/,,,,110001
+node,6895185776,28.4200514,77.0482242,Park Hospital Blood Bank,blood_bank,,,,,private,,24/7,https://www.parkhospital.in/,,,,122001
+node,6895185779,28.4569060,77.0728254,Fortis Memorial Research Institute Blood Bank,blood_bank,,,,,private,,24/7,https://www.fmri.in/,,,,122002
+node,6895185780,28.4508549,77.0875534,Paras Health Care Private Limited Blood Bank,blood_bank,,,,,private,,24/7,http://www.parashealthcare.com,,,,122002
+node,6895185781,28.4317394,77.0723534,Artemis Medicare Services Limited Blood Bank,blood_bank,,,,,private,,24/7,https://www.artemishospitals.com/,,,,122001
+node,6895218156,28.6517441,77.0931291,"Park Hospital Blood Bank, North West Delhi",blood_bank,,,,,private,,24/7,https://parkhospital.in/,,,,110018
+node,6895218259,28.4745882,77.4825785,Sharda Hospital's Blood Bank,blood_bank,,,,,private,,24/7,https://shardahospital.org/,,,,201306
+node,6895218278,28.4390982,77.0409796,Medanta The Medicity Hospital Blood Bank,blood_bank,,,,,private,,24/7,https://www.medanta.org/,,,,122001
+node,6895525797,28.6552341,77.1387300,Kalra Hospital and Shri Ram Cardiothoracic and Neurosciences Center (SRCNC) Blood Bank,blood_bank,,,,,private,,24/7,,,,,110015
+node,6895526344,28.3832748,77.3017828,Sant Bhagat Singh Maharaj Ji Charitable Hospital Blood Bank,blood_bank,,,,,ngo,,,,,,,121001
+node,6895526359,28.3926215,77.2990175,Badshah Khan General Hospital Blood Bank,blood_bank,,,,,government,,24/7,,,,,121001
+node,6895526375,28.3914570,77.3071620,Escorts Hospital and Research Center Limited Blood Bank,blood_bank,,,,,private,,24/7,,,,,121001
+node,6895526376,28.3930450,77.3100829,QRG Central Hospital and Research Centre Blood Bank,blood_bank,,,,,private,,24/7,https://www.qrgmedicare.com/central/,,,,121001
+node,6895526382,28.5622949,77.2768638,"Holy Family Hospital Blood Bank, South Delhi",blood_bank,,,,,private,,24/7,,,,,110025
+node,6895526383,28.5602501,77.2734654,Fortis Escort Heart Institute Blood Bank,blood_bank,,,,,private,,24/7,https://www.fortisescorts.in/,,,,110025
+node,6895526384,28.5406667,77.2833788,"Apollo Hospital Blood Bank, Srita Vihar",blood_bank,,,,,private,,24/7,http://www.apollohospdelhi.com/contact-us,,,,110044
+node,6898546038,28.3668106,76.9330421,VPS Rockland Hospital Blood bank,blood_bank,,,,,private,,,,,,,122051
+node,6901788401,28.5253273,77.2537965,,pharmacy,,,,,,,,,,,,
+node,6901790926,28.5245440,77.2544258,,pharmacy,,,,,,,,,,,,
+node,6902109764,28.8598546,77.5530092,Divya Joyati Institute Of Medical Science & Research's Blood bank,blood_bank,,,,,private,,,,,,,201204
+node,6902109849,28.7132930,77.6935905,Saraswathi Institute of Medical Science's Blood Bank,blood_bank,,,,,private,,,,,,,245304
+node,6902109854,28.6981378,77.6077169,Rama Medical College and Research Centre Blood Bank,blood_bank,,,,,private,,24/7,,,,,245304
+node,6902109864,28.6530263,77.3603797,Family Health Care Hospital Blood Bank,blood_bank,,,,,private,,24/7,http://www.familyhealthcare.nic.in,,,,201012
+node,6902109865,28.4613392,77.5287178,Shri Krishna Life Line Hospital's Blood Bank,blood_bank,,,,,private,,,,,,,201310
+node,6902109866,28.5498698,77.5500105,Naveen Hospital's Blood Bank,blood_bank,,,,,private,,,,,,,201310
+node,6904997056,28.5182091,77.0367765,Vande Mataram Samajik Samstha - Jeevandhara Blood Bank,blood_bank,,,,,ngo,,24/7,,,,,416008
+node,6905007361,28.5092236,77.0417815,Columbia Asia Hospital's Blood Bank,blood_bank,,,,,private,,,http://india.columbiaasia.com/hospitals/palam-vihar,,,,122017
+node,6905015385,28.5181478,77.0386192,Umkal Blood Bank,blood_bank,,,,,private,,,,,,,122017
+node,6905275892,28.7155395,77.6794901,G S Medical College & Hospital Blood Bank,blood_bank,,,,,private,,,,,,,245304
+node,6905275897,28.8771260,77.6088810,Idst Mayo Hospital Blood Bank,blood_bank,,,,,private,,,,,,,
+node,6905275933,28.6706661,77.3797104,Bhagwan Buddha Charitable Blood Bank,blood_bank,,,,,ngo,,24/7,,,,,201012
+node,6905518342,28.5988774,77.3452494,Noida Charitable Blood Bank,blood_bank,,,,,ngo,,,,,,,
+node,6906240215,28.6728300,77.4595061,Modern Pathology and Blood Bank,blood_bank,,,,,private,,24/7,,,,,201002
+node,6911979912,28.5071089,77.1764903,Aggarwal Sons Medical Mart,pharmacy,,,,,,,,,,,,
+node,6994083118,28.3643040,77.2990758,Arora Ultrasound Clinic,clinic,,,,,,,,,,,,121005
+node,7008750192,28.3942908,77.3282361,Apex Diagnostic and Polyclinic,clinic,,clinic,,,,,,,,,,121007
+node,7018342533,28.5417670,77.3876511,Tanvi Clinic And Diagnostic,clinic,,,,,,,,,,,,201303
+node,7019995882,28.6701642,77.4282107,Mittal Hospital and Diagnostic Centre,hospital,,,,,,,,,,,,201002
+node,7021030803,28.6600937,77.3679610,Prem Dharam Hospital and Diagnostics,hospital,,,,,,,,,,,,201012
+node,7027683516,28.6711126,77.4301839,Dr. Ajit Dinker's Centre For Ultrasound,clinic,,,,,,,,,,,,201102
+node,7031006667,28.6469801,77.4124877,Jeevan Jyoti Hospital and Diagnostic Centre,hospital,,hospital,,,,,,,,,,201001
+node,7037320325,28.5771885,77.3272443,Indo Gulf Hospital & Diagnostics,hospital,,,,,,,,https://indogulfhospital.com/,,,,201301
+node,7040114786,28.6825138,77.2056697,SS Amristari Kulcha Corner,restaurant,,,,,,,,,,,,
+node,7040118785,28.6477274,77.1960745,Amristari Kulcha King,restaurant,,,,,,,,,,,,
+node,7041732177,28.4707769,77.5053503,Kailash Hospital Greater Noida,hospital,,hospital,gynaecology;general;ophthalmology;dentist;paediatrics;orthopaedics;dermatology;radiology;urology;psychiatry;physiotherapy;vaccination;neurology;cardiology;plastic_surgery,,,,,,"Plot No 23, near Pari Chowk",Knowledge Park I,,201310
+node,7116531172,28.5371464,77.2688031,Paramount Diagnostic Centre,,,laboratory,,,,,,,,,,
+node,7132767304,28.5382118,77.2114604,Kegan Path Labs,,,laboratory,,,,,,,,,,
+node,7138493174,28.6009730,77.0683810,Delhi Government Dispensary,pharmacy,,pharmacy,,,,,,,,,,
+node,7138493273,28.6145619,76.9844782,Doctors Diagnostic Centre Najafgarh,hospital,,,,,,,,,,,,110043
+node,7146792805,28.5071922,77.1999808,Nav Durga Medicos,pharmacy,,,,,,,,,56,,,110068
+node,7171438584,28.6219870,77.2918930,Doctor Lal Path Labs,,,laboratory,,,,,,,,,,
+node,7184365605,28.5053496,77.1985746,Anmol Multispeciality Polyclinic and Diagnostic Center,clinic,,clinic,general;gynaecology;orthopaedics;physiotherapy;laproscopy,,,,,,,,,
+node,7280004312,28.6271918,77.2795974,Vishal Medical Store,pharmacy,,pharmacy,,,,,,,,,,
+node,7280004314,28.6270711,77.2797514,Mediways Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,7287534916,28.4535713,77.0515769,New Deepanshi Medicose,,medical_supply,,,,,,Mo-Su 08:00-22:00,,Shop 193,"HUDA Market, Sector 31",,122001
+node,7292326028,28.6793402,77.2235280,National Centre for Disease Control's Diagnostics,,,laboratory,,,,,,https://www.ncdc.gov.in/,,,,110054
+node,7389579740,28.7026170,77.2075501,chemist shop,pharmacy,,,,,,,,,,,,
+node,7389802099,28.7139677,77.2165599,chemist,pharmacy,,,,,,,,,,,,
+node,7543715757,28.6793088,77.0498414,Durga Diagnostic Centre,clinic,,,,,,,,,,,,110041
+node,7544955440,28.5727650,77.2724670,Delhi Diagnostic Centre,clinic,,,,,,,,,,,,110025
+node,7545203165,28.7101355,77.1166883,Atul Path Labs and Eye Clinic,clinic,,,,,,,,,,,,110085
+node,7608911799,28.4699730,77.3117990,Kumar Diagnostic Centre,clinic,,clinic,,,,,,,,,,121003
+node,7704992044,28.7137038,77.1093751,Singla Medicos,,medical_supply,,,,,,,,,,,
+node,7813122578,28.6279423,77.3081729,Doctor Lal Path Labs,,,laboratory,,,,,,,,,,
+node,7813122579,28.6281250,77.3086876,Kailash Chemists,pharmacy,,pharmacy,,,,,,,,,,
+node,7945646285,28.5677998,77.1589114,,pharmacy,,pharmacy,,,,,,,,,,
+node,7945646286,28.5678793,77.1597961,,pharmacy,,pharmacy,,,,,,,,,,
+node,8065767897,28.6179549,77.2867473,RK Medical Store,pharmacy,,pharmacy,,,,,24/7,,8,,,110092
+node,8151246224,28.6625223,77.1417334,Kelvin Diagnostics,hospital,,hospital,,,,,,,,,,
+node,8163204980,28.6226447,77.2904912,Life Care Medicos,pharmacy,,pharmacy,,,,,,,82;83,,,110092
+node,8266759426,28.6362159,77.3604566,Platinum Orthopedic & Diagnostic Center,clinic,,clinic,orthopaedics,,,,,https://www.drvishalortho.com/drvishalortho,2nd Floor,"Gc 204, Aditya Gold Crest , Above Nathu Sweets, Vaibhav Khand, Indirapuram",,201014
+node,8536155698,28.6821578,77.3304628,Jan Aushadhi,,chemist,,,,,,Mo-Sa 09:00-17:00,janaudhadhi.gov.in,143,"Block G, Dilshad Extension 1, Dilshad Colony, Seemapuri",,
+node,8880000362,28.5976068,77.2949620,Girdhar Garden Pharmacy,pharmacy,,,,,,,08:30-10:00,,,,,
+node,8943610678,28.5525647,77.2419931,Globe Medicos,pharmacy,,pharmacy,,,,,,,HS-6,,,
+node,8984990836,28.6877239,77.1860362,MS Medicals,,medical_supply,,,,,,,,,,,
+node,8984990861,28.6871104,77.1834800,Manoj Chemist,,chemist,,,,,,,,,,,
+node,8985175435,28.6835329,77.1716311,,,chemist,,,,,,,,,,,
+node,8985895114,28.6920549,77.1771645,Dr. Lal Pathlabs,,,laboratory,,,,,,,,,,
+node,8987550834,28.6786122,77.1943853,North Delhi Pathological Clinic,,,laboratory,,,,,,,,,,
+node,8987572729,28.6811314,77.1978529,,,chemist,,,,,,,,,,,
+node,8987572730,28.6811125,77.1977943,,,chemist,,,,,,,,,,,
+node,9081969384,28.5642510,77.2562806,Cloudy CGHS Dispensary,,medical_supply,,,,,,Mo-Sa 07:30-15:00,,"Block G, Sri Niwaspuri",,,110065
+node,9085975369,28.6797656,77.3112692,Max Lab,,,laboratory,,,,,,,,B Block,,110095
+node,9103840592,28.6373924,77.3694578,Santoshi Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,9104868773,28.5198585,77.1796985,Shri Banke Bihari Medical Store,pharmacy,,pharmacy,,,,,,,,,,
+node,9104868777,28.5201233,77.1796793,Akshay Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,9111080040,28.6349089,77.3042852,Pathkind Labs,,,laboratory,,,,,"Mo-Sa 07:00-20:00, Su 07:00-14:00",,,,,
+node,9111080043,28.6349610,77.3041563,Malhotra Clinic,clinic,,clinic,gynaecology;radiology,,,,,,A-131,,,
+node,9167498263,28.4953283,77.1893880,Neethi Medical Store,pharmacy,,pharmacy,,,,Neethi Medical Store,Mo-Su 09:00-21:00,,,Rajpur Khurd Road,,110068
+node,9465673757,28.5498295,77.2333800,Preet Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,9485904210,28.5495390,77.2337581,SCI Pharmacy,pharmacy,,pharmacy,,Dirgah Pharmacy,,,,,,,,
+node,9504594657,28.5621120,77.2077732,All India Medicos,pharmacy,,pharmacy,,,,,24/7,,,,,
+node,9562708320,28.6232345,77.2948536,Bade Miyan & Sons Medicos,pharmacy,,pharmacy,,,,,,,E-145,Gali #5,,
+node,9641236116,28.6226682,77.2903115,Umed Medicos,,chemist,,,,,,"Mo-Su 09:00-15:00, 17:00-23:00",,,,Mandawali Fazalpur,110092
+node,9703764298,28.4881793,77.0727998,Neelkanth Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,9958195063,28.5678347,77.2371014,Ambey Medical and Opticals,,chemist,,,,,,,,,,,
+node,10015351974,28.6898065,77.2714672,BRIJWASI MEDICAL,pharmacy,,pharmacy,,,,,Mo-Su 10:00-22:00,,,MAUJPUR MAIN ROAD,,110053
+node,10015351985,28.6899698,77.2708376,AGARWAL MEDICAL STORE,pharmacy,,pharmacy,,,,,,,,MAIN ROAD MAUJPUR,,110053
+node,10049925996,28.7106424,77.1364249,HOD Rohini - House Of Diagnostics,,,laboratory,clinical_pathology;clinical_laboratory;radiology;diagnostic_radiology,House Of Diagnostics,private,,,https://www.hod.care/locate-us/north-delhi/rohini,1/4,Outer Ring Road,,110085
+node,10049931203,28.6470935,77.3020999,HOD Karkardooma - House Of Diagnostics,hospital,,hospital,radiology;pathology;clinical_laboratory;laboratory,House Of Diagnostics,private,,,https://www.hod.care/locate-us/east-delhi/karkardooma,15,Hargovind Enclave,,110092
+node,10050566955,28.6956326,77.1874885,HOD Ashok Vihar - House Of Diagnostics,hospital,,hospital,diagnostic_radiology;radiology;pathology;clinical_pathology,House Of Diagnostics,private,,,https://www.hod.care/locate-us/north-delhi/ashok-vihar,B52,GT Karnal Industrial Area,,110033
+node,10050577769,28.6484714,77.1204602,HOD Rajouri Garden - House Of Diagnostics,hospital,,hospital,diagnostic_radiology;radiology;pathology;clinical_pathology,House Of Diagnostics,private,,,https://www.hod.care/locate-us/west-delhi/rajouri-garden,A19 Vishal Enclave,Shivaji Marg,,110027
+node,10050577770,28.3875055,77.3074657,HOD Faridabad - House Of Diagnostics,hospital,,hospital,diagnostic_radiology;pathology;clinical_pathology;radiology,House Of Diagnostics,private,,,https://www.hod.care/locate-us/faridabad/faridabad,Plot No 55,Neelam Bata Road,,121001
+node,10287043734,28.6186484,77.2847632,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,10299807155,28.5896915,77.2525296,Luthra Chemist,pharmacy,,pharmacy,,,,,,,,,,110013
+node,10308480092,28.5895222,77.2525243,Parkash Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,10541975316,28.3947277,77.0315357,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,122101
+node,10569099215,28.7243716,77.1726465,Mahadev Medicos,pharmacy,,pharmacy,,,,,,,952,,,110033
+node,10570198595,28.7230364,77.1693601,Pal Pharmacy,pharmacy,,pharmacy,,,,,,,1181,,,110033
+node,10570545209,28.6002519,77.2270265,Preet Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,10570545409,28.6006320,77.2271857,Youplus,pharmacy,,pharmacy,,,,,,,,,,
+node,10572375259,28.7292150,77.1738013,Health Care Medicos,pharmacy,,pharmacy,,,,,,,502,,,110033
+node,10574458710,28.5283092,77.2110304,The Helpline Pharmacy,pharmacy,,pharmacy,,,,,24/7,,,,,
+node,10574467809,28.5284490,77.2108339,Shree Narayan Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,10574470609,28.5284356,77.2105819,Indian Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,10574470610,28.5284829,77.2102559,Krishna Help Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,10574470709,28.5284722,77.2102825,Irex Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,10576036741,28.6001292,77.2274321,Anand Drug Store,pharmacy,,pharmacy,,,,,,,,,,
+node,10589065506,28.5916336,77.2434618,Chemist Shop,pharmacy,,pharmacy,,,,,,,,,,
+node,10593786418,28.7310770,77.1743111,Asha Wellness Health Care Blood Collection Centre,,,laboratory,blood_check,,,,,,47,,,110033
+node,10593889335,28.7305028,77.1749286,Jyoti Medicose,pharmacy,,pharmacy,,,,,,,,,,
+node,10595976687,28.7332992,77.1732300,,pharmacy,,pharmacy,,,,,,,,,,
+node,10595976689,28.7331499,77.1729695,,pharmacy,,pharmacy,,,,,,,,,,
+node,10595976691,28.7332052,77.1730713,,pharmacy,,pharmacy,,,,,,,,,,
+node,10595976693,28.7331735,77.1730105,,pharmacy,,pharmacy,,,,,,,,,,
+node,10595976695,28.7332669,77.1731704,,pharmacy,,pharmacy,,,,,,,,,,
+node,10614096228,28.7305729,77.1685116,Shri Ram Medicos,pharmacy,,pharmacy,,,,,,,1992,,,110033
+node,10630268912,28.7272879,77.1646416,Astha Medicare,pharmacy,,pharmacy,,,,,,,1600,,,110033
+node,10690514227,28.6008103,77.2257627,Shanti store,,chemist,,,,,,,,,,,
+node,10699232065,28.7290084,77.1627219,Shakuntala Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,10706594899,28.7326297,77.1621166,Aggarwal Mediways,pharmacy,,pharmacy,,,,,,,,,,
+node,10706635433,28.7319970,77.1626839,Shivam Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,10709021545,28.7228857,77.1670429,Sushmita Medicos,pharmacy,,pharmacy,,,,,,,F-7,,,
+node,10721970606,28.4387628,77.0471158,,pharmacy,,,,,,,,,,,,
+node,10723171539,28.7314318,77.1691070,Goyal Medicos,pharmacy,,pharmacy,,,,,,,1001,,,110033
+node,10739029981,28.7223155,77.1697157,Shri Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,10750406570,28.7218170,77.1693137,Shri Balaji Medicos,pharmacy,,pharmacy,,,,,,,A-16,,Mahendra Park,110033
+node,10766095911,28.7328724,77.1643092,Hanuman Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,10772656194,28.7235897,77.1658370,Ashirwad Ayurvedic Store,pharmacy,,pharmacy,,,,,,,,,,
+node,10775835830,28.6193728,77.2859175,Parth Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,10816807248,28.6781389,77.2081362,Next Door Pharma,pharmacy,,,,,,,,,,,,
+node,10823572374,28.7176314,77.1710151,Doctor Lal PathLabs,,,laboratory,clinical_pathology,,,,,,,,,
+node,10825977293,28.7195471,77.1740878,Red Dot Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,10845341289,28.7414218,77.1626340,Rama Medicos,pharmacy,,pharmacy,,,,,,,A-1/2,,Bhalswa Dairy,110042
+node,10864790209,28.5374327,77.2131401,Healthskool Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,10864790221,28.5362892,77.2119629,Guardian Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,10888962472,28.7145131,77.1769705,Doctor Lal PathLabs,,,laboratory,,,,,,,,,,
+node,10893067287,28.6272176,77.2795769,Delhi Medicos,,chemist,,,,,,,,,,,
+node,10893067291,28.6285746,77.2781948,Vishnu Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,10899400007,28.6221182,77.2937082,Life Line Medicose,pharmacy,,pharmacy,,,,,,,,,,
+node,10901628317,28.7415578,77.1321707,13 Pharmacy,,chemist,,,,,,,,,,,
+node,10902654483,28.4150866,77.3544355,Apollo,pharmacy,,pharmacy,,,,,,,,,,
+node,10908114876,28.7451312,77.1657522,Raj Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,10918211605,28.7536039,77.1627035,,pharmacy,,pharmacy,,,,,,,222,,Bhalswa JJ Colony,110042
+node,10931188071,28.6220881,77.2937811,Kalra Medical Store,pharmacy,,pharmacy,,,,,,,,,,
+node,10936907331,28.7240140,77.1683621,Sunrise Medicose,pharmacy,,pharmacy,,,,,,,I-27,,Mahendra Park,110033
+node,10941972227,28.6272624,77.2795261,Zeelab Pharmacy,pharmacy,,pharmacy,,,,Zeelab Pharmacy,,,,,,
+node,10951313541,28.7436714,77.1601854,Chhabra Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,10951960285,28.3944743,77.0317211,Well Health Pharmacy,,chemist,,,,,,,,,,,122101
+node,10951960286,28.3944749,77.0317447,Health Plus Pharmacy,,chemist,,,,,,,,,,,122101
+node,10951960294,28.3944425,77.0329655,Nearby Pharmacy,,chemist,,,,,,,,,,,122101
+node,10951960296,28.3943815,77.0323630,Dava India Generic Pharmacy,,chemist,,,,,,,,,,,122101
+node,10951960297,28.3943836,77.0324230,Medanta Labs,,,laboratory,,Medanta,,,,,,,,122101
+node,10951988906,28.3950889,77.0314342,Tata 1mg,,chemist,,,,,,,,,,,122101
+node,10951988909,28.3944730,77.0316050,Healthkart,,chemist,,,,,,,,,,,122101
+node,10952751931,28.3947211,77.0316273,Sanjivini Pharmacy,,chemist,,,,,,,,,,,122101
+node,10994545641,28.7465303,77.1604672,Surender Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,11013582456,28.7433776,77.1638711,Kanhaiya Medicos,pharmacy,,pharmacy,,,,,,,,Gali Number 2,Bhalaswa,110042
+node,11022387613,28.7452384,77.1603162,Chauhan Mediways,pharmacy,,pharmacy,,,,,,,,,,
+node,11022926405,28.7168161,77.1749655,Medipoint Medicos,pharmacy,,pharmacy,,,,,,,251,,Adarsh Nagar,110033
+node,11025053713,28.7466106,77.1611552,Shri Balaji Medicos,pharmacy,,pharmacy,,,,,,,49;50,,,110042
+node,11028982014,28.4502545,77.0906853,Laxmi Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,11048830038,28.7422939,77.1659700,Shreya Diagnostic Centre,,,laboratory,,,,,,,361,,Bhalswa Dairy,
+node,11079027472,28.4296274,77.0819133,,,chemist,,,,,,,,,,,
+node,11085551684,28.7443622,77.1678798,Kiran Medical Store,pharmacy,,pharmacy,,,,,,,,,,
+node,11091069271,28.6375094,77.3040932,Neelkanth,pharmacy,,pharmacy,,,,,,,,,,
+node,11091110562,28.6393303,77.2927183,Doctor Lal PathLabs,,,laboratory,,,,,Mo-Sa 06:30-21:00; Su 06:30-19:30,,,,,
+node,11113323429,28.6367333,77.3048618,GACSS Pharmarcy,pharmacy,,pharmacy,,,,,,,9;10,,Indraprastha Extension,110092
+node,11207804324,28.5829940,77.2450769,Sitara pharmacy,pharmacy,,pharmacy,,,,,,,,Jangpura extension,,
+node,11207867419,28.5829724,77.2449404,Life Line Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,11207893846,28.5828995,77.2448449,U.A. Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,11210260649,28.6310699,77.2764795,Shiv medicos,pharmacy,,,,,,,,,,,,
+node,11210262491,28.6318135,77.2777848,Om Medicos,pharmacy,,,,,,,,,,CR road,,
+node,11210270018,28.6310303,77.2764644,Fairdeal enterprises,pharmacy,,,,,,,,,,street number 10,,
+node,11210333063,28.6371904,77.2791485,Healthcare Pharmacy,pharmacy,,,,,,,,,,,,
+node,11212227524,28.6369771,77.2863869,Amritsari Express,fast_food,,,,,,,,,,,,
+node,11212461189,28.6311180,77.2786742,Pharmaville,pharmacy,,,,,,,,,,,,
+node,11212489757,28.6344840,77.2831332,Jagdamba chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,11215991493,28.6323261,77.2806507,Medical store,pharmacy,,,,,,,,,,,,
+node,11218264034,28.6307276,77.2755589,O2 diagnostics,,,laboratory,,,,,,,,,,
+node,11224985474,28.4956660,77.3247549,Binni medicose,pharmacy,,,,,,,Mo-Su 10:00-22:00,,,,,
+node,11235990461,28.7180676,77.1716228,Ravi Medicos,pharmacy,,pharmacy,,,,,,,30,Nanda Road,,110033
+node,11235990466,28.7173276,77.1708087,Vardhman Medicos,pharmacy,,pharmacy,,,,,,,18,Rajan Babu Road,,110033
+node,11242142957,28.5486753,77.1670793,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,24/7,,,,,
+node,11242142958,28.5486086,77.1670103,KC Pharmacy,pharmacy,,pharmacy,,,,,Mo-Fr 09:00-20:00; Sa-Su off,,,,,
+node,11242142978,28.5526618,77.1694436,Life Care Medicos,pharmacy,,pharmacy,,,,,10:00-20:00,,,,,
+node,11242951116,28.7003967,77.2083966,,,chemist,,,,,,,,,,,
+node,11242951702,28.6988678,77.2076675,Tata 1mg,pharmacy,,pharmacy,,Tata,,,,,,,,
+node,11262648510,28.6376562,77.2790404,Prem medical store,pharmacy,,,,,,,,,,,,
+node,11264480525,28.5598766,77.2060155,Molecular imaging & therapy,,,laboratory,,,,,,,,,,
+node,11341232376,28.5007488,77.3138746,Bhagat medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,11409067269,28.5381057,77.2078468,NK Pharmacy,pharmacy,,pharmacy,,,,,,,Shop 3 House 1,,,
+node,11411777336,28.7357502,77.1094978,Medicine Bazaar,pharmacy,,pharmacy,,,,,,,,,,
+node,11411777360,28.7357915,77.1094377,Shiv Medicos Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,11434502160,28.7354588,77.1099316,The Metro Medicos,pharmacy,,pharmacy,,,,,,,26,,Rohini,
+node,11446011915,28.7353572,77.1100970,Shiva Ayurvedic Store,pharmacy,,pharmacy,,,,,,,,,,
+node,11455256725,28.7376632,77.1162882,Doctor Lal Path Labs,,,laboratory,,,,Dr Lal Path Labs,,,,,,
+node,11455256732,28.7377770,77.1163880,Shri Parshuram Medicos,pharmacy,,pharmacy,,,,,,,369,,Rohini,110085
+node,11513601188,28.7373119,77.1096949,KC Pathology,,,laboratory,,,,,,,,,,
+node,11559662593,28.6467176,77.4443117,Mahi Medical Store,pharmacy,,pharmacy,,,,,,,,,,
+node,11569376996,28.6484189,77.4437515,Jan Aushadhi,pharmacy,,pharmacy,,,,Pradhan Mantri Bharatiya Janaushadhi Pariyojana Kendra,,,,,,
+node,11575886671,28.6374470,77.3041487,Pradhan Mantri Bharatiya Jan Aushadhi Kendra,pharmacy,,pharmacy,,,,,Mo-Su 09:00-22:00,,7,,,
+node,11576809450,28.6141064,77.3455651,Davaindia generic pharmacy,pharmacy,,pharmacy,,manish,,,24/7,https://davaindia.xyz,"334, Thapar Rd, near Electricity Transfermer, near Kallu cement agency, Shiv Vihar, Shital Vihar, Khora Colony, Sector 62, Noida, Uttar Pradesh 201309",Thapar road,,201309
+node,11579800256,28.7108980,77.1366961,Orbit+,,,laboratory,,,,,,,,,,
+node,11586192727,28.6364888,77.3052170,,,,laboratory,clinical_pathology,,,Doctor Lal PathLabs,Mo-Su 07:30-19:00,,5,,Hasanpur Depot,110092
+node,11590988873,28.7001373,77.1412257,Jain Medicos,pharmacy,,pharmacy,,,,,24/7,,,,,
+node,11591959187,28.6952497,77.1505177,Amritsari Naan,fast_food,,,,,,,,,,,,
+node,11594245904,28.5498211,77.2340326,Singh Medicos,pharmacy,,pharmacy,,,,,,,8,,Greater Kailash,110048
+node,11648442674,28.5904456,77.3978549,MediServe,clinic,,clinic,gynaecology;radiology;abortion;blood_check;fertility,Dr. Meenu Singh,private,,,https://gynecologistnoida.com,CM 21,Sector 122,,201307
+node,11648825608,28.5493130,77.2348191,Dr. Lalchandani Labs,,,laboratory,,,,,,,,,,
+node,11685337161,28.4254853,77.3574698,Amrita Vishwa Vidyapeetham,university,,,,Mata Amritanandamayi math,private_non_profit,,,https://amrita.edu/campus/faridabad,,RPS City,,
+node,11688160169,28.5157592,77.1074324,Chirag Medicos,,medical_supply,,,,,,,,,,,
+node,11690556040,28.6913354,77.2913592,TYGAI DIAGNOSTIC CENTER,hospital,,hospital,,,,,,,,,,
+node,11690587736,28.6878761,77.2918721,GUPTA MEDICAL STORE,,medical_supply,,,,,,,,,,,
+node,11691593915,28.7360763,77.2975028,,,medical_supply,,,,,,,,,,,
+node,11691628679,28.7360544,77.2964112,Supplyco Medical Store,pharmacy,,pharmacy,,,,Supplyco Medical Store,,,,,,
+node,11691681417,28.7361357,77.2958698,,,medical_supply,,,,,,,,,,,
+node,11691710850,28.7361725,77.2981749,,,medical_supply,,,,,,,,,,,
+node,11693100777,28.6544662,77.4522296,Shivam Medical Agencies,,medical_supply,,,,,,,,,,,
+node,11693100778,28.6546356,77.4525079,Amar Medical Store,,medical_supply,,,,,,,,,Vivekanand Nagar,,201002
+node,11693104070,28.6517376,77.4521094,Vishnu Medical Store,,medical_supply,,,,,,,,,,,
+node,11693538337,28.6893338,77.2998104,GAUTAM MEDICOSE,,medical_supply,,,,,,,,,,,
+node,11697035817,28.4977164,77.2829832,ganesh medicos,,chemist,,,,,,,,,,,
+node,11697399938,28.6541559,77.4520697,Mittal Medical Agencies,,medical_supply,,,,,,,,,,,
+node,11697502915,28.6545787,77.4458149,Arora Medicine Centre,,medical_supply,,,,,,,,,,,
+node,11697598878,28.6619379,77.3777320,,,medical_supply,,,,,,,,,,,
+node,11697630655,28.7361520,77.2978176,,,medical_supply,,,,,,,,,,,
+node,11697665217,28.6617193,77.3779072,,,medical_supply,,,,,,,,,,,
+node,11697673856,28.6617753,77.3778839,,,medical_supply,,,,,,,,,,,
+node,11738162178,28.6726548,77.4675247,Dental Park - Dental & Maxillofacial Centre,dentist,,dentist,dentist;orthodontics;dental_oral_maxillo_facial_surgery;pathology;dental_hospital;dental_clinic;endodontist;cosmetic_dentist;dental_implant_periodontist;prosthodontist;oral_&_maxillofacial_surgeon;best_dentist_in_ghaziabad;best_dental_clinic_in_ghaziabad,Dental Park - Dental & Maxillofacial Centre,,,24/7,https://dentalpark.in,SD 375,Dental Park Road,,201002
+node,11747878617,28.5501390,77.2356650,,pharmacy,,pharmacy,,New Friends Company (Chemist) Private Limited,,,,,,,,
+node,11796827447,28.6454265,77.4424291,Naina Medicos,,chemist,,,,,,,,,,,
+node,11802205277,28.6790139,77.2079997,Dr. Dangs Lab,,,laboratory,,,,,,,,,,
+node,11802232771,28.6808199,77.2077599,Skinos Pharmacy,,chemist,,,,,,,,,,,
+node,11813552616,28.4255812,77.0683283,Goodwill Pharmacy,pharmacy,,pharmacy,,,,,Mo-Su 09:00-22:00,,G-33,,,
+node,11813552617,28.4250004,77.0681481,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,Mo-Su 07:00-23:00,,G-46,,,122003
+node,11816413426,28.7106017,77.2151228,Dr. Lal Path Lab,clinic,,clinic,,,,,,,,,,
+node,11818530464,28.5873578,77.1693659,Sai Medicos,,medical_supply,,,,,,,,,,,
+node,11818675681,28.5875719,77.1689867,Medicine House,pharmacy,,pharmacy,,,,,,,,,,110021
+node,11830035752,28.7440311,77.1423951,Parkash Medical Store,pharmacy,,pharmacy,,,,,,,,,,
+node,11837484594,28.5963766,77.1229710,Krishna Store,pharmacy,,pharmacy,,,,,,,,,,
+node,11837484610,28.5966937,77.1231386,Pushkar Path Lab,,,laboratory,,,,,,,,,,
+node,11837484620,28.5964596,77.1230067,Balaji Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,11837484625,28.5963388,77.1229528,Army Medical And General Store,pharmacy,,pharmacy,,,,,,,,,,
+node,11837682532,28.6231288,77.2910726,SM Diagnostics,,,laboratory,,,,,,,,,,
+node,11850272201,28.6483093,77.3152306,,pharmacy,,,,,,,,,,,,
+node,11876276360,28.5631374,77.2689804,Apna Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,11876277181,28.5630928,77.2690309,Medanta Labs,,,sample_collection,,,,,,,,,,
+node,11876283906,28.5631214,77.2690055,,pharmacy,,pharmacy,,,,,,,,,,
+node,11876288782,28.5631723,77.2689306,Dr Dangs Lab,,,sample_collection,,,,,,,,,,
+node,11878988058,28.5944614,77.1220162,Sood Medical Centre,,,laboratory,,,,,24/7,,,,,
+node,11886528852,28.5934787,77.1219529,Bhartiya Medical General Store,pharmacy,chemist,pharmacy,,,,,,,,,,
+node,11886578480,28.5933921,77.1219127,Sethi Medical And General Store,pharmacy,chemist,pharmacy,,,,,,,,,,
+node,11891024856,28.5964037,77.1346742,Empire Stores Chemist,pharmacy,chemist,pharmacy,,,,,,,,,,
+node,11896843340,28.5964124,77.1339359,Monarch Scientific,,medical_supply,,,,,,,,,,,
+node,11904083747,28.5934126,77.1206843,Shivam Medicos Pharmacy,pharmacy,chemist,pharmacy,,Sumit Gupta,,,,,,,,
+node,11916094461,28.6168239,77.0306627,Vinod Medicos,,chemist,,,,,,,,,,,
+node,11916137242,28.6172426,77.0306777,Shivam Medicos,,chemist,,,,,,,,,,,
+node,11916137244,28.6173856,77.0306804,Goyal Medicos,,chemist,,,,,,,,,,,
+node,11919104883,28.4390369,77.0410480,,pharmacy,,pharmacy,,,,,,,,,,
+node,11929097626,28.4532527,77.0824900,First Choice Pharmacy,,chemist,,,,,,,,,,,
+node,11929097632,28.4528839,77.0823150,Tata 1mg,,chemist,,,,,,,,,"ROF Portico, Vyapar Kendra Road",,
+node,11929097634,28.4530713,77.0824326,Apollo Pharmacy,pharmacy,chemist,pharmacy,,Apollo Pharmacy Limited,,Apollo Pharmacy,,,,"ROF Portico, Vyapar Kendra Road",,
+node,11932509027,28.6417153,77.3720645,Medical Mantra Multispeciality Clinic & Diagnostic centre,clinic,,clinic,orthodontics;physiotherapy;dermatology;neurology;paediatrics;gynaecology,Novosalus Technology,private,,,,Plot no 477,"Ground Floor, near Patanjali store, opposite to SHIPRA SRISHTI, Niti Khand 2",,201014
+node,11934276938,28.4611472,77.2844656,Raj Medicos,pharmacy,,,,,,,,,,,,
+node,11938596744,28.5837748,77.0711640,City Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,11938596745,28.5840114,77.0711304,Tycho Healthcare Diagnostics,,,laboratory,,,,,,,,,,
+node,11946557046,28.6136028,77.0326455,Agilus Diagnostics,fixme,,,,,,,,,,,,
+node,11949229003,28.5849806,77.0715130,Gopi Medicos,,chemist,,,,,,,,,,,
+node,11953844745,28.5996962,77.3176371,Ganpati Chemist Cosmetic Opticals,pharmacy,,pharmacy,,,,,,,,,,110096
+node,11982171879,28.6696209,77.3079737,NEETU MEDICO,pharmacy,,pharmacy,,,,,,,,,,
+node,11982456709,28.6599176,77.2829625,Doctor Path Labs,,,laboratory,blood_check,,,,,,,,,
+node,11985412785,28.6436517,77.2984564,Doctor Anand Imaging,clinic,,clinic,,,,,,,,,,
+node,12020153456,28.6612528,77.2865945,Kanak Homoeo Pharmacy,pharmacy,chemist,pharmacy,,,,,,,,,,
+node,12033127332,28.7213867,77.1364822,Pradhan Mantri Bhartiya Jan Aushadhi Kendra,,chemist,,,,,,,,,,,
+node,12046734574,28.5259952,77.2367751,Chemist,,chemist,,,,,,,,,,,
+node,12046734575,28.5258660,77.2365646,Pharmacy Chemist,,chemist,,,,,,,,,,,
+node,12052451552,28.6420044,77.2042941,Banwari Lal Charitable Trust Diagnostic Centre,hospital,,hospital,,,,,,,,,,
+node,12052465818,28.6377937,77.2114515,Vinod Medicos,pharmacy,chemist,pharmacy,,,,,,,,,,
+node,12052474063,28.6337258,77.2085135,Apollo Pharmacy,pharmacy,chemist,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,12067645950,28.7363831,77.1207629,Durga Medicos,,chemist,,,,,,,,,,,
+node,12091657276,28.4605889,77.0794549,98.6° Healthcare Pharmacy,pharmacy,,pharmacy,,,,,,,-,"Sushant Shopping Arcade, Sushant Lok 1",,
+node,12091658731,28.4606319,77.0794514,Rang Pharmacy,pharmacy,,pharmacy,,,,,,,-,"Sushant Shopping Arcade, Sushant Lok 1",,
+node,12091722671,28.4609427,77.0792436,Agilus Diagnostic,,,laboratory,,,,,,,,,,
+node,12105834075,28.6330706,77.2816822,Sai Raj Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,12135560708,28.6463958,77.1878568,Delhi Medicos,,chemist,,,,,,,,,,,
+node,12135624520,28.6467606,77.1879677,Raman Medicos,,chemist,,,,,,,,15A/28,Saraswati Marg,,
+node,12135624526,28.6470651,77.1882257,Unique Medicos,,chemist,,,,,,,,15A/44,Saraswati Marg,,
+node,12135643544,28.6478782,77.1886384,SR Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,12135662432,28.6480158,77.1887282,Geeta Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,12185761735,28.6175552,77.2953895,Eskay Lab,,,laboratory,clinical_pathology,,,,"Mo-Su 08:00-12:00, 18:00-19:00",,321,,,
+node,12208769447,28.5679532,77.2468901,Dr Lal Path Labs,doctors,,laboratory,pathology,,,Dr Lal Path Labs,,,,,,
+node,12208793786,28.5685642,77.2455540,Lucknow medical agencies,pharmacy,,pharmacy,,,,,,,,"L- 37, Basement & First floor, Lajpat Nagar - II, New Delhi 110024",,
+node,12223937542,28.5876579,77.0716513,Lifeline Medicos And Cosmetics,pharmacy,,pharmacy,,,,,,,,,,
+node,12270870749,28.3924472,77.0590631,OXYCARE,,chemist,,,,,,,,,,,
+node,12307165299,28.6545835,77.1891090,Amritsari Chaap Corner,restaurant,,,,,,,,,5060/1,Deshbandhu Gupta Road,,
+node,12373166493,28.6164755,77.0279057,पाल मेडिकल स्टोर,,chemist,,,,,,,,,,,
+node,12390139062,28.6152289,77.0328443,NDNC Diagnostics,,,laboratory,blood_check;diagnostic_radiology,,,,,,,,,
+node,12401365360,28.5854411,77.0714831,Long Life Medicos,,chemist,,,,,,,,,,,
+node,12424520101,28.6159765,77.0315945,Saras Medical Services,,,sample_collection,,,,,Mo-Sa 09:00-18:00,,D-40,Service Road,,
+node,12426311439,28.6174878,77.0306784,CRL Diagnostics,,,sample_collection,,,,,,,,,,
+node,12430666828,28.6180074,77.0319821,Cure Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,12451177806,28.6164963,77.0331654,Moon Star Imaging And Path Lab,doctors,,doctor,radiology,,,,,,,,,
+node,12451179085,28.6176812,77.0331654,Harinder Medical Store,pharmacy,,pharmacy,,,,,,,,,,
+node,12492387151,28.6175621,77.0306749,Keshav Medicos,,chemist,,,,,,,,,,,
+node,12495392452,28.7008455,77.2085572,Nulife Chemist,,chemist,,,,,,24/7,,,,,
+node,12495408219,28.6981755,77.2055942,Jan Seva Medicos,pharmacy,,pharmacy,,,,,09:30-22:00,,,,,
+node,12495412616,28.7001895,77.2083206,Heema Medical Store,,chemist,,,,,,,,,,,
+node,12495423238,28.6982261,77.2054148,Rudra Diagnostic Centre,,,laboratory,blood_check,,,,,,"140, Kingway Camp",Mahatma Gandhi Marg,,110009
+node,12495428273,28.6996644,77.2081009,Zeelab Pharmacy,pharmacy,chemist,pharmacy,,,,Zeelab Pharmacy,,,,,,110009
+node,12513788842,28.6169333,77.0266950,Chaurasiya Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,12525417464,28.5867471,77.0712169,HealthKart,,nutrition_supplements,pharmacy,,,,,,,,,,
+node,12525428191,28.5868284,77.0712112,Cosmos Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,12535573543,28.6572596,77.2034195,SGD Diagnostic Centre,clinic,,clinic,,,,,,,,,,
+node,12570457900,28.5885064,77.0714203,Med Cure Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,12592577912,28.6308917,77.3059560,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,12595031886,28.5639042,77.3896745,Nagaji Homoeo Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,12595808630,28.6919330,77.4917382,medical storre,,medical_supply,,,,,,,,,,,
+node,12595808649,28.6921984,77.4909267,soumya medical store,,medical_supply,,,,,,,,,,,
+node,12595808660,28.6862515,77.4879433,balaji medical store,,medical_supply,,,,,,,,,,,
+node,12595808673,28.6919666,77.4864004,,pharmacy,,pharmacy,,,,,,,,,,
+node,12595808698,28.6907923,77.4841199,jatin medical store,,chemist,,,,,,,,,,,
+node,12595820607,28.6879043,77.4808602,rana medical store,,medical_supply,,,,,,,,,,,
+node,12615380101,28.5861038,77.0563737,Vi Care Pharmacy,pharmacy,,,,,,,Mo-Su 08:00-22:00,,Shop No 4,,,110075
+node,12627866655,28.6366476,77.3687875,Kailash Path Labs,,,sample_collection,,,,Kailash Healthcare Ltd.,Mo-Su 07:00-20:00,https://www.kailashpathlabs.com/,Shop No. GF 05,"Parsvanath Majestic Arcade, Vaibhav Khand, Indirapuram",,201014
+node,12627911775,28.5865642,77.4396390,Kailash Path Labs,,,sample_collection,,,,Kailash Healthcare Ltd.,Mo-Su 07:00-20:00,https://www.kailashpathlabs.com/,Shop/Unit No. UGF 003,"Nirala Biz Park Phase –VI, NIRALA ESTATE, Plot No. GH-04, Tech Zone IV, Patwari",,201306
+node,12628508448,28.6228977,77.2898098,Health First Medicos,pharmacy,,pharmacy,,,,,,,242,,Mandawali Fazalpur,110092
+node,12644674893,28.5896258,77.0717970,Annapurna Medical,pharmacy,,pharmacy,,,,,,,,,,
+node,12647084500,28.5916441,77.0451785,Soulaia Healthcare,,,laboratory,,,,,,,,,,
+node,12647087327,28.5923828,77.0451669,Apical Medicine And Health Care Products,pharmacy,,pharmacy,,,,,,,,,,
+node,12647109295,28.5908115,77.0434240,Naman Pharmaceuticals,pharmacy,,pharmacy,,,,,,,,,,
+node,12647113745,28.5961099,77.0405752,City Imaging & Clinical Labs,,,laboratory,,,,,,,,,,
+node,12647113748,28.5955575,77.0406317,Dr Lal Path Labs,,,laboratory,,,,Dr Lal Path Labs,,,,,,
+node,12647121746,28.5924465,77.0451321,Kanha Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,12647123144,28.5952314,77.0411590,Metropolis,,,laboratory,,,,,,,,,,
+node,12647123157,28.5947438,77.0418872,House of Diagnostics,,,laboratory,,,,,,,,,,
+node,12647123169,28.5952148,77.0411920,Cee Dee Diagnosis,,,laboratory,,,,,,,,,,
+node,12647146205,28.5922650,77.0417847,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,12647146208,28.5922837,77.0418026,Pharmizen Pharmacy and Chemist,pharmacy,,,,,,,,https://pharmizen.com,"Shop G-39, ground floor, city center","Plot No 5, sector 12",,110078
+node,12647158005,28.5916841,77.0451789,Har Asha,,,laboratory,,,,,,,,,,
+node,12647158006,28.5916687,77.0451513,Supersijo Pharmacia,,,laboratory,,,,,,,,,,
+node,12669938833,28.7216606,77.1364633,Durga Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,12669938834,28.7213274,77.1366049,Bharat Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,12752311326,28.6568226,77.2252891,Shiv Pharmaceuticals,pharmacy,,pharmacy,,,,,,,,,,
+node,12752323507,28.6564271,77.2256782,Narang medical store,pharmacy,,,,,,,,,,,,
+node,12753521540,28.6587821,77.2245270,Rai Sahab Seth Girdhari Lal,pharmacy,,pharmacy,,,,,"Mo-Su 10:00-12:00,17:00-19:30; PH closed",,27,,,
+node,12754622519,28.7235332,77.1273577,Apollo Pharmacy,pharmacy,,pharmacy,,Apollo Hospitals,private,Apollo Pharmacy,,,,,,
+node,12754622525,28.7234649,77.1277305,Medi-Shoppe,pharmacy,,pharmacy,,,,,,,,,,
+node,12754622526,28.7235116,77.1278059,,pharmacy,,pharmacy,,,,,,,,,,
+node,12784288699,28.6220173,77.2919766,House of Diagnostics,,,laboratory,,,,,,,,,,
+node,12800054372,28.5532280,77.2407022,Apollo Pharmacy,pharmacy,tyres,pharmacy,,Apollo Hospitals,private,Apollo Pharmacy,,,,,,
+node,12800054383,28.5525241,77.2419887,Globe Medicoz,pharmacy,,pharmacy,,,,,,,,,,
+node,12828232563,28.7068687,77.1234812,Himalaya Welness Company,,chemist,,,,,,,,,,,
+node,12828293687,28.7068318,77.1266069,Dr.Lal PathLabs,clinic,,clinic,,,,,,,148,Rohini,,
+node,12828302099,28.7068384,77.1267067,Nasa Pathology,,,laboratory,blood_check,,,,,,,,,
+node,12828346401,28.7070036,77.1232051,Narula Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,12828356140,28.7097037,77.1225424,Aggarwal Medicose,,chemist,,,,,,,,,,,
+node,12828714787,28.7100721,77.1219350,Amritsari Kulcha Factory,fast_food,,,,,,,,,,,,
+node,12873422906,28.4532670,76.9921680,Amritsari Express,fast_food,,,,,,,,,,,,
+node,12896513991,28.6334613,77.2062420,Beli Ram Chemist,,chemist,,,,,,,,,,,
+node,12896513993,28.6324933,77.2067303,R. K. Health Care,pharmacy,,pharmacy,,,,,,,,,,
+node,12896513996,28.6324883,77.2066743,Arora AG & Medical Store,,chemist,,,,,,,,,,,
+node,12896534723,28.6326458,77.2066552,Chemist,,chemist,,,,,,,,53,,,
+node,12896534724,28.6326056,77.2067705,Mohon Lal,,chemist,,,,,,,,,,,
+node,12896537197,28.6332206,77.2073056,SNG Surgical,,medical_supply,,,,,,,,,,,
+node,12896607635,28.6334571,77.2073231,Jan Ayush Kendra,,chemist,,,,,,,,,,,
+node,12896611359,28.6325356,77.2070860,Apollo Diagnostica Bones & Joints Clinic,clinic,,clinic,,,,,,,,,,
+node,12896628035,28.6328049,77.2072974,Medsurg Pharma,pharmacy,,pharmacy,,,,,,,,,,
+node,12909378921,28.5979684,77.3353961,Life Line Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,12909608801,28.7129702,77.1089419,Aapka Dawa Bazaar,,medical_supply,,,,,,Mo-Su 09:00-22:00,,,Chotu Ram Marg,,110085
+node,12916014656,28.5734943,77.2304511,,pharmacy,,pharmacy,,,,,,,,,,
+node,12965720530,28.5801009,77.1880635,,pharmacy,,,,,,,,,,,,
+node,12997288857,28.6449103,77.3387218,Family Care Medicos,pharmacy,,,,,,,PH open,,,,,
+node,12997331780,28.6446210,77.3388292,Good Will Medicos,pharmacy,,,,,,,,,,,,
+node,13063080683,28.5730013,77.2414853,U.K. MEDICOS,pharmacy,,pharmacy,,,,,,,,,,
+node,13073521198,28.5621244,77.2076578,INDER MEDICOS,pharmacy,,pharmacy,,,,,"Mo-Su,PH 08:30-23:00",,,,,
+node,13073526114,28.5621390,77.2076539,AGGARWAL MEDICOS,pharmacy,,pharmacy,,,,,"Mo-Su,PH 09:00-22:00",,,,,
+node,13073917035,28.4291616,77.0635308,,,chemist,,,,,,,,,,,
+node,13094344879,28.5406744,77.2783182,Yadav Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13094408700,28.5406862,77.2783472,Krishna Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13094410506,28.5407531,77.2782908,Diagnum Healthcare,,,sample_collection,,,,,,,,,,
+node,13094422472,28.5366252,77.2754871,Immuno Diagnostics Private Limited,,,laboratory,clinical_pathology,,,,,,,,,
+node,13097409633,28.5706298,77.2299850,Dr. Charu Kohli clinic,,,laboratory,,,,,,,,,,
+node,13110018830,28.6831308,77.2010523,Bharat Chemists,,chemist,,,,,,,,,,,
+node,13110035510,28.6826449,77.1998614,Satyawati Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,13116062301,28.5717415,77.2380371,Punjabi Jaika (Amritsari Special Chur Chur Naan Kulche),restaurant,,,,,,,,,,,,
+node,13176643012,28.4748272,77.0934281,Apollo Diagnostics,clinic,,laboratory,,Meghraj Pharmacy,,Apollo Diagnostics,,,,,,
+node,13180524582,28.6017038,77.3145526,Dr. LalPathLabs,doctors,,doctor,pathology,,,,,,,,,
+node,13185870804,28.6009459,77.3160034,Vansh Pharmacy,,chemist,,,,,,,,,,,
+node,13185876115,28.6009619,77.3160656,Jan Aushadaliya,,chemist,,,,,,,,,,,
+node,13192478575,28.5618777,77.2531937,"Nobel Diagnostics, Nobel Gynae Clinic",clinic,,clinic,,,,,,,,,,
+node,13193794439,28.5618777,77.2531937,"Nobel Diagnostics, Nobel Gynae Clinic",clinic,,clinic,,,,,,,,,,
+node,13204299229,28.7166134,77.1134566,Pharmacy,,chemist,,,,,,,,,,,
+node,13204299230,28.7141578,77.1101284,Zeelab Pharmacy,,chemist,,,,,,,,,,,
+node,13205582669,28.4279857,77.0986282,Miracles Mediclinic,clinic,,clinic,cardiology;dentistry;endocrinology;otolaryngology;fertility;gastroenterology;surgery;gynaecology;internal;neonatology;nephrology;dialysis;neurology;ophthalmology;orthopaedics;paediatrics;physiotherapy;pulmonology;radiology;urology,Arvind Medicare Pvt. Ltd.,private,,24/7,https://www.miracleshealth.com/miracles-mediclinic-sec-56,SCO 68-69,,,122011
+node,13227533998,28.5928707,77.0456154,DN Discount Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,13227545051,28.5930195,77.0463876,Aastha medicos,,medical_supply,,,,,,,,,,,
+node,13227545612,28.5946266,77.0478176,Apollo pharmacy,pharmacy,,pharmacy,,,,,"Mo-Su,PH 07:00-23:00",,,,,
+node,13227552214,28.5942754,77.0474532,Central Diagnostics,,,laboratory,,,,,,,,,,
+node,13227568240,28.5945968,77.0477776,All Well pharmacy,pharmacy,,pharmacy,,,,,"Mo-Su,PH 08:00-22:30",,,,,
+node,13227576858,28.5932489,77.0466122,Goodwill Medicos,,medical_supply,,,,,,,,,,,
+node,13227576859,28.5932274,77.0465895,Medanta Labs,,,laboratory,blood_check,,,,,,,,,
+node,13227590081,28.5955826,77.0485557,Leeford Balaji Medicine Shop,pharmacy,,pharmacy,,,,,,,,,,
+node,13227622830,28.5966763,77.0492929,V.N. Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13227650811,28.5963272,77.0492882,Healthcare Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,13236412279,28.6607919,77.2730457,Vardhaman Medicose,,medical_supply,,,,,,,,,,,
+node,13246708727,28.4570657,77.0967410,Dr. Morepen Pharmacy,pharmacy,,pharmacy,,,,,08:00-23:00,,,,,
+node,13266053777,28.6285004,77.2782395,City Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13283780227,28.5808578,77.2388748,Reliable Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,13301671968,28.6008552,77.3160822,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,13301671969,28.6009377,77.3163130,Wellcare Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,13301682621,28.6008779,77.3161011,Chemist Point,pharmacy,,pharmacy,,,,,,,,,,
+node,13334052243,28.6971355,77.3321824,Sneha Medical Center,,chemist,,,,,,,,,,,
+node,13399472954,28.6590412,77.3093939,The Amrita Pet Care Clinic,veterinary,,,,,,,09:00-13:00; Mo-Sa 17:30-20:00,,G-13,,Ram Vihar,110092
+node,13404073405,28.5650909,77.2485146,Crown Vet,veterinary_pharmacy,,pharmacy,,,,,,,,,,
+node,13404073406,28.5671754,77.2465098,Taneja Medicine Store,pharmacy,,pharmacy,,,,,,,99,Shiv Mandir Marg,Lajpat Nagar 2,110024
+node,13447609601,28.6666538,77.4717756,Shri Balaji Medical Store,,medical_supply,,,,,,Mo-Su 08:00-23:00,,,Chiranjiv Vihar Road,,201002
+node,13453273194,28.6080484,77.2925114,H.O.D. - Blood Test Centre,,,sample_collection,,,,,,,,,,
+node,13455403512,28.6227318,77.1104585,Zeelab Pharmacy,pharmacy,chemist,pharmacy,,,,Zeelab Pharmacy,,,,,,
+node,13462305601,28.7234754,77.1277109,Max Lab,,,laboratory,,,,,,,,,,
+node,13472718914,28.6813210,77.1776697,Jan Aushadhi,pharmacy,chemist,pharmacy,,,,Pradhan Mantri Bharatiya Janaushadhi Pariyojana Kendra,,,,,,
+node,13516692801,28.7166012,77.1135682,Mittal Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,13546472887,28.5628874,77.2378129,All India Pharmacy,pharmacy,,pharmacy,,,,,,,,,Lajpat Nagar 4,110024
+node,13546472892,28.5629137,77.2378133,Royal Pharmacy,pharmacy,,pharmacy,,,,,,,,,Lajpat Nagar 4,110024
+node,13566074761,28.7056453,77.1905377,Himalaya Wellness Company,pharmacy,,pharmacy,,,,,,,,,,
+node,13566153995,28.7037648,77.1904380,Jain Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13569140080,28.6024403,77.3145089,,pharmacy,,pharmacy,,,,,,,,,,
+node,13569451051,28.7151809,77.1387919,Chandan Diagnostics,,,laboratory,,,,,,,,,,
+node,13569624288,28.7045152,77.1407343,Bhutani Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13569646459,28.7044018,77.1406331,Sushil Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13569656603,28.7045316,77.1407238,Rajeev Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13607175801,28.7971090,77.1387447,Arya Medical Store,,chemist,,,,,,,,,,,
+node,13621275515,28.6043060,77.2930368,Kinshuk Medicos,pharmacy,,,,,,,,,4/167,Khudiram Bose Marg,,
+node,13624573652,28.5569487,77.2328268,Bharat Medical Store,pharmacy,,pharmacy,,,,,,,,,,
+node,13624819434,28.5442591,77.5409236,Vedansh Super Specaility Hospital,hospital,,hospital,general;gynaecology;orthodontics;paediatrics;dermatology;orthopaedics;internal;otolaryngology;plastic_surgery;surgery;radiology;cardiology;urology;neurology;nephrology;gastroenterology,,,,24/7,https://vedanshsuperspecialityhospital.com/,Rail Way Road,Dadri Road,,203207
+node,13626578185,28.6078910,77.2938046,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,13626633401,28.6085367,77.2915849,Rachit Medical store,,medical_supply,,,,,,,,,,,
+node,13626640998,28.6089230,77.2924207,Sai Kirpa Medicos,,chemist,,,,,,,,,,,
+node,13626685220,28.6085342,77.2933542,Jain Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13626745470,28.6081317,77.2926116,A+ Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,13644931653,28.6824828,77.2030783,Mehak Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13644931669,28.6808847,77.2008797,Davaindia,pharmacy,,pharmacy,,,,Davaindia,,,,,,
+node,13644931673,28.6813786,77.2005351,Bhagwati Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13675051533,28.6112833,77.4366879,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,13675051534,28.6108861,77.4368158,ganesh medicos,,chemist,,,,,,,,,,,
+node,13681599962,28.6091088,77.4378593,Shri PM Modi Janaushadi Kendra,pharmacy,,pharmacy,,,,,,,,,,
+node,13684975664,28.5971051,77.3374521,Krishna Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13685027991,28.6082783,77.4440433,medimart pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,13685138049,28.6082653,77.4441099,Abhishek Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,13685952599,28.6082261,77.4439908,,pharmacy,,pharmacy,,,,,,,,,,
+node,13685952600,28.6083549,77.4438454,medimart pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,13692422951,28.7203255,77.1750698,Vardhman Chemicos,pharmacy,,,,,,,,,,,,
+node,13705276520,28.6338607,77.2170799,Metro City Pharmacy,pharmacy,,pharmacy,,,,,,https://www.metrocitypharmacy.com,7,,,110001
+node,13780597064,28.5724388,77.1671337,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,13811229402,28.7143551,77.1295497,,pharmacy,,pharmacy,,,,,,,,,,
+node,13811229501,28.7142865,77.1294944,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,13814207882,28.5626781,77.1948994,Shri Krishna Pharma,,chemist,,,,,,,,,,,
+node,13814207887,28.5626422,77.1951683,Khatu Shyam Medicos,,chemist,,,,,,,,42/1,Gali No. 1,,
+node,13814216429,28.5627318,77.1936940,Shri Shyam Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,13814217525,28.5620670,77.1932781,Shri Shyam Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13814217542,28.5614030,77.1947506,R R Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,13814323501,28.5607989,77.1935320,,,medical_supply,,,,,,,,110 A,Humayun Pur Road,,110029
+node,13814331011,28.5620989,77.1973755,Jan Aushadhi,pharmacy,,pharmacy,,,,Pradhan Mantri Bharatiya Janaushadhi Pariyojana Kendra,,,,,,
+node,13814393103,28.5607423,77.1972351,Piplani Medicos,,chemist,,,,,,,,,,,
+node,13816044077,28.5372022,77.2485882,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,13830892560,28.6809839,77.2042560,Bansal Dental Clinic,,,laboratory,,,,Dr Lal Path Labs,,,,,,
+node,13833575919,28.5741539,77.2100593,Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,13848989413,28.3688332,77.0779431,Care Pharmacy 24x7,,chemist,,,,,,"Mo-Su,PH 09:00-22:00",,,,,
+node,13860490801,28.3686867,77.0779565,Shree Krishna Medical Store,,chemist,,,,,,,,,,,
+node,13860536806,28.3610617,77.0752914,Shree Tara Pharmacy,,chemist,,,,,,,,,,,
+node,13860537217,28.3610948,77.0750182,Shiv Medicos and General Store,,chemist,,,,,,,,,,,
+node,13864524503,28.3638564,77.0781402,Satwik Pharmacy,,chemist,,,,,,,,,,,
+node,13864525402,28.3668440,77.0779362,DD Pharmacy and Cosmetics Store,,chemist,,,,,,,,,,,
+node,13864587505,28.3610595,77.0828952,DD Pharmacy,,chemist,,,,,,,,,,,
+node,13874929805,28.3611491,77.0766338,Kritika Pharma,,chemist,,,,,,,,,,,
+node,13875258201,28.3611471,77.0774982,Ganpati Pharmacy,,chemist,,,,,,,,,,,
+node,13875343101,28.3610626,77.0776763,Pal Medical Store,,chemist,,,,,,,,,,,
+node,13886768837,28.3587173,77.0782676,Maruti Medicos,,chemist,,,,,,,,,,,
+node,13886768844,28.3587126,77.0787370,Lokesh Medicos,,chemist,,,,,,,,,,,
+node,13887018882,28.6026654,77.3140801,Dr Sarita Jaiswal,hospital,,hospital,blood_and_marrow_transplantation_cellular_therapy_hemato-oncology_non-malignant_hematology_(except_coagulation_disorders)_lab_hematology;_flow_cytometry;_immunogenetics_and_molecular_diagnostics,"Dharamshila Narayana Superspeciality Hospital, Delhi",,,,https://www.drsaritajaiswal.in/,,"Metro Station, Dharamshila Rd, near Ashok Nagar, Vasundhara Enclave",,110096
+node,13894936631,28.6334161,77.2814010,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+node,13904238275,28.6821263,77.2051645,Medicine Point,pharmacy,,pharmacy,,,,,,,,,,
+node,13911997192,28.6220060,77.0651802,Home Health Rental,,medical_supply,,,,,,Mo-Su 11:00-21:00,https://home-health-rental.grexa.site/,,"A-49/50, opposite lal mandir, Block C, Ram Datt Enclave, Uttam Nagar",,110059
+node,13925738072,28.7151031,77.2163732,Raman Medicos,pharmacy,,pharmacy,,Raman,,,,,,,,
+node,13951519610,28.5597370,77.2102045,Rahul Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,13952333601,28.4983069,77.0852862,PathCare Diagnostics,,,laboratory,,,,,,https://www.pathcarediagnostics.in/,,,,
+node,13969467529,28.5737345,77.2176811,Med Square Plus,pharmacy,,pharmacy,,,,,,,G-15,,,
+node,13982684000,28.5684833,77.2194930,Agroha Medicos,pharmacy,,pharmacy,,Geetanjali Medicare,,,,,,,,
+node,13982741903,28.5737874,77.2171546,Cosmedo,pharmacy,,pharmacy,,,,,,,G-99,,,
+node,13982741957,28.5736940,77.2171524,Akash Medicos,pharmacy,,pharmacy,,,,,,,G-60,,,
+node,13996916128,28.4264520,77.0589311,Health Wellness Pharmacy,pharmacy,,pharmacy,,Dr. KPR's Checkup Labs Private Limited,,,Mo-Su 09:00-22:00,,GF-39,,,
+node,14002488866,28.5684029,77.2252006,HealthSy Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,14008764596,28.5846700,77.2232501,Yamuna Chemists,pharmacy,,pharmacy,,,,,,,,,,
+node,14016820489,28.5840114,77.2151743,Ayushman Arogya Mandir,pharmacy,,pharmacy,,,,,,,,,,
+node,14039794510,28.5825947,77.2250090,Central Government Health Scheme (Dispensary),pharmacy,,pharmacy,,,,,,,,,,
+node,14041377387,28.5687224,77.2424344,Baxico Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,14046155231,28.5793831,77.2149839,Semwal Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,14051699325,28.3997727,76.8753079,Shyam Hospital,hospital,,hospital,blood_check;general;homeopathy;vaccination,Individual,private_individual,,,,,Gurgaon Rewari Narnaul Singhana Road,,122506
+node,14064275427,28.6882132,77.2097850,Chemist Shop,,chemist,,,,,,,,,,,
+node,14066036854,28.5902303,77.1685141,,,,laboratory,,,,,,,,,,
+node,14066036895,28.5981777,77.1637609,,,,laboratory,,,,,,,,,,
+node,14066041305,28.5982280,77.1638367,,,,laboratory,,,,,,,,,,
+node,14070731114,28.7084413,77.1851153,Zeelab Pharmacy,pharmacy,,pharmacy,,,,Zeelab Pharmacy,,,,,,
+node,14093702369,28.6909390,77.2014483,ChemCos Pharmacy,,chemist,,,,,,,,,,,
+node,14093702375,28.6903052,77.2016598,Medi Plus Pharma,,chemist,,,,,,,,,,,
+node,14093702379,28.6898837,77.2017076,Durga Medicos,,chemist,,,,,,,,,,,
+node,14100954468,28.5703856,77.2198783,Link Drug Store,pharmacy,,pharmacy,,,,,,,,,,
+node,14100954554,28.5678245,77.2211675,,,,laboratory,,,,Dr Lal Path Labs,,,,,,
+node,14100954587,28.5676210,77.2210630,Fruit Corner Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,14100954607,28.5672602,77.2212185,Mini Mart,pharmacy,general,pharmacy,,,,,,,,,,
+node,14101196169,28.5962297,77.0806444,Raghu Medical Store,pharmacy,,pharmacy,,,,,,,,,,
+node,14101585264,28.5605742,77.2727190,Kairo Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,14102225934,28.7115612,77.1245684,Jai Shri Ram Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,14107314059,28.6955085,77.2039407,HealthKart,pharmacy,,pharmacy,,,,,,,,,,
+node,14107314066,28.6919487,77.2074794,Brothers Medicare,pharmacy,,pharmacy,,,,,,,,,,
+node,14107314096,28.6956525,77.2039709,Health Care Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,14107341430,28.6918848,77.2076601,Brothers Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,14107341456,28.6961166,77.2040428,National Agencies,pharmacy,,pharmacy,,,,,,,,,,
+node,14107341473,28.6961974,77.2040577,Krishna Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,14112525877,28.4256276,77.0577573,Live Pharmacy,,chemist,,,,,,09:30-23:00,,,,,
+node,14133355637,28.4247260,77.0590387,My Chemist,,chemist,,,,,,,,,,,
+node,14133355639,28.4246308,77.0591516,The Chemist,,chemist,,,,,,,,"Shop 3, B-Block",Mayfield Garden,,
+node,14135056505,28.4247260,77.0590387,My Chemist,,chemist,,,,,,,,,,,
+node,14135056518,28.4246308,77.0591516,The Chemist,,chemist,,,,,,,,"Shop 3, B-Block",Mayfield Garden,,
+node,14162780394,28.5707590,77.2199408,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,Mo-Su 07:00-23:00,,,Rajeswar Arya Marg,,
+node,14166955058,28.7072803,77.1846239,Guardian Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,14173153339,28.4509837,77.0907831,Poonam Medical Store,,chemist,,,,,,,,,,,
+node,14173153341,28.4509291,77.0909920,Meditrust Pathlabs,,,laboratory,,,,,,,,,,
+node,14177569071,28.5748748,77.2101851,Bhutani Medical Store,pharmacy,,pharmacy,,,,,,,,,,
+node,14177569087,28.5747246,77.2099579,Nagpal Chemist,pharmacy,,pharmacy,,,,,,,252,,,
+node,14177904488,28.7100855,77.1857683,Medicine Bazzar,pharmacy,,pharmacy,,,,,,,,,,
+node,14183072727,28.4327766,77.1052730,Rapid Pharmacy,,chemist,,,,,,,,,,,
+node,14183072738,28.4535148,77.0901961,Firstcare Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,14192058529,28.7090484,77.1853503,Pradhan Mantri Bharatiya Jan Aushdhi Kendra,pharmacy,,pharmacy,,,,,,,,,,
+node,14192058534,28.7090731,77.1853628,R Kay Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,14192058543,28.7069769,77.1844915,Pradhan Mantri Jan Aushdhi Kendra,pharmacy,,pharmacy,,,,,,,,,,
+node,14192058546,28.7089192,77.1852852,Medicine Hub,pharmacy,,pharmacy,,,,,,,,,,
+node,14192058566,28.7069043,77.1844582,Medicine Mart,pharmacy,,pharmacy,,,,,,,,,,
+node,14201308591,28.5705835,77.2196756,Arogya Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,14265712519,28.4433858,77.1008274,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,24/7,,,,,
+node,14267179732,28.4445616,77.0595029,MedZo Pharmacy,pharmacy,,pharmacy,,AVC Pharma Private Limited,,,,,,,,
+node,14281518174,28.4672675,77.0819014,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,24/7,,,,,
+node,14281518175,28.4674427,77.0819674,Tata 1mg,pharmacy,,pharmacy,,,,,24/7,,SG057,DLF Galleria,,122009
+node,14281518181,28.4674692,77.0812581,City Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,14281518184,28.4670141,77.0823277,Mangalam Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,14292547981,28.6779219,77.2058519,Amit Medicos,,chemist,,,,,,,,,,,
+node,14292547983,28.6779039,77.2057331,Shivaye Medicos,,chemist,,,,,,,,,,,
+node,14297231709,28.4473842,77.0951519,Sahai Clinic & Diagnostics,clinic,,clinic,,,,,,,,"DLF Club 5, Club Drive",,
+node,14297231710,28.4476736,77.0953916,My Chemist,pharmacy,,pharmacy,,,,,,,,"DLF Club 5, Club Drive",,
+node,14297231718,28.4288223,77.0996247,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,24/7,,,,,
+node,14297231721,28.4287038,77.0996672,Simhon Medihub,pharmacy,,pharmacy,,,,,,,,,,
+node,14307075432,28.4617728,77.0963818,Welmed Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,14307075435,28.4606178,77.1016051,Whitecoats Clinic,clinic,,clinic,dentist;physiotherapy;blood_check;general,,,,,,,,,122002
+node,14312068405,28.4968593,77.5620264,,,chemist,,,,,,,,,,,
+node,14318268029,28.5396477,77.3670527,Amritaya Clinic,clinic,,clinic,,,,,,,,,,
+node,14318268031,28.5395201,77.3672342,Jai Medicos,,chemist,,,,,,,,,,,
+node,14318268041,28.5399435,77.3675189,izen,doctors,,doctor,pathology,,,,,,,,,
+node,14318282879,28.5401533,77.3682034,Jan Aushadhi,pharmacy,,pharmacy,,,,,,,,,,
+node,14318533443,28.5797535,77.2012133,Navjeevan Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,14318533472,28.5796594,77.2004835,Jeewan Parkash Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,14318533631,28.5599382,77.0880495,,pharmacy,,pharmacy,,,,,,,,,,
+node,14318617365,28.6548530,77.4155248,Laxmi Medical Store,,chemist,,,,,,,,,,,
+node,14318617367,28.6537627,77.4153950,Jeet Medicos,,chemist,,,,,,,,,,,
+node,14321473343,28.5763019,77.1968248,,pharmacy,,pharmacy,,,,,,,,,,
+node,14334879368,28.4737928,77.0475296,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,Sector 14 Market,,
+node,14334895533,28.4602216,77.0840758,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,07:00-23:00,,,Vyapar Kendra,,
+node,14334895534,28.4602396,77.0840227,Meditime Pharmacy,pharmacy,,pharmacy,,,,,,,GF-52,"Vyapar Kendra, Sushant Lok-1",,
+node,14335662763,28.7193219,77.1735640,Soni Medicos,pharmacy,,,,,,,11:00-22:00,,,Rajan Babu Road,,
+node,14344909247,28.5908018,77.3975348,Anamaya Clinics - Multi Speciality,clinic,,clinic,allergology;blood_check;clinical_pathology;fertility;paediatrics;orthopaedics;child_psychiatry;otolaryngology;internal;neonatology;cardiology;dermatology;diabetology;gynaecology;ophthalmology;infectious_diseases;paediatric_surgery;pathology;urolog;otorhin,Unknown,private,,,https://anamayaclinics.com/,CM - 19,Sector 122,,201316
+node,14344937789,28.6712837,77.1847293,Bharat Chemists Plus,pharmacy,,pharmacy,,,,,,,,,,
+node,14345176301,28.7085196,77.1355630,Amritsari Kulcha,fast_food,,,,,,,,,,,,
+node,14349219713,28.7021212,77.2282963,,pharmacy,,pharmacy,,,,,,,,,,
+node,14349219780,28.7016944,77.2277625,Nath Chemist,pharmacy,,pharmacy,,,,,,,,,,
+node,14349219819,28.7014222,77.2277487,King Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,14382736902,28.4421656,77.0448870,,pharmacy,,,,,,,,,,,,
+node,14384519676,28.6442471,77.1784703,Gandhi Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,14384519688,28.6443643,77.1784752,New Crown Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,14384519699,28.6441820,77.1784648,Jan Seva Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,14397972395,28.6424229,77.1787302,Pradhan Mantri Jan Aushadhi Kendra,pharmacy,,pharmacy,,,,,,,,,,
+node,14397972396,28.6424283,77.1787644,House of Diagnostics,,,laboratory,blood_check,,,,,,,,,
+node,14398243524,28.6431448,77.1784624,Oberai Medico Private Limited,pharmacy,,pharmacy,,,,,,,,,,
+node,14398243541,28.6424290,77.1787971,Crown Medicos,pharmacy,,pharmacy,,,,,,,,,,
+node,14398243552,28.6424176,77.1786887,New Delhi Medicos Private Limited,pharmacy,,pharmacy,,,,,,,,,,
+node,14398243555,28.6424495,77.1789261,Care Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+node,14402261797,28.6938493,77.1495375,Baljeet's Amritsari Koolcha,fast_food,,,,,,,,,,,,
+node,14412247721,28.5749946,77.1756891,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+way,133485169,28.4504102,77.0595641,Sec-40 Dispensary,pharmacy,,pharmacy,,,,,,,,,,
+way,190045089,28.4561610,76.9966194,"Civil Hospital, Sector 10, Gurugram",hospital,,blood_bank,emergency;general_surgery;orthopaedic_surgery;ent;ophthalmology;gynaecology;cardiology;nephrology;oncology;paediatrics;neonatology;pulmonology;radiology,Haryana Health Department,government,,24/7,https://haryanahealth.gov.in,,Basai Road,Sector 10,122001
+way,221529847,28.6914866,77.1647129,Medicine Cell,pharmacy,,,,,,,,,,,,
+way,291270755,28.5624806,77.2334788,Rajkumari Amrit Kaur College of Nursing,college,,,,Delhi University,public,,,https://rakcon.com,,,,110024
+way,348234206,28.4385303,77.0402490,Medanta The Medicity,,,hospital,general;paediatrics;orthopaedics;surgery;ophthalmology;gynaecology;emergency;radiology;dermatology;cardiology;maternity;neurology,,private,,,https://www.medanta.org/,,Ch Bakhtawar Singh Road,,122001
+way,350752331,28.6712469,77.1123782,Gupta Ultrasound & Heart Care Centre,hospital,,hospital,,,,,,,,,,110063
+way,351555549,28.6346183,77.2909059,Jan Aushadhi,pharmacy,,pharmacy,,,,Pradhan Mantri Bharatiya Janaushadhi Pariyojana Kendra,Mo-Su 10:00-22:00,,,A Block Preet Vihar,,
+way,351583520,28.7092660,77.1702072,Fortis Hospital,hospital,,hospital,general;paediatrics;intensive;oncology;cardiology;dermatology;orthopaedics;pulmonology;ophthalmology;nephrology;radiology;neurology;emergency;transplant;vascular_surgery;surgery;cardiothoracic_surgery,,,,,https://www.fortishealthcare.com,,,,110088
+way,352730796,28.6701836,77.4279667,HOD Ghaziabad - House Of Diagnostics,hospital,,hospital,radiology;pathology;clinical_pathology;diagnostic_radiology,House Of Diagnostics,private,,,https://www.hod.care/locate-us/ghaziabad/ghaziabad,F-56,Hapur Road,,201002
+way,358793752,28.5457738,77.1879024,,pharmacy,,pharmacy,,IIT Delhi,,,Mo-Su 08:00-23:00,,,,,
+way,436880394,28.6848778,77.1315307,CGHS Dispensary,pharmacy,,,,,,,,,,,,
+way,953265985,28.6065366,77.0636408,Sanyam medicos,,medical_supply,,,,,,,,,,,
+way,956235456,28.6366716,77.1125885,,,chemist,,,,,,,,,,,
+way,988364796,28.6146549,76.9929085,,,chemist,,,,,,,,,,,
+way,1097550743,28.5458001,77.1878541,Apollo Pharmacy,pharmacy,,pharmacy,,,,Apollo Pharmacy,,,,,,
+way,1097656462,28.5604747,77.2074813,HOD Green Park - House Of Diagnostics,hospital,,hospital,radiology;pathology;diagnostic_radiology;clinical_pathology,House Of Diagnostics,private,,,https://www.hod.care/locate-us/south-delhi/yusuf-sarai,50/4-6 Yusuf Sarai Market,Aurobindo Marg,,110016
+way,1154724897,28.7225909,77.1697949,Delhi Government Dispensary (North District),pharmacy,,pharmacy,,"Directorate of Health Services, Government of NCT of Delhi",,,,,,,,110033
+way,1256881801,28.4256336,77.3568403,Amrita Hospital,hospital,,hospital,,Mata Amritanandamayi math,private_non_profit,,,https://www.amritahospitals.org/faridabad,,RPS City,,
+way,1286195823,28.6078590,77.1311044,,pharmacy,,pharmacy,,,,,,,,,,
+way,1330195549,28.5275361,77.5726982,Pharmacy,pharmacy,,pharmacy,,,,,,,,,,
+way,1364313704,28.6479987,77.3523136,Santosh Medical Store,,medical_supply,,,,,,,,,,,
+way,1364315924,28.6462002,77.3485965,Satyarth Medical Store,,medical_supply,,,,,,,,,,,
+way,1364319034,28.6509780,77.3532596,A1 Pharmacy,,medical_supply,,,,,,,,,,,
+way,1388569377,28.6736379,77.2750135,Employee State Insurance Dispensary,pharmacy,,,,,,,07:30-19:30; Sa[2] 07:30-13:30,,,Grand Trunk Road,,110032
+way,1413417991,28.6158768,77.4280375,Fusion Diagnostics,hospital,,hospital,,,,,,,,,,
+way,1418871813,28.6259064,77.2380770,Rajkumari Amrit Kaur Child Study Center,kindergarten,,,,,,,,,,,,
+way,1429808117,28.6053495,77.2956806,ESIC Dispensary-cum-Diagnostic Center,hospital,,hospital,,"Ministry of Labour, Goverment of India",,,,,,,,
+way,1492873258,28.4970995,77.2493058,Ram Medicos,,chemist,,,,,,,,,,,110080
+way,1533933372,28.4236654,77.0615586,CK Birla Hospital Gurgaon,hospital,,hospital,gynaecology;neonatology;paediatrics;fertility;plastic_surgery;gastroenterology;vascular_surgery;urology;oncology;haematology;internal;pulmonology;nephrology;endocrinology;dermatology;otolaryngology;pathology;radiology;orthopaedics;surgery;maternity,CK Birla Group,private,,24/7,https://www.ckbhospital.com/gurgaon,Block J,Nirvana Central Road,,122018
+way,1533964604,28.6402208,77.2988938,Tandon Medicose,pharmacy,,pharmacy,,,,,,,,,,
+way,1533964605,28.6402069,77.2988771,Pharmville,pharmacy,,pharmacy,,,,,Mo-Su 09:00-21:00,,,,,
+relation,19100559,28.4953977,77.2376956,Amrita Public School,school,,,,,private,,,https://amritapublicschool.com,,,,

@@ -31,6 +31,7 @@ from services.matcher import MedicineIndex, parse_ingredients  # noqa: E402
 from services.ocr_service import read_lines  # noqa: E402
 from services.places import Places  # noqa: E402
 from services import security  # noqa: E402
+from services.stores import TYPES as STORE_TYPES, Stores  # noqa: E402
 
 # -------------------------------
 # APP
@@ -49,7 +50,7 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-API_PATHS = ("/search", "/upload", "/chat", "/classes", "/class", "/cities", "/places", "/health")
+API_PATHS = ("/search", "/upload", "/chat", "/classes", "/class", "/cities", "/places", "/stores", "/health")
 MAX_BODY_BYTES = security.MAX_UPLOAD_BYTES + 1024 * 1024  # upload + form overhead
 
 
@@ -81,6 +82,7 @@ df = load_dataset(DATASET_PATH)
 index = MedicineIndex(df)
 class_key = df["therapeutic_class"].str.strip().str.lower()
 places = Places(os.path.normpath(os.path.join(BASE_DIR, "..", "datasets", "places.csv")))
+stores = Stores(os.path.normpath(os.path.join(BASE_DIR, "..", "datasets", "pharmacies.csv")))
 
 EMPTY = {"", "nan", "n/a", "na", "none", "not available"}
 MAX_QUERY = 100          # characters accepted in a search or filter
@@ -250,6 +252,36 @@ def medicines_by_class(name: str, limit: int = 24):
     return {"results": [row_payload(i) for i in ranked]}
 
 
+def _valid_coords(lat, lon):
+    """Ignore impossible coordinates (NaN, infinity, out of range) instead of crashing."""
+    if lat is None or lon is None or not (math.isfinite(lat) and math.isfinite(lon)) \
+            or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        return None, None
+    return lat, lon
+
+
+# -------------------------------
+# PHARMACY & LABS (pharmacies, medicine stores, labs, imaging, blood banks)
+# -------------------------------
+@app.get("/stores/cities")
+def store_cities():
+    return {"cities": stores.cities(), "types": STORE_TYPES, "source": "© OpenStreetMap contributors"}
+
+
+@app.get("/stores")
+def find_stores(city: str = "", types: str = "", ownership: str = "", q: str = "",
+                lat: float | None = None, lon: float | None = None, radius_km: float = 5,
+                open_now: bool = False, limit: int = 100):
+    wanted = [t for t in _short(types).split(",") if t in STORE_TYPES]
+    if ownership not in ("government", "private"):
+        ownership = ""
+    lat, lon = _valid_coords(lat, lon)
+    radius = radius_km if math.isfinite(radius_km) and 0.5 <= radius_km <= 50 else 5
+    return stores.search(city=_short(city) or None, types=wanted or None, ownership=ownership or None,
+                         q=_short(q) or None, lat=lat, lon=lon, radius_km=radius,
+                         open_now=open_now, limit=max(1, min(limit, 200)))
+
+
 # -------------------------------
 # FIND CARE (hospitals, clinics, doctors, dentists, pharmacies)
 # -------------------------------
@@ -263,10 +295,7 @@ def find_places(city: str = "", category: str = "", q: str = "", speciality: str
                 lat: float | None = None, lon: float | None = None, limit: int = 50):
     if category and category not in ("hospital", "clinic", "doctors", "dentist", "pharmacy"):
         category = ""
-    # Ignore impossible coordinates (NaN, infinity, out of range) instead of crashing.
-    if lat is None or lon is None or not (math.isfinite(lat) and math.isfinite(lon)) \
-            or not (-90 <= lat <= 90 and -180 <= lon <= 180):
-        lat = lon = None
+    lat, lon = _valid_coords(lat, lon)
     return places.search(city=_short(city) or None, category=category or None, q=_short(q) or None,
                          speciality=_short(speciality) or None, lat=lat, lon=lon,
                          limit=max(1, min(limit, 200)))

@@ -72,6 +72,17 @@ const CLASS_SPECIALIST = {
 };
 
 const CARE_LABELS = { hospital: "Hospital", clinic: "Clinic", doctors: "Doctor", dentist: "Dentist", pharmacy: "Pharmacy" };
+
+// Pharmacy & Labs: place types, in display order.
+const STORE_META = {
+    pharmacy: { label: "Pharmacy", plural: "Pharmacies", icon: "💊" },
+    general_store: { label: "Medicine store", plural: "Medicine stores", icon: "🏪" },
+    medical_supply: { label: "Medical supplies", plural: "Medical supplies", icon: "🩼" },
+    lab: { label: "Diagnostic lab", plural: "Labs", icon: "🧪" },
+    imaging: { label: "Imaging & scans", plural: "Imaging & scans", icon: "🩻" },
+    blood_bank: { label: "Blood bank", plural: "Blood banks", icon: "🩸" },
+};
+const RADII = [1, 2, 5, 10];
 const CARE_COLORS = { hospital: "#d92d20", clinic: "#0b7a6a", doctors: "#6d4bd8", dentist: "#1d5fb8", pharmacy: "#2f7a2f" };
 
 /* ---------------- state ---------------- */
@@ -91,6 +102,11 @@ const state = {
     places: [],
     map: null,
     markers: null,
+    pharm: { city: load("khurakh.city", ""), types: new Set(), ownership: "", q: "", lat: null, lon: null, radius: 2, openNow: false },
+    storeCities: null,
+    stores: [],
+    pmap: null,
+    pmarkers: null,
 };
 
 /* ---------------- helpers ---------------- */
@@ -207,6 +223,7 @@ function route() {
         case "compare": showPage("compare"); return renderCompare();
         case "browse": showPage("browse"); return renderCategories();
         case "care": showPage("care"); return openCare(arg);
+        case "pharmacy": showPage("pharmacy"); return openPharmacy(arg);
         case "about": return showPage("about");
         default: showPage("home"); return renderHome();
     }
@@ -417,6 +434,7 @@ function renderDetail() {
                 <button type="button" class="btn ${added ? "btn-added" : "btn-outline"}" data-action="toggle-current">${added ? "✓ In compare" : "+ Add to compare"}</button>
                 <a class="btn btn-soft" href="#/ask/${encodeURIComponent(askQ)}">✦ Ask AI about this</a>
                 <a class="btn btn-outline" href="#/care/${encodeURIComponent(specialist)}">🩺 Find a ${esc(specialist.toLowerCase())} near you</a>
+                <a class="btn btn-outline" href="#/pharmacy/pharmacy">💊 Find a pharmacy near you</a>
             </div>
             ${med.habit_forming ? `<div class="note"><span>⚠️</span><span><b>Habit forming.</b> Take only as prescribed and don’t stop suddenly without your doctor’s advice.</span></div>` : ""}
             ${isAI ? `<div class="note note-ai"><span>✦</span><span>This medicine isn’t in our catalogue, so this summary was written by AI. It may be incomplete or wrong. Please confirm with a pharmacist.</span></div>` : ""}
@@ -841,6 +859,248 @@ function locate() {
         loadPlaces();
     }, () => toast("Couldn’t get your location. Please pick a city instead."), { timeout: 10000 });
 }
+
+/* ---------------- pharmacy & labs ---------------- */
+async function openPharmacy(preset) {
+    const p = state.pharm;
+    if (preset && STORE_META[preset]) p.types = new Set([preset]);  // e.g. #/pharmacy/lab
+    if (!state.storeCities) {
+        try {
+            state.storeCities = (await api("/stores/cities")).cities || [];
+        } catch (err) {
+            console.error(err);
+            renderState($("[data-pharm-list]"), "server");
+            return;
+        }
+    }
+    const names = state.storeCities.map((c) => c.name);
+    if (p.lat === null && !names.includes(p.city) && names.length) p.city = names[0];
+    renderPharmControls();
+    loadStores();
+}
+
+function renderPharmControls(data) {
+    const p = state.pharm;
+    const near = p.lat !== null;
+    $("[data-pharm-cities]").innerHTML = state.storeCities.map((c) =>
+        `<button type="button" class="chip ${!near && p.city === c.name ? "active" : ""}" data-pharm-city="${esc(c.name)}">
+            ${esc(c.name)} <small>${c.count.toLocaleString()}</small></button>`).join("")
+        + (near ? `<button type="button" class="chip active">📍 Near you</button>` : "");
+
+    $("[data-pharm-radius-row]").hidden = !near;
+    $("[data-pharm-radius]").innerHTML = RADII.map((r) =>
+        `<button type="button" class="tab ${p.radius === r ? "active" : ""}" data-pharm-radius-km="${r}">${r} km</button>`).join("");
+
+    const counts = data?.counts || {};
+    const all = Object.values(counts).reduce((a, b) => a + b, 0);
+    $("[data-pharm-types]").innerHTML =
+        `<button type="button" class="tab ${p.types.size === 0 ? "active" : ""}" data-pharm-type="">All${data ? `<small>${all}</small>` : ""}</button>`
+        + Object.entries(STORE_META).map(([key, m]) =>
+            `<button type="button" class="tab ${p.types.has(key) ? "active" : ""}" data-pharm-type="${key}" aria-pressed="${p.types.has(key)}">
+                ${m.icon} ${esc(m.plural)}${data ? `<small>${counts[key] || 0}</small>` : ""}</button>`).join("");
+
+    const oc = data?.ownership_counts || {};
+    $("[data-pharm-owners]").innerHTML = [["", "All"], ["government", "Government"], ["private", "Private"]].map(([key, label]) =>
+        `<button type="button" role="radio" aria-checked="${p.ownership === key}" class="${p.ownership === key ? "active" : ""}" data-pharm-owner="${key}">
+            ${label}${data && key ? `<small>${oc[key] || 0}</small>` : ""}</button>`).join("");
+
+    $("[data-pharm-open]").checked = p.openNow;
+    $("[data-pharm-search] input").value = p.q;
+    $("[data-pharm-legend]").innerHTML = Object.entries(STORE_META).map(([key, m]) =>
+        `<span><i class="dot dot-${key}"></i>${esc(m.plural)}</span>`).join("")
+        + `<span><i class="dot square" style="background:#7a8794"></i>Government</span>`;
+}
+
+async function loadStores() {
+    const p = state.pharm;
+    const list = $("[data-pharm-list]");
+    list.innerHTML = skeletons(3);
+    $("[data-pharm-summary]").textContent = "";
+
+    const params = new URLSearchParams({ limit: "120" });
+    if (p.lat !== null) { params.set("lat", p.lat); params.set("lon", p.lon); params.set("radius_km", p.radius); } else params.set("city", p.city);
+    if (p.types.size) params.set("types", [...p.types].join(","));
+    if (p.ownership) params.set("ownership", p.ownership);
+    if (p.q) params.set("q", p.q);
+    if (p.openNow) params.set("open_now", "true");
+
+    try {
+        const data = await api(`/stores?${params}`);
+        state.stores = data.results || [];
+        renderPharmControls(data);
+        const where = p.lat !== null ? `within ${p.radius} km of you` : `in ${p.city}`;
+        const gov = state.stores.filter((s) => s.ownership === "government").length;
+        const open = state.stores.filter((s) => s.open_now === true).length;
+        const shown = state.stores.length < data.total ? `Showing <b>${state.stores.length}</b> of ${data.total.toLocaleString()}` : `<b>${data.total.toLocaleString()}</b> found`;
+        $("[data-pharm-summary]").innerHTML =
+            `<span>${shown} ${esc(where)}</span><span>·</span><span>${gov} government</span><span>·</span><span>${open} open now</span>`;
+        renderStores();
+    } catch (err) {
+        console.error(err);
+        renderState(list, "server");
+    }
+}
+
+function openBadge(s) {
+    if (s.open_24x7) return `<span class="badge badge-open">Open 24×7</span>`;
+    if (s.open_now === true) return `<span class="badge badge-open">Open now</span>`;
+    if (s.open_now === false) return `<span class="badge badge-closed">Closed now</span>`;
+    return `<span class="badge badge-unknown">Hours not listed</span>`;
+}
+
+function storeCard(s, i) {
+    const m = STORE_META[s.type] || { label: s.type, icon: "" };
+    const gov = s.ownership === "government";
+    const addr = [s.address, s.postcode && `PIN ${s.postcode}`].filter(Boolean).join(" · ");
+    const website = /^https?:\/\//i.test(s.website) ? s.website : "";
+    const directions = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
+    const dist = s.distance_km !== null
+        ? `<span class="distance">${s.distance_km < 1 ? Math.round(s.distance_km * 1000) + " m" : s.distance_km.toFixed(1) + " km"} <span class="walk">· ${s.walk_min} min walk</span></span>` : "";
+    return `
+    <article class="place" data-store="${i}">
+        <div class="place-top"><h3>${esc(s.name)}</h3>${dist}</div>
+        <div class="place-meta">
+            <span class="badge type-${esc(s.type)}">${m.icon} ${esc(m.label)}</span>
+            <span class="badge ${gov ? "badge-gov" : "badge-private"}" title="${gov ? "Run by the government" : "Not marked as government"}">${gov ? "🏛️ Government" : "Private"}</span>
+            ${openBadge(s)}
+            ${s.chain ? `<span class="badge badge-chain">${esc(s.chain)}</span>` : ""}
+        </div>
+        ${s.jan_aushadhi ? `<p>Jan Aushadhi Kendra: generic medicines at government prices.</p>` : ""}
+        ${s.collection_only ? `<p>Sample collection point: samples are tested at another lab.</p>` : ""}
+        ${s.speciality ? `<p>${esc(titleCase(s.speciality))}</p>` : ""}
+        <p>${esc(addr || s.city)}</p>
+        ${s.opening_hours && !s.open_24x7 ? `<p>🕒 ${esc(s.opening_hours)}</p>` : ""}
+        <div class="place-actions">
+            <a class="btn btn-primary btn-sm" href="${directions}" target="_blank" rel="noopener">Directions ↗</a>
+            ${website ? `<a class="btn btn-ghost btn-sm" href="${esc(website)}" target="_blank" rel="noopener">Website ↗</a>` : ""}
+        </div>
+    </article>`;
+}
+
+function renderStores() {
+    const list = $("[data-pharm-list]");
+    const p = state.pharm;
+    if (!state.stores.length) {
+        const tips = [];
+        if (p.openNow) tips.push("turn off “Open now” (many places don’t list their hours)");
+        if (p.ownership === "government") tips.push("include private stores");
+        if (p.lat !== null && p.radius < 10) tips.push("widen the distance");
+        const query = p.types.has("lab") || p.types.has("imaging") ? "diagnostic lab" : "pharmacy";
+        list.innerHTML = `
+            <div class="state">
+                <div class="state-icon" aria-hidden="true">💊</div>
+                <h2>Nothing found with these filters</h2>
+                <p>${tips.length ? "Try to " + esc(tips.join(", or ")) + "." : "Try another city or type."}</p>
+                <div class="state-actions"><a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query + " near me")}" target="_blank" rel="noopener">Search Google Maps ↗</a></div>
+            </div>`;
+    } else {
+        list.innerHTML = state.stores.map(storeCard).join("");
+    }
+    renderStoreMap();
+}
+
+function renderStoreMap() {
+    if (!window.L) return;
+    if (!state.pmap) {
+        state.pmap = L.map($("[data-pharm-map]"), { scrollWheelZoom: false });
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+            maxZoom: 19,
+            attribution: 'Map tiles &copy; <a href="https://www.esri.com">Esri</a> · Places &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        }).addTo(state.pmap);
+        state.pmarkers = L.layerGroup().addTo(state.pmap);
+    }
+    state.pmap.invalidateSize();
+    state.pmarkers.clearLayers();
+    const points = [];
+    state.stores.forEach((s, i) => {
+        const gov = s.ownership === "government";
+        const icon = L.divIcon({ className: "pin-wrap", html: `<div class="pin pin-${esc(s.type)}${gov ? " gov" : ""}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9] });
+        const marker = L.marker([s.lat, s.lon], { icon, title: s.name })
+            .bindPopup(`<b>${esc(s.name)}</b><br>${esc(STORE_META[s.type]?.label || "")}${gov ? " · Government" : ""}`);
+        marker.on("click", () => focusStore(i, false));
+        marker.addTo(state.pmarkers);
+        s._marker = marker;
+        points.push([s.lat, s.lon]);
+    });
+    if (state.pharm.lat !== null) {
+        const you = L.divIcon({ className: "pin-wrap", html: `<div class="pin-you"></div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
+        L.marker([state.pharm.lat, state.pharm.lon], { icon: you, title: "You are here" }).bindPopup("You are here").addTo(state.pmarkers);
+        points.push([state.pharm.lat, state.pharm.lon]);
+    }
+    if (points.length) state.pmap.fitBounds(points, { padding: [30, 30], maxZoom: 15 });
+    else state.pmap.setView([28.6, 77.25], 10);
+}
+
+function focusStore(i, fromList = true) {
+    const s = state.stores[i];
+    if (!s) return;
+    $$("[data-store].focus").forEach((el) => el.classList.remove("focus"));
+    const card = $(`[data-store="${i}"]`);
+    card?.classList.add("focus");
+    if (fromList && state.pmap && s._marker) {
+        state.pmap.setView([s.lat, s.lon], Math.max(state.pmap.getZoom(), 16));
+        s._marker.openPopup();
+    } else {
+        card?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+}
+
+function locatePharmacy() {
+    if (!navigator.geolocation) { toast("Location isn’t available in this browser"); return; }
+    toast("Finding your location…");
+    navigator.geolocation.getCurrentPosition((pos) => {
+        state.pharm.lat = +pos.coords.latitude.toFixed(5);
+        state.pharm.lon = +pos.coords.longitude.toFixed(5);
+        loadStores();
+    }, () => toast("Couldn’t get your location. Please pick a city instead."), { timeout: 10000 });
+}
+
+document.addEventListener("click", (e) => {
+    const t = e.target;
+    const city = t.closest("[data-pharm-city]");
+    const type = t.closest("[data-pharm-type]");
+    const owner = t.closest("[data-pharm-owner]");
+    const radius = t.closest("[data-pharm-radius-km]");
+    const card = t.closest("[data-store]");
+    const p = state.pharm;
+    if (city) {
+        p.city = city.dataset.pharmCity;
+        p.lat = p.lon = null;
+        save("khurakh.city", p.city);
+        loadStores();
+    } else if (type) {
+        const key = type.dataset.pharmType;
+        if (!key) p.types.clear();
+        else if (p.types.has(key)) p.types.delete(key);
+        else p.types.add(key);
+        loadStores();
+    } else if (owner) {
+        p.ownership = owner.dataset.pharmOwner;
+        if (parseHash().page !== "pharmacy") return;
+        loadStores();
+    } else if (radius) {
+        p.radius = +radius.dataset.pharmRadiusKm;
+        loadStores();
+    } else if (t.closest("[data-pharm-locate]")) {
+        locatePharmacy();
+    } else if (card && !t.closest("a")) {
+        focusStore(+card.dataset.store);
+    }
+});
+
+document.addEventListener("change", (e) => {
+    if (e.target.matches("[data-pharm-open]")) {
+        state.pharm.openNow = e.target.checked;
+        loadStores();
+    }
+});
+
+document.addEventListener("submit", (e) => {
+    if (!e.target.matches("[data-pharm-search]")) return;
+    e.preventDefault();
+    state.pharm.q = e.target.q.value.trim();
+    loadStores();
+});
 
 /* ---------------- chat ---------------- */
 function addMessage(role, html) {

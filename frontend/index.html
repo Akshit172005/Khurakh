@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.css" rel="stylesheet" integrity="sha384-6LFfkTKLRlzFtgx8xsWyBdKGpcMMQTkv+dB7rAbugeJAu1Ym2q1Aji1cjHBG12Xh" crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
     <script src="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.js" defer integrity="sha384-jrOgQzBlDeUNdmQn3rUt/PZD+pdcRBdWd/HWRqRo+n2OR2QtGyjSaJC0GiCeH+ir" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
@@ -42,6 +42,10 @@
             <a href="#/care" data-nav="care">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><path d="M12 7v6M9 10h6"/></svg>
                 <span>Find care</span>
+            </a>
+            <a href="#/pharmacy" data-nav="pharmacy">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9Z"/><path d="M3 5h18v4H3z"/><path d="M12 12v6M9 15h6"/></svg>
+                <span>Pharmacy &amp; Labs</span>
             </a>
             <a href="#/ask" data-nav="ask">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z"/></svg>
@@ -110,6 +114,14 @@
                     <div>
                         <h3>Compare medicines</h3>
                         <p>Price, uses and side effects side by side.</p>
+                    </div>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="#/pharmacy" class="action-card">
+                    <span class="action-icon ic-green"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9Z"/><path d="M3 5h18v4H3z"/><path d="M12 12v6M9 15h6"/></svg></span>
+                    <div>
+                        <h3>Pharmacy &amp; Labs</h3>
+                        <p>Chemists, labs and government stores nearby.</p>
                     </div>
                     <span class="arrow" aria-hidden="true">→</span>
                 </a>
@@ -337,6 +349,70 @@
         </div>
     </section>
 
+    <!-- ============ PHARMACY & LABS ============ -->
+    <section data-page="pharmacy" hidden>
+        <div class="wrap page">
+            <a href="#/" class="back">← Home</a>
+            <div class="page-head">
+                <div>
+                    <h1>Medicines and tests near you</h1>
+                    <p class="muted">Pharmacies, medicine stores, diagnostic labs, scan centres and blood banks across Delhi NCR.</p>
+                </div>
+            </div>
+
+            <div class="jan-banner">
+                <span class="jan-icon" aria-hidden="true">🏛️</span>
+                <div>
+                    <strong>Save on medicines at government stores</strong>
+                    <p>Jan Aushadhi Kendras are government stores that sell generic medicines with the same active ingredients at lower prices. Government places show a green badge and square pins on the map.</p>
+                </div>
+                <button type="button" class="btn btn-soft btn-sm" data-pharm-owner="government">Show government only</button>
+            </div>
+
+            <div class="card care-controls">
+                <div class="care-row">
+                    <span class="care-label">City</span>
+                    <div class="chips care-cities" data-pharm-cities></div>
+                    <button type="button" class="btn btn-soft btn-sm" data-pharm-locate>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+                        Use my location
+                    </button>
+                </div>
+                <div class="care-row radius-row" data-pharm-radius-row hidden>
+                    <span class="care-label">Within</span>
+                    <div class="tabs" data-pharm-radius></div>
+                </div>
+                <div class="care-row">
+                    <span class="care-label">Show</span>
+                    <div class="tabs" data-pharm-types></div>
+                </div>
+                <div class="care-row">
+                    <div class="segmented" data-pharm-owners role="radiogroup" aria-label="Government or private"></div>
+                    <label class="switch">
+                        <input type="checkbox" data-pharm-open>
+                        <span class="switch-track" aria-hidden="true"></span>
+                        Open now
+                    </label>
+                    <form class="care-search" data-pharm-search>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" name="q" placeholder="Name, chain, area or PIN" autocomplete="off" aria-label="Search pharmacies and labs">
+                    </form>
+                </div>
+            </div>
+
+            <div class="pharm-summary" data-pharm-summary></div>
+            <div class="care-layout">
+                <div class="care-list" data-pharm-list></div>
+                <div class="care-map-wrap">
+                    <div class="care-map" data-pharm-map></div>
+                    <div class="map-legend" data-pharm-legend></div>
+                </div>
+            </div>
+
+            <p class="fineprint">Place data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Opening hours and government status come from OpenStreetMap and may be missing or out of date; a place is shown as government only when it is marked so or its name is a known government scheme. Please check before visiting.</p>
+        </div>
+    </section>
+
     <!-- ============ ABOUT ============ -->
     <section data-page="about" hidden>
         <div class="wrap page narrow">
@@ -374,6 +450,7 @@
             <a href="#/browse">Browse</a>
             <a href="#/ask">Ask AI</a>
             <a href="#/care">Find care</a>
+            <a href="#/pharmacy">Pharmacy &amp; Labs</a>
             <a href="#/compare">Compare</a>
             <a href="#/about">About &amp; privacy</a>
         </nav>
@@ -383,6 +460,6 @@
     </div>
 </footer>
 
-<script src="script.js?v=14"></script>
+<script src="script.js?v=15"></script>
 </body>
 </html>

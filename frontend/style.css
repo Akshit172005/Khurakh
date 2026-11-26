@@ -166,7 +166,7 @@ button { cursor: pointer; }
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 
-.actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .action-card {
     display: flex; align-items: center; gap: 16px; padding: 20px;
     background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
@@ -180,6 +180,7 @@ button { cursor: pointer; }
 .ic-teal { background: var(--primary-50); color: var(--primary); }
 .ic-violet { background: var(--violet-50); color: var(--violet); }
 .ic-amber { background: var(--amber-50); color: var(--amber); }
+.ic-green { background: #eaf7ea; color: #2f7a2f; }
 
 .concern-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .concern {
@@ -394,6 +395,58 @@ button { cursor: pointer; }
 .fineprint a { color: var(--primary); }
 .leaflet-popup-content { font-family: "Inter", sans-serif; font-size: 13px; }
 
+/* Pharmacy & Labs */
+.jan-banner {
+    display: flex; align-items: center; gap: 16px; padding: 16px 18px; margin-bottom: 14px;
+    border-radius: var(--radius); background: #eaf7ea; border: 1px solid #cfe9cf; color: #1f4d1f;
+}
+.jan-banner strong { color: #163a16; }
+.jan-banner p { font-size: 13.5px; margin-top: 2px; }
+.jan-banner .btn { margin-left: auto; flex-shrink: 0; background: #fff; color: #1f6b1f; }
+.jan-icon { font-size: 26px; }
+.tab small { opacity: .65; font-weight: 500; margin-left: 4px; }
+.segmented { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.segmented button { height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; font-size: 13px; font-weight: 600; color: var(--text); }
+.segmented button.active { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+.segmented small { opacity: .6; font-weight: 500; margin-left: 4px; }
+.switch { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; user-select: none; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch-track { width: 36px; height: 20px; border-radius: 999px; background: #d4dce4; position: relative; transition: background .15s; }
+.switch-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: transform .15s; }
+.switch input:checked + .switch-track { background: var(--primary); }
+.switch input:checked + .switch-track::after { transform: translateX(16px); }
+.switch input:focus-visible + .switch-track { outline: 3px solid var(--primary-100); outline-offset: 2px; }
+.pharm-summary { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+.pharm-summary b { color: var(--ink); }
+.badge-gov { background: #e3f4e3; color: #1f6b1f; }
+.badge-private { background: #eef2f5; color: var(--muted); }
+.badge-open { background: #e3f4e3; color: #1f6b1f; }
+.badge-closed { background: var(--danger-50); color: var(--danger); }
+.badge-unknown { background: #eef2f5; color: var(--muted); }
+.badge-chain { background: #fff; border: 1px solid var(--line); color: var(--text); }
+.type-pharmacy { background: var(--primary-50); color: var(--primary-dark); }
+.type-general_store { background: #eaf7ea; color: #2f7a2f; }
+.type-medical_supply { background: var(--amber-50); color: var(--amber); }
+.type-lab { background: var(--violet-50); color: var(--violet); }
+.type-imaging { background: #e8f1fd; color: #1d5fb8; }
+.type-blood_bank { background: #fdecec; color: #b42318; }
+.walk { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(15, 27, 42, .25); display: inline-block; }
+.dot.square { border-radius: 3px; }
+/* Map pins: circle = private, square with dark ring = government */
+.pin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(15, 27, 42, .45); }
+.pin.gov { width: 16px; height: 16px; border-radius: 4px; border-color: #163a16; }
+.pin-pharmacy, .dot-pharmacy { background: #0b7a6a; }
+.pin-general_store, .dot-general_store { background: #2f9e44; }
+.pin-medical_supply, .dot-medical_supply { background: #d97706; }
+.pin-lab, .dot-lab { background: #6d4bd8; }
+.pin-imaging, .dot-imaging { background: #1d5fb8; }
+.pin-blood_bank, .dot-blood_bank { background: #d92d20; }
+.pin-you { width: 16px; height: 16px; border-radius: 50%; background: #2563eb; border: 3px solid #fff; box-shadow: 0 0 0 4px rgba(37, 99, 235, .25); }
+.leaflet-div-icon.pin-wrap { background: none; border: 0; }
+
 /* Prose */
 .prose { padding: 28px; }
 .prose h1 { margin-bottom: 12px; }
@@ -435,6 +488,8 @@ body.has-tray .footer { padding-bottom: 92px; }
     .concern-grid { grid-template-columns: repeat(4, 1fr); }
     .actions-grid { grid-template-columns: 1fr; }
     .care-layout { grid-template-columns: minmax(0, 1fr); }
+    .jan-banner { flex-wrap: wrap; }
+    .jan-banner .btn { margin-left: 0; }
     .care-map-wrap { position: static; order: -1; }
     .care-map { height: 300px; }
 }
@@ -449,7 +504,7 @@ body.has-tray .footer { padding-bottom: 92px; }
         justify-content: space-around; gap: 0; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
         background: #fff; border-top: 1px solid var(--line);
     }
-    .nav a { flex-direction: column; gap: 2px; height: 52px; padding: 0 6px; font-size: 11px; }
+    .nav a { flex-direction: column; gap: 2px; height: 52px; padding: 0 4px; font-size: 10.5px; text-align: center; line-height: 1.15; }
     .care-search { min-width: 0; width: 100%; }
     .nav .count { position: absolute; top: 2px; right: 6px; }
     .tray { bottom: 64px; }
@@ -457,6 +512,7 @@ body.has-tray .footer { padding-bottom: 92px; }
     .hero-inner { padding: 36px 16px 32px; }
     .big-search .btn { padding: 0 16px; }
     .concern-grid { grid-template-columns: repeat(3, 1fr); }
+    .actions-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
     .result { grid-template-columns: 1fr; gap: 14px; }
     .result-side { flex-direction: row; align-items: center; justify-content: space-between; }

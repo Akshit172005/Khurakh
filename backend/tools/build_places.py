@@ -36,16 +36,21 @@ FIELDS = ["id", "name", "category", "speciality", "address", "city", "postcode",
           "phone", "website", "opening_hours", "lat", "lon"]
 
 
+MIRRORS = [OVERPASS, "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
+
+
 def overpass(query):
     data = urllib.parse.urlencode({"data": query}).encode()
-    req = urllib.request.Request(OVERPASS, data=data, headers={"User-Agent": "khurakh-student-project"})
-    for attempt in range(3):
+    for attempt in range(4):
+        url = MIRRORS[attempt % len(MIRRORS)]  # the free servers often time out; try mirrors in turn
+        req = urllib.request.Request(url, data=data, headers={"User-Agent": "khurakh-student-project"})
         try:
-            with urllib.request.urlopen(req, timeout=240) as resp:
+            with urllib.request.urlopen(req, timeout=320) as resp:
                 return json.load(resp)
-        except Exception as exc:  # rate limit or timeout: wait and retry
-            print(f"  Overpass error ({exc}); retrying in 20 s")
-            time.sleep(20)
+        except Exception as exc:  # rate limit or timeout: wait longer each time
+            wait = 15 + 10 * attempt
+            print(f"  Overpass error from {url} ({exc}); retrying in {wait} s", flush=True)
+            time.sleep(wait)
     raise RuntimeError("Overpass API is not responding; try again later.")
 
 

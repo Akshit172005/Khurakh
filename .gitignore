@@ -11,3 +11,4 @@ datasets/ai_learned.json
 
 # Uploaded or captured images saved by older versions of the app
 backend/temp_*
+backend/tools/.overpass_cache/
