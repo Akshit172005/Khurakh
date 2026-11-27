@@ -1,7 +1,8 @@
 # Deploying Khurakh on Oracle Cloud "Always Free"
 
-Khurakh runs on a free Oracle Cloud server. Every push to GitHub `main`
-redeploys it automatically:
+Khurakh can run on a free Oracle Cloud server. Once set up, each deploy
+(started from the Actions tab, or on every push to `main` if you turn that
+on in step 6) works like this:
 
 ```
 push to main → GitHub Action logs into the server over SSH
@@ -20,7 +21,7 @@ Files in this folder:
 | `docker-compose.yml` | Runs the app plus Caddy, which handles HTTPS |
 | `Caddyfile` | Gets a free certificate for your domain and forwards visitors to the app |
 | `setup-server.sh` | One-time server setup: Docker, firewall, deploy key, first start |
-| `../../.github/workflows/deploy-oracle.yml` | Redeploys on every push to `main` |
+| `../../.github/workflows/deploy-oracle.yml` | Redeploys from the Actions tab (manual) |
 
 ---
 
@@ -127,8 +128,16 @@ repository secret**, three times:
 
 Test it: **Actions → Deploy to Oracle Cloud → Run workflow**. A green ✅
 means the server pulled the latest `main`, rebuilt, and answered its health
-check. From now on every push to `main` does this automatically (about 2–5
-minutes; longer when `requirements.txt` changes).
+check (about 2–5 minutes; longer when `requirements.txt` changes).
+
+The workflow is manual-only for now, because the live site is on Render. To
+redeploy on every push to `main`, add these lines under `on:` in
+`.github/workflows/deploy-oracle.yml`:
+
+```yaml
+  push:
+    branches: [main]
+```
 
 ## 7. Check it's working
 

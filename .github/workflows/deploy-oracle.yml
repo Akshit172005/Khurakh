@@ -1,4 +1,7 @@
-# Deploys Khurakh to the Oracle Cloud server on every push to main.
+# Deploys Khurakh to an Oracle Cloud server. Manual only (Actions tab -> Run
+# workflow): the live site is on Render (render.yaml), which deploys itself on
+# every push to main. To use Oracle again, add back "push: branches: [main]"
+# under "on:".
 #
 # Setup (once), in GitHub: Settings -> Secrets and variables -> Actions -> Secrets
 #   ORACLE_HOST     the server's public IP address
@@ -9,9 +12,7 @@
 name: Deploy to Oracle Cloud
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:   # also lets you run it from the Actions tab
+  workflow_dispatch:   # run it from the Actions tab
 
 concurrency:
   group: deploy-oracle

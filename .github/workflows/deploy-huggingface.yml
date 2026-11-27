@@ -1,6 +1,6 @@
 # Deploys Khurakh to Hugging Face Spaces. Manual only (Actions tab -> Run
 # workflow): free Hugging Face accounts can't run Docker Spaces any more, so
-# the live site is on Oracle Cloud (deploy-oracle.yml). To use Hugging Face
+# the live site is on Render (render.yaml). To use Hugging Face
 # again (e.g. with PRO), add back "push: branches: [main]" under "on:".
 #
 # Setup (once), in GitHub: Settings -> Secrets and variables -> Actions
