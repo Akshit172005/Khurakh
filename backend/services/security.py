@@ -6,6 +6,7 @@ from exhausting either.
 """
 
 import io
+import os
 import threading
 import time
 from collections import defaultdict, deque
@@ -109,16 +110,22 @@ CSP = "; ".join([
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    "frame-ancestors 'none'",
 ])
+
+# Which sites may show the app inside a frame. Nobody by default (blocks
+# clickjacking); Hugging Face Spaces shows apps framed on huggingface.co,
+# so the deployment sets ALLOW_FRAMING_FROM=https://huggingface.co.
+_FRAMERS = os.environ.get("ALLOW_FRAMING_FROM", "").split()
+CSP += "; frame-ancestors " + (" ".join(["'self'"] + _FRAMERS) if _FRAMERS else "'none'")
 
 SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
-    "X-Frame-Options": "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(self), geolocation=(self), microphone=(), payment=(), usb=()",
     "Cross-Origin-Opener-Policy": "same-origin",
 }
+if not _FRAMERS:
+    SECURITY_HEADERS["X-Frame-Options"] = "DENY"  # older browsers; CSP covers the rest
 
 # FastAPI's interactive docs load their own scripts from a CDN.
 DOCS_PATHS = ("/docs", "/redoc", "/openapi.json")
