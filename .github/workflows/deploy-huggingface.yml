@@ -1,4 +1,7 @@
-# Deploys Khurakh to Hugging Face Spaces on every push to main.
+# Deploys Khurakh to Hugging Face Spaces. Manual only (Actions tab -> Run
+# workflow): free Hugging Face accounts can't run Docker Spaces any more, so
+# the live site is on Oracle Cloud (deploy-oracle.yml). To use Hugging Face
+# again (e.g. with PRO), add back "push: branches: [main]" under "on:".
 #
 # Setup (once), in GitHub: Settings -> Secrets and variables -> Actions
 #   Secrets   tab: HF_TOKEN  = a Hugging Face access token with write permission
@@ -10,9 +13,7 @@
 name: Deploy to Hugging Face
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:   # also lets you run it from the Actions tab
+  workflow_dispatch:   # run by hand from the Actions tab
 
 concurrency:
   group: deploy-huggingface
