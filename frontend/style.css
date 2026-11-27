@@ -238,6 +238,17 @@ button { cursor: pointer; }
 .badge-ai { background: var(--violet-50); color: var(--violet); }
 .badge-top { background: var(--amber-50); color: var(--amber); }
 
+/* Search results: catalogue and AI sections */
+.result-group + .result-group { margin-top: 28px; }
+.group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 12px; }
+.group-head h2 { font-size: 17px; display: inline-flex; align-items: center; gap: 8px; }
+.group-head .badge { height: 24px; min-width: 24px; justify-content: center; padding: 0 6px; }
+.group-empty { padding: 16px 18px; background: #fff; border: 1px dashed #d4dce4; border-radius: var(--radius); color: var(--muted); font-size: 14px; }
+.ai-group .result { border-color: #e2dafb; }
+.ai-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 18px; background: var(--violet-50); border: 1px solid #e2dafb; border-radius: var(--radius); color: #3b2a85; font-size: 14px; }
+.ai-prompt p { flex: 1; min-width: 200px; }
+.ai-prompt .btn-soft { background: #fff; color: var(--violet); }
+
 /* Skeleton */
 .skeleton { padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
 .sk { height: 12px; border-radius: 6px; margin-bottom: 10px; background: linear-gradient(90deg, #eef2f5 25%, #f6f8fa 50%, #eef2f5 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }

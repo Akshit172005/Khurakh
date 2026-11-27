@@ -1,0 +1,7 @@
+# Everything in requirements.txt, plus the server-side scanner (EasyOCR,
+# about 1 GB of memory). Needed for the /upload endpoint and for
+# backend/tests/evaluate.py; not needed for the website. Use Python 3.12.
+-r requirements.txt
+easyocr==1.7.2
+opencv-python==5.1.0.95
+Pillow==13.0.0

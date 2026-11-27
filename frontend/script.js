@@ -102,6 +102,8 @@ const state = {
     places: [],
     map: null,
     markers: null,
+    search: null,
+    aiCache: new Map(),
     pharm: { city: load("khurakh.city", ""), types: new Set(), ownership: "", q: "", lat: null, lon: null, radius: 2, openNow: false },
     storeCities: null,
     stores: [],
@@ -273,15 +275,98 @@ async function runSearch(query) {
             state.cache.set(key, data);
         }
         remember(query);
-        const all = data.results || [];
-        const failed = data.ai_unavailable || (all.length && all.every((r) => r.source === "error"));
-        setResults(key, all.filter((r) => r && r.source !== "error"));
-        renderResults(query, failed ? "ai-down" : "");
+        setResults(key, (data.results || []).filter((r) => r && r.source === "database"));
+        state.search = { query, key, aiAvailable: !!data.ai_available, aiSuggested: !!data.ai_suggested };
+        renderSearchResults();
+        // Load the AI summary straight away when the catalogue has no confident match.
+        if (data.ai_suggested && !state.aiCache.has(key)) loadAiSummary();
     } catch (err) {
         console.error(err);
         renderState($("[data-results]"), "server");
         $("[data-results-sub]").textContent = "";
     }
+}
+
+/* Search results in two sections: the catalogue, and an AI summary of
+   exactly what was typed (loaded on demand, or automatically when the
+   catalogue only has typo or ingredient guesses). */
+function renderSearchResults() {
+    const { query, key, aiAvailable, aiSuggested } = state.search;
+    const list = state.results;
+    const n = list.length;
+    $("[data-results-sub]").textContent = n
+        ? `${n} catalogue match${n === 1 ? "" : "es"}${aiAvailable ? " · AI summary below" : ""}`
+        : "No catalogue match";
+
+    const catalogue = `
+        <section class="result-group">
+            <div class="group-head">
+                <h2><span class="badge badge-db">✓</span> From the catalogue</h2>
+                <span class="muted small">${n ? (aiSuggested ? "Closest names we have; they may be a different medicine" : "Verified catalogue data") : ""}</span>
+            </div>
+            ${n ? `<div class="results">${list.map(resultCard).join("")}</div>`
+                : `<p class="group-empty">“${esc(query)}” isn’t in our catalogue of 2.2 lakh medicines. <a class="link" href="#/scan">Scan the strip</a> instead, or see the AI summary.</p>`}
+        </section>`;
+
+    const ai = aiAvailable ? `
+        <section class="result-group ai-group">
+            <div class="group-head">
+                <h2><span class="badge badge-ai">✦</span> AI summary</h2>
+                <span class="muted small">Written by AI for “${esc(query)}”; may be incomplete or wrong</span>
+            </div>
+            <div data-ai-body>${aiBody(key)}</div>
+        </section>` : "";
+
+    // When the catalogue has no confident match, the AI summary of what was
+    // actually typed comes first.
+    $("[data-results]").innerHTML = aiSuggested ? ai + catalogue : catalogue + ai;
+}
+
+function aiBody(key) {
+    const entry = state.aiCache.get(key);
+    const q = esc(state.search.query);
+    if (!entry) {
+        return `<div class="ai-prompt">
+            <p>Want a plain-language summary of “${q}”: uses, side effects and precautions?</p>
+            <button type="button" class="btn btn-soft" data-action="ai-search">✦ Get AI summary</button>
+        </div>`;
+    }
+    if (entry.status === "loading") {
+        return `<div class="ai-prompt"><span class="typing" aria-label="Loading"><i></i><i></i><i></i></span><p>Asking the AI about “${q}”…</p></div>`;
+    }
+    if (entry.status === "ok") return resultCard(entry.medicine, "ai");
+    const messages = {
+        not_a_medicine: `The AI doesn’t recognise “${q}” as a medicine, so it didn’t write a summary. Check the spelling or scan the strip.`,
+        busy: "Lots of AI requests right now. Please try again in a minute.",
+        unavailable: "The AI service isn’t responding right now. Please try again later.",
+        error: "Couldn’t reach the server for the AI summary.",
+    };
+    const retry = entry.status === "not_a_medicine" ? "" : `<button type="button" class="btn btn-ghost btn-sm" data-action="ai-search">Try again</button>`;
+    return `<div class="ai-prompt"><p>${messages[entry.status] || messages.error}</p>${retry}</div>`;
+}
+
+async function loadAiSummary() {
+    const { query, key } = state.search;
+    state.aiCache.set(key, { status: "loading" });
+    refreshAiBody(key);
+    let entry;
+    try {
+        const data = await api(`/search/ai?query=${encodeURIComponent(query)}`);
+        entry = data.status === "ok" ? { status: "ok", medicine: { ...data.medicine, source: "ai" } } : { status: data.status };
+    } catch (err) {
+        console.error(err);
+        entry = { status: err.status === 429 ? "busy" : "error" };
+    }
+    // Failures show a "Try again" button, which simply calls this again.
+    state.aiCache.set(key, entry);
+    refreshAiBody(key);
+}
+
+function refreshAiBody(key) {
+    // Only update the page if the user is still looking at this search.
+    if (state.search?.key !== key || parseHash().page !== "search") return;
+    const body = $("[data-ai-body]");
+    if (body) body.innerHTML = aiBody(key);
 }
 
 async function runCategory(name) {
@@ -306,6 +391,12 @@ async function runCategory(name) {
         renderState($("[data-results]"), "server");
         $("[data-results-sub]").textContent = "";
     }
+}
+
+// A result card's index: a number for catalogue results, "ai" for the AI summary.
+function resultAt(index) {
+    if (index === "ai") return state.aiCache.get(state.search?.key)?.medicine;
+    return state.results[+index];
 }
 
 function setResults(key, list) {
@@ -599,8 +690,65 @@ function scanBlob() {
         if (!state.cropper) return resolve(state.scanFile);
         const canvas = state.cropper.getCroppedCanvas({ maxWidth: 2000, maxHeight: 2000 });
         if (!canvas) return resolve(state.scanFile);
-        canvas.toBlob((b) => resolve(b || state.scanFile), "image/jpeg", 0.92);
+        // Lossless: the photo is read on this device, never uploaded, and JPEG
+        // re-compression blurs small text such as brand names.
+        canvas.toBlob((b) => resolve(b || state.scanFile), "image/png");
     });
+}
+
+// The strip is read in the browser with Tesseract.js, so the server needs no
+// OCR model; only the text lines are sent to /identify.
+const TESSERACT_SRC = "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js";
+const TESSERACT_SRI = "sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM";
+let ocrWorker = null;
+
+function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = TESSERACT_SRC;
+        s.integrity = TESSERACT_SRI;
+        s.crossOrigin = "anonymous";
+        s.onload = resolve;
+        s.onerror = () => reject(new Error("Could not load the text reader"));
+        document.head.appendChild(s);
+    });
+}
+
+async function getOcrWorker(onProgress) {
+    await loadTesseract();
+    if (!ocrWorker) {
+        ocrWorker = await Tesseract.createWorker("eng", 1, {
+            logger: (m) => { if (m.status === "recognizing text") onProgress(m.progress); },
+        });
+        // "Sparse text" mode: packaging has scattered text of different sizes.
+        // The default (one block of text) misses small brand names.
+        await ocrWorker.setParameters({ tessedit_pageseg_mode: "11" });
+    }
+    return ocrWorker;
+}
+
+// Grey, enlarged (or shrunk) copy of the photo: Tesseract reads that best.
+async function prepareForOcr(blob) {
+    const bitmap = await createImageBitmap(blob);
+    const longSide = Math.max(bitmap.width, bitmap.height);
+    const scale = longSide < 1000 ? 2 : longSide > 2000 ? 2000 / longSide : 1;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    const ctx = canvas.getContext("2d");
+    ctx.filter = "grayscale(1) contrast(1.3)";
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    return canvas;
+}
+
+async function readStrip(blob, label) {
+    const firstTime = !ocrWorker;
+    label.textContent = firstTime ? "Loading the text reader (first scan only)…" : "Reading the strip…";
+    const worker = await getOcrWorker((p) => { label.textContent = `Reading the strip… ${Math.round(p * 100)}%`; });
+    label.textContent = "Reading the strip…";
+    const { data } = await worker.recognize(await prepareForOcr(blob));
+    return String(data.text || "").split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length >= 2);
 }
 
 async function runScan() {
@@ -609,13 +757,24 @@ async function runScan() {
     setScanStep("busy");
     scanError(null);
     const label = $("[data-busy-text]");
-    label.textContent = "Reading the strip…";
-    const timer = setTimeout(() => { label.textContent = "Matching against 6,000+ medicines…"; }, 2500);
 
-    const form = new FormData();
-    form.append("file", blob, "scan.jpg");
+    let lines;
     try {
-        const data = await api("/upload", { method: "POST", body: form });
+        lines = await readStrip(blob, label);
+    } catch (err) {
+        console.error(err);
+        setScanStep("adjust");
+        scanError("The text reader couldn’t start.", " Check your internet connection, or search by name instead.");
+        return;
+    }
+    label.textContent = "Matching against 2.2 lakh medicines…";
+
+    try {
+        const data = await api("/identify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ lines: lines.slice(0, 60) }),
+        });
         if ((data.source === "database" || data.source === "ai") && data.medicine) {
             openMedicine({ ...data.medicine, source: data.source, scanned: true });
             return;
@@ -629,8 +788,6 @@ async function runScan() {
         setScanStep("adjust");
         if (err.status === 429) scanError("Too many scans.", " Please wait a minute and try again.");
         else scanError("Can’t reach the server.", " Make sure the backend is running, then try again.");
-    } finally {
-        clearTimeout(timer);
     }
 }
 
@@ -1176,14 +1333,14 @@ document.addEventListener("click", (e) => {
         go(`#/search/${encodeURIComponent(t.dataset.search)}`);
     } else if (t.dataset.compare !== undefined) {
         e.stopPropagation();
-        const med = state.results[+t.dataset.compare];
+        const med = resultAt(t.dataset.compare);
         if (!med) return;
         toggleCompare(med);
         const added = inCompare(med);
         t.className = `btn btn-sm ${added ? "btn-added" : "btn-outline"}`;
         t.textContent = added ? "✓ Added" : "+ Compare";
     } else if (t.dataset.open !== undefined) {
-        const med = state.results[+t.dataset.open];
+        const med = resultAt(t.dataset.open);
         if (med) openMedicine(med);
     } else if (t.dataset.remove !== undefined) {
         state.compare.splice(+t.dataset.remove, 1);
@@ -1201,6 +1358,7 @@ document.addEventListener("click", (e) => {
             case "reset-scan": resetScan(); break;
             case "scan": runScan(); break;
             case "retry": route(); break;
+            case "ai-search": loadAiSummary(); break;
             case "back": if (history.length > 1) history.back(); else go("#/"); break;
         }
     }

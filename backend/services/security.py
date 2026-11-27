@@ -12,7 +12,6 @@ import time
 from collections import defaultdict, deque
 
 from fastapi import HTTPException, Request
-from PIL import Image, UnidentifiedImageError
 
 # ---------------- rate limits ----------------
 # name: (requests allowed, per seconds)
@@ -82,6 +81,7 @@ def inspect_image(data: bytes):
     Checks the bytes themselves; the browser's content type and file name
     are not trusted.
     """
+    from PIL import Image, UnidentifiedImageError  # only needed where server OCR runs
     try:
         with Image.open(io.BytesIO(data)) as img:
             fmt = img.format
@@ -99,14 +99,16 @@ def inspect_image(data: bytes):
 # ---------------- HTTP headers ----------------
 CSP = "; ".join([
     "default-src 'self'",
-    "script-src 'self' https://unpkg.com",
+    # cdn.jsdelivr.net + wasm: Tesseract.js reads strip photos in the browser.
+    "script-src 'self' https://unpkg.com https://cdn.jsdelivr.net 'wasm-unsafe-eval'",
+    "worker-src 'self' blob: https://cdn.jsdelivr.net",
     # Inline style attributes are used by the page, Leaflet and Cropper.
     "style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "img-src 'self' data: blob: https://server.arcgisonline.com",
     "media-src 'self' blob:",
     # blob: lets Cropper read the user's own photo to fix its rotation.
-    "connect-src 'self' blob:",
+    "connect-src 'self' blob: https://cdn.jsdelivr.net",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

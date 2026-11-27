@@ -3,6 +3,7 @@
 import asyncio
 import math
 import os
+import re
 import tempfile
 
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
@@ -28,7 +29,10 @@ if os.path.exists(_ENV_FILE):
 from services import ai  # noqa: E402
 from services.dataset import load_dataset  # noqa: E402
 from services.matcher import MedicineIndex, parse_ingredients  # noqa: E402
-from services.ocr_service import read_lines  # noqa: E402
+try:  # Server-side OCR is optional: EasyOCR needs about 1 GB of memory.
+    from services.ocr_service import read_lines  # noqa: E402
+except ImportError:
+    read_lines = None
 from services.places import Places  # noqa: E402
 from services import security  # noqa: E402
 from services.stores import TYPES as STORE_TYPES, Stores  # noqa: E402
@@ -50,7 +54,7 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-API_PATHS = ("/search", "/upload", "/chat", "/classes", "/class", "/cities", "/places", "/stores", "/health")
+API_PATHS = ("/search", "/upload", "/identify", "/chat", "/classes", "/class", "/cities", "/places", "/stores", "/health")
 MAX_BODY_BYTES = security.MAX_UPLOAD_BYTES + 1024 * 1024  # upload + form overhead
 
 
@@ -133,13 +137,22 @@ def row_payload(i, score=None):
     }
 
 
+def _ai_list(value):
+    """AI answers sometimes come as "- a\n- b" bullet lists; show them like the catalogue: "a, b"."""
+    text = str(value or "")
+    if "\n" not in text and not text.lstrip().startswith(("-", "•", "*")):
+        return text.strip()
+    items = re.split(r"\n|(?:^|\s)[-•*]\s+", text)
+    return ", ".join(item.strip(" ,;-•*") for item in items if item.strip(" ,;-•*"))
+
+
 def ai_payload(medicine):
     return {
         "name": medicine["name"],
         "price": "",
         "composition": medicine.get("composition", ""),
-        "uses": medicine.get("uses", ""),
-        "side_effects": medicine.get("side_effects", ""),
+        "uses": _ai_list(medicine.get("uses", "")),
+        "side_effects": _ai_list(medicine.get("side_effects", "")),
         "precautions": medicine.get("precautions", ""),
         "alternatives": _alternatives_for(medicine["name"], medicine.get("composition", "")),
         "score": None,
@@ -152,32 +165,50 @@ def ai_payload(medicine):
 # -------------------------------
 @app.get("/health")
 def health():
-    return {"status": "ok", "medicines": len(df), "ai_model": ai.MODEL}
+    return {"status": "ok", "medicines": len(df), "ai_model": ai.MODEL, "server_ocr": read_lines is not None}
 
 
 # -------------------------------
 # SEARCH
 # -------------------------------
+CONFIDENT_MATCH = 85  # exact name, exact brand or name prefix (see services/matcher.py)
+
+
 @app.get("/search")
-def search(request: Request, query: str):
+def search(query: str):
+    """Catalogue matches only (instant). The website shows the AI summary in a
+    separate section from /search/ai; `ai_suggested` says whether to load it
+    straight away: no catalogue match, or only typo/ingredient guesses, which
+    may be a different medicine from the one typed."""
     query = _short(query)
     if len(query) < 2:
-        return {"results": []}
-
+        return {"results": [], "ai_available": False, "ai_suggested": False}
     matches = index.search(query, limit=10)
-    if matches:
-        return {"results": [row_payload(i, score) for i, score in matches]}
+    best = max((score for _, score in matches), default=0)
+    ai_available = _looks_like_medicine_name(query)
+    return {
+        "results": [row_payload(i, score) for i, score in matches],
+        "ai_available": ai_available,
+        "ai_suggested": ai_available and best < CONFIDENT_MATCH,
+    }
 
-    # Not in the catalogue: ask the AI, which first checks it's a real medicine.
+
+@app.get("/search/ai")
+def search_ai(request: Request, query: str):
+    """An AI summary of exactly what was typed. The model first checks the
+    text is a real medicine, so symptoms or noise never become a medicine page."""
+    query = _short(query)
     if not _looks_like_medicine_name(query):
-        return {"results": []}
+        return {"status": "not_a_medicine"}
     if not ai.is_cached(query) and not security.check_ai_budget(request):
-        return {"results": [], "ai_unavailable": True}
+        return {"status": "busy"}
     try:
         medicine = ai.lookup(query)
     except ai.AIUnavailable:
-        return {"results": [], "ai_unavailable": True}
-    return {"results": [ai_payload(medicine)] if medicine else []}
+        return {"status": "unavailable"}
+    if not medicine:
+        return {"status": "not_a_medicine"}
+    return {"status": "ok", "medicine": ai_payload(medicine)}
 
 
 # -------------------------------
@@ -185,6 +216,11 @@ def search(request: Request, query: str):
 # -------------------------------
 @app.post("/upload")
 async def upload_image(request: Request, file: UploadFile = File(...)):
+    """Identify a medicine from a photo, read on the server with EasyOCR.
+    Only available where EasyOCR is installed (requirements-ocr.txt); the
+    website reads photos in the browser and calls /identify instead."""
+    if read_lines is None:
+        raise HTTPException(status_code=501, detail="Photo reading is done in the browser on this server; use /identify.")
     security.check_rate(request, "upload")
 
     data = await file.read(security.MAX_UPLOAD_BYTES + 1)
@@ -207,6 +243,24 @@ async def upload_image(request: Request, file: UploadFile = File(...)):
     finally:
         os.remove(temp_path)
 
+    return _identify(request, lines)
+
+
+class IdentifyRequest(BaseModel):
+    lines: list[str] = Field(max_length=60)
+
+
+@app.post("/identify")
+def identify_text(request: Request, req: IdentifyRequest):
+    """Identify a medicine from text lines read in the browser (Tesseract.js),
+    so the server needs no OCR model."""
+    security.check_rate(request, "upload")
+    lines = [line.strip()[:200] for line in req.lines if line and line.strip()]
+    return _identify(request, lines)
+
+
+def _identify(request, lines):
+    """Shared by /upload (server OCR) and /identify (browser OCR)."""
     read_text = " | ".join(lines)
     if not lines:
         return {"source": "not_found", "message": "No text could be read from the photo.", "read_text": ""}

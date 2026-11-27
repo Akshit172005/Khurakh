@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi)
-![EasyOCR](https://img.shields.io/badge/EasyOCR-OCR-orange?style=for-the-badge)
+![Tesseract.js](https://img.shields.io/badge/Tesseract.js-OCR%20in%20browser-orange?style=for-the-badge)
 ![Groq](https://img.shields.io/badge/Groq-gpt--oss--120b-green?style=for-the-badge)
 ![Medicines](https://img.shields.io/badge/Medicines-2.2%20lakh-teal?style=for-the-badge)
 
@@ -44,7 +44,8 @@ The catalogue covers **2,22,832 medicines**. When a medicine isn't in it, an AI 
 
 - Upload a photo, drag and drop, or use the camera
 - Optional crop around the medicine name
-- EasyOCR reads every line; the matcher ignores packaging words, salt names and manufacturer names
+- The photo is read **on the user's device** with Tesseract.js and never uploaded; only the text lines go to the server
+- The matcher ignores packaging words, salt names and manufacturer names, tries every brand on the strip in turn, and only accepts a product whose ingredients match the strip
 - Uses the strength printed on the strip to pick the right variant
 
 ### 🤖 AI Fallback (clearly labelled)
@@ -115,7 +116,7 @@ The scan test uses generated strip images with clean text. Real photos with glar
             Medicine name  ─────────┐        Strip photo
                                     │             │
                                     │             ▼
-                                    │     EasyOCR (every line)
+                                    │  Tesseract.js (in browser)
                                     │             │
                                     ▼             ▼
                      Matcher: brand · strength · ingredient · typo
@@ -144,7 +145,7 @@ The scan test uses generated strip images with clean text. Real photos with glar
 |---|---|
 | Backend | Python 3.12, FastAPI, Uvicorn |
 | Frontend | HTML5, CSS3, vanilla JavaScript, Cropper.js, Leaflet |
-| AI / ML | EasyOCR (PyTorch), Groq API (`openai/gpt-oss-120b`) |
+| AI / ML | Tesseract.js in the browser (optional EasyOCR on the server), Groq API (`openai/gpt-oss-120b`) |
 | Matching | Custom index: exact, prefix, ingredient and fuzzy (difflib) lookup tables |
 | Data | Pandas, NumPy, OpenStreetMap (Overpass API) |
 
@@ -160,7 +161,7 @@ Khurakh
 │   ├── services
 │   │   ├── matcher.py         # medicine search and strip identification
 │   │   ├── dataset.py         # loads the catalogue, maps column names
-│   │   ├── ocr_service.py     # EasyOCR: reads text lines from photos
+│   │   ├── ocr_service.py     # optional server-side EasyOCR (requirements-ocr.txt)
 │   │   ├── ai.py              # Groq: medicine lookup and chat
 │   │   ├── places.py          # Find care: search and distance sorting
 │   │   ├── stores.py          # Pharmacy & Labs: filters, distance, open now
@@ -216,7 +217,7 @@ Khurakh
 
 # ⚙️ Installation
 
-You need **Python 3.12**. EasyOCR needs PyTorch, which has no build for newer Python versions yet.
+You need **Python 3.12** (3.11–3.12 are tested; the optional server scanner needs PyTorch, which has no build for newer versions yet).
 
 ## 1️⃣ Clone the repository
 
@@ -248,7 +249,9 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-This downloads PyTorch (about 1 GB), so it takes a few minutes.
+That's all the website needs (about 170 MB): strip photos are read in the browser with Tesseract.js.
+
+Optional: `pip install -r requirements-ocr.txt` adds the server-side scanner (EasyOCR and PyTorch, about 1 GB). It's only needed for the `/upload` endpoint and the accuracy test (`backend/tests/evaluate.py`).
 
 ## 4️⃣ Add your Groq API key
 
@@ -272,13 +275,21 @@ cd backend
 python -m uvicorn api:app --reload
 ```
 
-Wait for `Application startup complete` (about 15 seconds while it loads 2.2 lakh medicines and the OCR model), then open:
+Wait for `Application startup complete` (a few seconds while it loads 2.2 lakh medicines), then open:
 
 ```
 http://127.0.0.1:8000
 ```
 
-The backend serves both the website and the API, so there's no separate frontend server. The first scan downloads EasyOCR's model files, so it's slower than later scans.
+The backend serves both the website and the API, so there's no separate frontend server. The first scan downloads the in-browser text reader (a few MB), so it's slower than later scans.
+
+---
+
+# 🌐 Deploying (free)
+
+**Recommended: Render.** Free, no credit card, no server to manage, and it redeploys on every push to `main`. The whole setup is in `render.yaml`; follow [deploy/render/README.md](deploy/render/README.md) (about 10 minutes). The free plan sleeps after about 15 minutes without visitors, so the first visit after that takes about a minute.
+
+Alternatives, also in `deploy/`: an Oracle Cloud "Always Free" server ([deploy/oracle/README.md](deploy/oracle/README.md); free forever but needs a card for verification and more setup) and Hugging Face Spaces (`deploy/huggingface`; free accounts can no longer run it).
 
 ---
 
@@ -299,7 +310,8 @@ The link only works while your computer and the backend are running. Everyone us
 |---|---|---|
 | GET | `/health` | Status, number of medicines, AI model |
 | GET | `/search?query=dolo 650` | Search by brand, strength, ingredient or typo; AI fallback if not found |
-| POST | `/upload` | Scan a strip photo (multipart form field `file`, image up to 10 MB) |
+| POST | `/identify` | Identify a medicine from text read off a strip: `{"lines": ["Paracetamol Tablets IP 650 mg", "Genericart"]}` (used by the website) |
+| POST | `/upload` | Scan a strip photo on the server (multipart field `file`, image up to 10 MB). Only where `requirements-ocr.txt` is installed |
 | GET | `/classes` | Medicine categories with counts |
 | GET | `/class?name=CARDIAC` | Medicines in a category |
 | GET | `/cities` | Cities available in Find care, with counts |

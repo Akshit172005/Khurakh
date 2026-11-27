@@ -1,10 +1,9 @@
-# Khurakh backend. Use Python 3.12 (PyTorch, needed by EasyOCR, has no 3.15 build yet).
+# Khurakh website (about 300 MB of memory). Strip photos are read in the
+# browser with Tesseract.js, so no OCR model is needed here.
+# For the optional server-side scanner, install requirements-ocr.txt instead.
 fastapi==0.165.0
 uvicorn==0.54.0
 python-multipart==0.0.34
 pandas==3.1.1
 numpy==2.5.5
 openai==3.58.0
-easyocr==1.7.2
-opencv-python==5.1.0.95
-Pillow==13.0.0

@@ -7,9 +7,9 @@
 
 FROM python:3.12-slim
 
-# OpenCV (used by EasyOCR) needs these system libraries; git fetches the code.
+# git fetches the code.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends git libgl1 libglib2.0-0 \
+ && apt-get install -y --no-install-recommends git \
  && rm -rf /var/lib/apt/lists/*
 
 # Hugging Face runs Spaces as user 1000.
@@ -23,16 +23,12 @@ ENV HOME=/home/user \
     FORWARDED_ALLOW_IPS=*
 WORKDIR /home/user
 
-# 1. Packages (cached until requirements.txt changes). CPU-only PyTorch is
-#    far smaller than the default build.
+# 1. Packages (cached until requirements.txt changes). Strip photos are read
+#    in the browser, so no OCR model or PyTorch is installed.
 COPY --chown=user requirements.txt /tmp/requirements.txt
-RUN pip install --no-cache-dir --user torch torchvision --index-url https://download.pytorch.org/whl/cpu \
- && pip install --no-cache-dir --user -r /tmp/requirements.txt
+RUN pip install --no-cache-dir --user -r /tmp/requirements.txt
 
-# 2. EasyOCR's English model, so the first scan isn't slow.
-RUN python -c "import easyocr; easyocr.Reader(['en'], gpu=False)"
-
-# 3. The app at the commit that was pushed (COMMIT changes on every deploy,
+# 2. The app at the commit that was pushed (COMMIT changes on every deploy,
 #    so this step always runs again). The GitHub repo is private: the build
 #    reads a read-only token from the Space secret GITHUB_TOKEN. It is used
 #    only for this download and is not stored in the image or in git config.
