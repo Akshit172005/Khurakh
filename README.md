@@ -287,10 +287,7 @@ The backend serves both the website and the API, so there's no separate frontend
 
 # 🌐 Deploying (free)
 
-**Recommended: Render.** Free, no credit card, no server to manage, and it redeploys on every push to `main`. The whole setup is in `render.yaml`; follow [deploy/render/README.md](deploy/render/README.md) (about 10 minutes). The free plan sleeps after about 15 minutes without visitors, so the first visit after that takes about a minute.
-
-Alternatives, also in `deploy/`: an Oracle Cloud "Always Free" server ([deploy/oracle/README.md](deploy/oracle/README.md); free forever but needs a card for verification and more setup) and Hugging Face Spaces (`deploy/huggingface`; free accounts can no longer run it).
-
+Khurakh is set up for **Render**: free, no credit card, no server to manage, and it redeploys on every push to `main`. The whole setup is in `render.yaml`; follow [deploy/render/README.md](deploy/render/README.md) (about 10 minutes). The free plan sleeps after about 15 minutes without visitors, so the first visit after that takes about a minute.
 ---
 
 # 🔗 Sharing With a Friend (No Deployment)
