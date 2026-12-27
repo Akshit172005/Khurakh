@@ -13,16 +13,16 @@ const MAX_COMPARE = 4;
 const POPULAR = ["Dolo 650", "Crocin", "Pan 40", "Azithral 500", "Combiflam"];
 
 const CATEGORY_INFO = {
-    "PAIN ANALGESICS": { label: "Pain & fever", emoji: "🤕" },
-    "ANTI INFECTIVES": { label: "Infections", emoji: "🦠" },
-    "RESPIRATORY": { label: "Cough, cold & breathing", emoji: "🫁" },
-    "CARDIAC": { label: "Heart & blood pressure", emoji: "❤️" },
-    "NEURO CNS": { label: "Brain & nerves", emoji: "🧠" },
-    "GASTRO INTESTINAL": { label: "Stomach & digestion", emoji: "🍽️" },
-    "DERMA": { label: "Skin care", emoji: "🧴" },
-    "OPHTHAL": { label: "Eye care", emoji: "👁️" },
-    "VITAMINS MINERALS NUTRIENTS": { label: "Vitamins & supplements", emoji: "💊" },
-    "ANTI DIABETIC": { label: "Diabetes", emoji: "🩸" },
+    "PAIN ANALGESICS": { label: "Pain & fever", emoji: "🤕", tone: "#c2410c" },
+    "ANTI INFECTIVES": { label: "Infections", emoji: "🦠", tone: "#0a7a4b" },
+    "RESPIRATORY": { label: "Cough, cold & breathing", emoji: "🫁", tone: "#0b7285" },
+    "CARDIAC": { label: "Heart & blood pressure", emoji: "❤️", tone: "#c01c1c" },
+    "NEURO CNS": { label: "Brain & nerves", emoji: "🧠", tone: "#5b2bc9" },
+    "GASTRO INTESTINAL": { label: "Stomach & digestion", emoji: "🍽️", tone: "#9a5b00" },
+    "DERMA": { label: "Skin care", emoji: "🧴", tone: "#b0266b" },
+    "OPHTHAL": { label: "Eye care", emoji: "👁️", tone: "#0a4fd6" },
+    "VITAMINS MINERALS NUTRIENTS": { label: "Vitamins & supplements", emoji: "💊", tone: "#4d7c0f" },
+    "ANTI DIABETIC": { label: "Diabetes", emoji: "🩸", tone: "#3b4cca" },
     "UROLOGY": { label: "Kidney & urinary", emoji: "💧" },
     "ANTI NEOPLASTICS": { label: "Cancer care", emoji: "🎗️" },
     "BLOOD RELATED": { label: "Blood related", emoji: "🩸" },
@@ -83,7 +83,7 @@ const STORE_META = {
     blood_bank: { label: "Blood bank", plural: "Blood banks", icon: "🩸" },
 };
 const RADII = [1, 2, 5, 10];
-const CARE_COLORS = { hospital: "#d92d20", clinic: "#0b7a6a", doctors: "#6d4bd8", dentist: "#1d5fb8", pharmacy: "#2f7a2f" };
+const CARE_COLORS = { hospital: "#c01c1c", clinic: "#0a4fd6", doctors: "#5b2bc9", dentist: "#0b7285", pharmacy: "#0a7a4b" };
 
 /* ---------------- state ---------------- */
 const state = {
@@ -94,6 +94,9 @@ const state = {
     current: load("khurakh.current", null, sessionStorage),
     categories: null,
     chatBusy: false,
+    chat: load("khurakh.chat", [], sessionStorage),
+    about: load("khurakh.about", { age: "", pregnant: false, conditions: "", medicines: "" }, sessionStorage),
+    listening: null,
     cropper: null,
     stream: null,
     scanFile: null,
@@ -210,6 +213,8 @@ function showPage(name) {
     $(".header-search").hidden = name === "home";
     if (name !== "results") $$("[data-search-form] input").forEach((i) => { i.value = ""; });
     if (name !== "scan") stopCamera();
+    if (name !== "ask") stopListening();
+    document.body.classList.toggle("on-ask", name === "ask");
     updateTray(name);
     window.scrollTo(0, 0);
 }
@@ -221,7 +226,12 @@ function route() {
         case "category": return arg ? runCategory(arg) : go("#/browse");
         case "medicine": return renderDetail();
         case "scan": showPage("scan"); return resetScan();
-        case "ask": showPage("ask"); if (arg) askQuestion(arg, true); return $("[data-chat-form] input").focus();
+        case "ask":
+            showPage("ask");
+            if (arg) askQuestion(arg, true); else renderChat();
+            // On phones, don't open the keyboard over the suggestions.
+            if (matchMedia("(pointer: fine)").matches) $("[data-chat-form] textarea").focus();
+            return;
         case "compare": showPage("compare"); return renderCompare();
         case "browse": showPage("browse"); return renderCategories();
         case "care": showPage("care"); return openCare(arg);
@@ -240,9 +250,11 @@ function renderHome() {
         `<button type="button" class="chip" data-search="${esc(q)}">${recent.length ? ICON.clock : ""}${esc(q)}</button>`
     ).join("");
 
+    $("[data-home-asks]").innerHTML = askChips(ASK_STARTERS.slice(0, 2).concat(ASK_STARTERS[3]));
+
     $("[data-concerns]").innerHTML = HOME_CONCERNS.map((key) => {
         const info = catInfo(key);
-        return `<a class="concern" href="#/category/${encodeURIComponent(key)}">
+        return `<a class="concern" style="--tone:${info.tone || "#0a4fd6"}" href="#/category/${encodeURIComponent(key)}">
             <span class="concern-emoji" aria-hidden="true">${info.emoji}</span>${esc(info.label)}</a>`;
     }).join("");
 }
@@ -433,7 +445,7 @@ function resultCard(med, i) {
     const uses = clean(med.uses).replace(/\s+/g, " ");
     const comp = clean(med.composition);
     const added = inCompare(med);
-    const top = i === 0 && med.source === "database" && state.resultsKey.startsWith("s:") && state.results.length > 1
+    const top = i === 0 && med.source === "database" && med.score >= 85 && state.resultsKey.startsWith("s:") && state.results.length > 1
         ? `<span class="badge badge-top">Best match</span>` : "";
     return `
     <article class="result" data-open="${i}" tabindex="0" role="button" aria-label="View ${esc(med.name)}">
@@ -527,6 +539,7 @@ function renderDetail() {
                 <a class="btn btn-outline" href="#/care/${encodeURIComponent(specialist)}">🩺 Find a ${esc(specialist.toLowerCase())} near you</a>
                 <a class="btn btn-outline" href="#/pharmacy/pharmacy">💊 Find a pharmacy near you</a>
             </div>
+            ${med.strength_unclear ? `<div class="note"><span>⚠️</span><span><b>Check the strength on your strip.</b> We recognised the brand but couldn’t read its strength, so your medicine may be a different strength from this one.</span></div>` : ""}
             ${med.habit_forming ? `<div class="note"><span>⚠️</span><span><b>Habit forming.</b> Take only as prescribed and don’t stop suddenly without your doctor’s advice.</span></div>` : ""}
             ${isAI ? `<div class="note note-ai"><span>✦</span><span>This medicine isn’t in our catalogue, so this summary was written by AI. It may be incomplete or wrong. Please confirm with a pharmacist.</span></div>` : ""}
         </div>
@@ -635,7 +648,7 @@ async function renderCategories() {
     }
     box.innerHTML = state.categories.map((c) => {
         const info = catInfo(c.name);
-        return `<a class="category" href="#/category/${encodeURIComponent(c.name)}">
+        return `<a class="category" style="--tone:${info.tone || "#0a4fd6"}" href="#/category/${encodeURIComponent(c.name)}">
             <span class="concern-emoji" aria-hidden="true">${info.emoji}</span>
             <span><strong>${esc(info.label)}</strong><span class="muted">${c.count.toLocaleString()} medicines</span></span></a>`;
     }).join("");
@@ -878,13 +891,16 @@ function renderCareControls() {
     }
 }
 
-async function loadPlaces() {
+const PLACES_PER_PAGE = 60;
+
+async function loadPlaces(more = false) {
     const c = state.care;
     const list = $("[data-care-list]");
-    list.innerHTML = skeletons(3);
+    c.limit = more ? c.limit + PLACES_PER_PAGE : PLACES_PER_PAGE;
+    if (!more) list.innerHTML = skeletons(3);
     $("[data-care-count]").textContent = "";
 
-    const params = new URLSearchParams({ limit: "60" });
+    const params = new URLSearchParams({ limit: c.limit });
     if (c.lat !== null) { params.set("lat", c.lat); params.set("lon", c.lon); } else if (c.city) params.set("city", c.city);
     if (c.category) params.set("category", c.category);
     if (c.q) params.set("q", c.q);
@@ -906,6 +922,7 @@ async function loadPlaces() {
             data = await api(`/places?${params}`);
         }
         state.places = data.results || [];
+        state.placesTotal = data.total;
         const where = c.lat !== null ? "near you" : `in ${c.city}`;
         const shown = state.places.length < data.total ? `Showing ${state.places.length} of ${data.total.toLocaleString()}` : `${data.total.toLocaleString()} found`;
         $("[data-care-count]").textContent = `${shown} ${where}.${note}`;
@@ -916,7 +933,21 @@ async function loadPlaces() {
     }
 }
 
+// First number that can be dialled, as +91…, or "". Listings mix landlines
+// without an area code, several numbers in one field, and incomplete numbers.
+function dialable(phone, city) {
+    for (const part of String(phone || "").split(/[;,/]/)) {
+        let d = part.replace(/\D/g, "").replace(/^0+/, "");
+        if (d.startsWith("1800") && d.length >= 10) return d;
+        if (d.length > 10 && d.startsWith("91")) d = d.slice(2).replace(/^0+/, "");
+        if (d.length === 8 && city === "Delhi") d = "11" + d;
+        if (d.length === 10) return "+91" + d;
+    }
+    return "";
+}
+
 function placeCard(p, i) {
+    const phone = dialable(p.phone, p.city);
     const label = CARE_LABELS[p.category] || p.category;
     const addr = [p.address, p.postcode && `PIN ${p.postcode}`].filter(Boolean).join(" · ");
     const directions = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
@@ -935,6 +966,7 @@ function placeCard(p, i) {
         ${p.opening_hours ? `<p>🕒 ${esc(p.opening_hours)}</p>` : ""}
         <div class="place-actions">
             <a class="btn btn-primary btn-sm" href="${directions}" target="_blank" rel="noopener">Directions ↗</a>
+            ${phone ? `<a class="btn btn-outline btn-sm" href="tel:${phone}">📞 ${phone}</a>` : ""}
             ${website ? `<a class="btn btn-ghost btn-sm" href="${esc(website)}" target="_blank" rel="noopener">Website ↗</a>` : ""}
         </div>
     </article>`;
@@ -951,7 +983,8 @@ function renderPlaces() {
                 <div class="state-actions"><a class="btn btn-primary" href="${mapsSearchUrl(state.care.specialist || "hospital")}" target="_blank" rel="noopener">Search Google Maps ↗</a></div>
             </div>`;
     } else {
-        list.innerHTML = state.places.map(placeCard).join("");
+        list.innerHTML = state.places.map(placeCard).join("")
+            + (state.places.length < state.placesTotal ? `<button type="button" class="btn btn-outline" data-care-more>Show more</button>` : "");
     }
     renderMap();
 }
@@ -1260,50 +1293,181 @@ document.addEventListener("submit", (e) => {
 });
 
 /* ---------------- chat ---------------- */
-function addMessage(role, html) {
+const ASK_STARTERS = [
+    "What is Dolo 650 used for?",
+    "Can I take ibuprofen on an empty stomach?",
+    "Which medicines should not be taken together?",
+    "बुखार में कौन सी दवा सुरक्षित है?",
+];
+const EMPTY_ABOUT = { age: "", pregnant: false, conditions: "", medicines: "" };
+const AVATAR = `<span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>`;
+
+const askChips = (items) => items.map((q) =>
+    `<button type="button" class="chip" data-ask="${esc(q)}">${esc(q)}</button>`).join("");
+
+function helpCard(help) {
+    return `
+    <div class="help-card" role="alert">
+        <h3>${esc(help.title)}</h3>
+        <p>${esc(help.text)}</p>
+        <div class="help-calls">${help.calls.map((c) =>
+            `<a class="btn" href="tel:${esc(c.number)}">📞 ${esc(c.label)}: <b>${esc(c.number.replace(/^1800(\d{3})(\d{3})$/, "1800 $1 $2"))}</b></a>`).join("")}</div>
+    </div>`;
+}
+
+function answerExtras(m, i, last) {
+    const meds = (m.medicines || []).map((med, j) => `
+        <button type="button" class="med-link" data-chat-med="${i}:${j}">
+            <span><b>${esc(med.name)}</b><small>${esc(clean(med.uses) || clean(med.composition) || "See details")}</small></span>
+            <span aria-hidden="true">→</span>
+        </button>`).join("");
+    const doctor = SPECIALISTS[m.specialist] !== undefined
+        ? `<a class="btn btn-green btn-sm" href="#/care/${encodeURIComponent(m.specialist)}">🩺 Find a ${esc(m.specialist.toLowerCase())}</a>` : "";
+    const listen = "speechSynthesis" in window && !m.error
+        ? `<button type="button" class="btn btn-ghost btn-sm" data-listen="${i}">🔊 Listen</button>` : "";
+    const retry = m.error && last ? `<button type="button" class="btn btn-outline btn-sm" data-action="chat-retry">Try again</button>` : "";
+    return (meds ? `<div class="med-links">${meds}</div>` : "")
+        + (doctor || listen || retry ? `<div class="msg-actions">${doctor}${retry}${listen}</div>` : "")
+        + (last && m.follow_ups?.length ? `<div class="chips follow-ups">${askChips(m.follow_ups)}</div>` : "");
+}
+
+function renderChat() {
     const log = $("[data-chat-log]");
-    const row = document.createElement("div");
-    row.className = `msg ${role}`;
-    row.innerHTML = `<div class="bubble">${html}</div>`;
-    log.appendChild(row);
-    log.scrollTop = log.scrollHeight;
-    return row;
+    const chat = state.chat;
+    $("[data-new-chat]").hidden = !chat.length;
+    log.innerHTML = chat.length ? "" : `
+        <div class="msg bot">${AVATAR}<div class="msg-body"><div class="bubble">
+            <p><strong>Namaste! 👋 How can I help?</strong></p>
+            <p>Ask me what a medicine is for, its side effects, or what to be careful about. I can’t diagnose you or prescribe a dose.</p>
+        </div></div></div>
+        <div class="starters"><p>Try asking</p><div class="chips">${askChips(ASK_STARTERS)}</div></div>`;
+    log.insertAdjacentHTML("beforeend", chat.map((m, i) => m.role === "user"
+        ? `<div class="msg user"><div class="bubble">${esc(m.content)}</div></div>`
+        : `<div class="msg bot">${AVATAR}<div class="msg-body">
+            ${m.help ? helpCard(m.help) : ""}
+            <div class="bubble">${m.error ? `<p>${esc(m.content)}</p>` : md(m.content)}</div>
+            ${answerExtras(m, i, i === chat.length - 1)}</div></div>`).join(""));
+    if (state.chatBusy) {
+        log.insertAdjacentHTML("beforeend",
+            `<div class="msg bot">${AVATAR}<div class="msg-body"><div class="bubble"><span class="typing" aria-label="Writing an answer"><i></i><i></i><i></i></span></div></div></div>`);
+    }
+    // Show the latest question at the top, so a long answer is read from its start.
+    const asked = $$(".msg.user", log).pop();
+    log.scrollTop = asked ? asked.offsetTop - 12 : 0;
+}
+
+function stopListening() { if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+
+function newChat() {
+    if (state.chatBusy) return;
+    stopListening();
+    state.chat = [];
+    save("khurakh.chat", state.chat, sessionStorage);
+    renderChat();
+    $("[data-chat-form] textarea").focus();
 }
 
 async function askQuestion(question, fromLink = false) {
-    question = String(question || "").trim();
+    question = String(question || "").trim().slice(0, 2000);
     if (!question || state.chatBusy) return;
     if (fromLink) history.replaceState(null, "", "#/ask");
+    stopListening();
 
+    const earlier = state.chat.filter((m) => !m.error).slice(-8).map((m) => ({ role: m.role, content: m.content.slice(0, 4000) }));
+    state.chat.push({ role: "user", content: question });
     state.chatBusy = true;
-    $("[data-suggestions]").hidden = true;
-    addMessage("user", esc(question));
-    const typing = addMessage("bot", `<span class="typing" aria-label="Thinking"><i></i><i></i><i></i></span>`);
+    renderChat();
 
+    let answer;
     try {
         const data = await api("/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message: question }),
+            body: JSON.stringify({ message: question, history: earlier, about: state.about }),
         });
-        const reply = String(data.reply || "");
-        if (data.error === "rate_limited") {
-            typing.querySelector(".bubble").innerHTML =
-                "You’ve asked a lot of questions in a short time. Please wait a minute and try again.";
-        } else if (!reply || reply.startsWith("Error:")) {
-            console.warn(reply);
-            typing.querySelector(".bubble").innerHTML =
-                "Sorry, the assistant isn’t available right now. Please try again in a moment.";
+        if (data.reply) {
+            answer = { content: data.reply, help: data.help, follow_ups: data.follow_ups, medicines: data.medicines, specialist: data.specialist };
         } else {
-            typing.querySelector(".bubble").innerHTML = md(reply);
+            answer = { error: true, help: data.help, content: data.error === "rate_limited"
+                ? "Lots of questions right now. Please wait a minute, then try again."
+                : "Sorry, I can’t answer just now. Please try again in a moment." };
         }
     } catch (err) {
         console.error(err);
-        typing.querySelector(".bubble").innerHTML = "I can’t reach the server. Make sure the backend is running.";
-    } finally {
-        state.chatBusy = false;
-        $("[data-chat-log]").scrollTop = $("[data-chat-log]").scrollHeight;
+        answer = { error: true, content: err.status === 429
+            ? "Lots of questions right now. Please wait a minute, then try again."
+            : "I can’t connect right now. Check your internet and try again. In an emergency, call 112." };
     }
+    state.chat.push({ role: "assistant", ...answer });
+    state.chat = state.chat.slice(-40);
+    state.chatBusy = false;
+    save("khurakh.chat", state.chat, sessionStorage);
+    renderChat();
+}
+
+function retryChat() {
+    if (state.chatBusy) return;
+    state.chat.pop();
+    const question = state.chat.pop();
+    if (question) askQuestion(question.content);
+}
+
+function listen(button) {
+    const speaking = speechSynthesis.speaking;
+    stopListening();
+    $$("[data-listen]").forEach((b) => { b.textContent = "🔊 Listen"; });
+    if (speaking && state.listening === button.dataset.listen) { state.listening = null; return; }
+    const text = state.chat[+button.dataset.listen].content.replace(/\*\*|^\s*[-*•]\s+/gm, "");
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = /[\u0900-\u097F]/.test(text) ? "hi-IN" : "en-IN";
+    speech.onend = () => { button.textContent = "🔊 Listen"; };
+    state.listening = button.dataset.listen;
+    button.textContent = "⏹ Stop";
+    speechSynthesis.speak(speech);
+}
+
+/* Who the medicine is for: optional, kept for this tab only */
+function renderAbout() {
+    const a = state.about;
+    const parts = [{ child: "Child", adult: "Adult", senior: "Over 60" }[a.age], a.pregnant && "Pregnant or breastfeeding", a.conditions, a.medicines && `Takes ${a.medicines}`].filter(Boolean);
+    $("[data-about-summary]").textContent = parts.join(" · ") || "Optional. Makes answers safer.";
+}
+
+function setupAbout() {
+    const form = $("[data-about-form]");
+    const fill = () => {
+        form.age.value = state.about.age;
+        form.pregnant.checked = state.about.pregnant;
+        form.conditions.value = state.about.conditions;
+        form.medicines.value = state.about.medicines;
+        renderAbout();
+    };
+    form.addEventListener("input", () => {
+        state.about = { age: form.age.value, pregnant: form.pregnant.checked, conditions: form.conditions.value.trim(), medicines: form.medicines.value.trim() };
+        save("khurakh.about", state.about, sessionStorage);
+        renderAbout();
+    });
+    form.addEventListener("submit", (e) => e.preventDefault());
+    $('[data-action="clear-about"]').addEventListener("click", () => {
+        state.about = { ...EMPTY_ABOUT };
+        save("khurakh.about", state.about, sessionStorage);
+        form.reset();
+        fill();
+    });
+    fill();
+    // Open beside the chat on wide screens, tucked away above it on small ones.
+    const wide = matchMedia("(min-width: 961px)");
+    const place = () => { $("[data-about-box]").open = wide.matches; };
+    wide.addEventListener("change", place);
+    place();
+
+    const box = $("[data-chat-form] textarea");
+    const grow = () => { box.style.height = "auto"; box.style.height = `${Math.min(box.scrollHeight + 3, 140)}px`; };
+    box.addEventListener("input", grow);
+    box.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); box.form.requestSubmit(); }
+    });
+    box.form.addEventListener("submit", () => setTimeout(grow));
 }
 
 /* ---------------- events ---------------- */
@@ -1320,13 +1484,14 @@ document.addEventListener("submit", (e) => {
         const input = form.message;
         const q = input.value.trim();
         if (!q) return;
+        if (state.chatBusy) return;
         input.value = "";
         askQuestion(q);
     }
 });
 
 document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-search],[data-compare],[data-open],[data-remove],[data-ask],[data-action]");
+    const t = e.target.closest("[data-search],[data-compare],[data-open],[data-remove],[data-ask],[data-listen],[data-chat-med],[data-action]");
     if (!t) return;
 
     if (t.dataset.search !== undefined) {
@@ -1347,7 +1512,14 @@ document.addEventListener("click", (e) => {
         persistCompare();
         renderCompare();
     } else if (t.dataset.ask !== undefined) {
-        askQuestion(t.dataset.ask);
+        if (parseHash().page === "ask") askQuestion(t.dataset.ask);
+        else go(`#/ask/${encodeURIComponent(t.dataset.ask)}`);
+    } else if (t.dataset.listen !== undefined) {
+        listen(t);
+    } else if (t.dataset.chatMed !== undefined) {
+        const [i, j] = t.dataset.chatMed.split(":");
+        const med = state.chat[i]?.medicines?.[j];
+        if (med) openMedicine(med);
     } else {
         switch (t.dataset.action) {
             case "toggle-current": toggleCompare(state.current); renderDetail(); break;
@@ -1358,6 +1530,8 @@ document.addEventListener("click", (e) => {
             case "reset-scan": resetScan(); break;
             case "scan": runScan(); break;
             case "retry": route(); break;
+            case "new-chat": newChat(); break;
+            case "chat-retry": retryChat(); break;
             case "ai-search": loadAiSummary(); break;
             case "back": if (history.length > 1) history.back(); else go("#/"); break;
         }
@@ -1368,6 +1542,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("click", (e) => {
     const city = e.target.closest("[data-care-city]");
     const cat = e.target.closest("[data-care-cat]");
+    if (e.target.closest("[data-care-more]")) return loadPlaces(true);
     const place = e.target.closest("[data-place]");
     if (city) {
         state.care.city = city.dataset.careCity;
@@ -1411,6 +1586,7 @@ function setupDropzone() {
 window.addEventListener("hashchange", route);
 document.addEventListener("DOMContentLoaded", () => {
     setupDropzone();
+    setupAbout();
     persistCompare();
     route();
 });

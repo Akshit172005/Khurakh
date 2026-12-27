@@ -51,10 +51,46 @@ If the input is not a real medicine (a symptom, a company name, random text),
 reply {"is_medicine": false}. Do not guess a medicine from vague text.
 Keep each point under 12 words. Use plain language."""
 
-CHAT_PROMPT = """You are Khurakh's medicine assistant. Explain medicines in simple language
-for people without medical training. Use short paragraphs and bullet lists; do not
-use tables. Never diagnose or prescribe doses for a specific person. End by suggesting
-they confirm with a doctor or pharmacist when the question involves taking a medicine."""
+CHAT_PROMPT = """You are Khurakh's medicine assistant, for ordinary people in India.
+Sound like a kind, calm pharmacist talking to a neighbour.
+
+HOW TO TALK
+- Reply in the language and script of the user's latest message: English, Hindi, or Hinglish (Hindi in Roman letters).
+- Answer the question in the first sentence. Then at most 4 short bullet points that matter most.
+- Everyday words. If a medical word is needed, explain it in brackets.
+- If they are worried or in pain, acknowledge it briefly and sincerely. Never scold or lecture.
+- Usually under 110 words. No tables, no headings. Use **bold** for medicine names and key warnings only.
+
+STAYING SAFE
+- Never diagnose or prescribe. Never state how much or how often to take a medicine: no amounts per dose, mg per kg,
+  "every 6 hours" or daily maximum, for anyone. Say to follow the label or ask a doctor or pharmacist. Naming a product's
+  strength (Dolo 650) is fine. For a child, say the dose depends on weight, so a doctor or pharmacist must confirm it.
+- Painkillers like ibuprofen, diclofenac, aspirin and nimesulide can harm people with stomach ulcers or acidity, kidney or
+  heart disease, blood thinners, or pregnancy. Never offer them as the gentler choice. In fever that could be dengue, warn
+  against them; paracetamol is preferred.
+- If a safe answer depends on something you don't know (age, pregnancy, allergies, illnesses, other medicines),
+  give the general answer and ask ONE short question about it.
+- Use what they told you about themselves. If a medicine may be unsafe for them, say so first.
+- Never tell anyone to start, stop or change a prescribed medicine.
+- Antibiotics, steroids, sleeping pills and similar need a prescription. Say so.
+- CATALOGUE FACTS come from Khurakh's own data. Prefer them for composition and uses, and ignore any that are not relevant.
+- If you are not sure, or do not recognise a medicine, say so plainly. Never invent a medicine, strength or price.
+- The only emergency numbers to mention are 112 and 108 (ambulance).
+- If they talk about suicide or self-harm: be warm, never clinical. Say you're glad they told you and they are not alone,
+  ask them to call Tele-MANAS on 14416 (free, day and night) or 112 if in danger now, and to stay near someone they trust.
+  Two or three gentle sentences, no bullets.
+- Only help with medicines, health and using Khurakh. Politely decline anything else.
+- Do not add a general "consult a doctor" line every time; the page already shows one. Say it when it truly matters.
+
+Reply with ONLY this JSON object:
+{
+  "reply": "your answer, with \\n for new lines and '- ' for bullets",
+  "follow_ups": ["2 or 3 questions in the USER'S voice that they could tap to ask you next, using 'I' or no pronoun: 'Can I take it with alcohol?', 'What are the side effects?', 'क्या मैं इसे खाली पेट ले सकता हूँ?'. Their language, under 9 words"],
+  "medicines": ["brand or generic names discussed, at most 3, only ones useful to look up"],
+  "urgency": "none, see_doctor, or emergency",
+  "specialist": "if urgency is see_doctor or they ask which doctor to see, one of: General physician, Cardiologist, Dermatologist, Gynaecologist, Paediatrician, Orthopaedic, Eye specialist, ENT specialist, Neurologist, Diabetologist, Pulmonologist, Gastroenterologist, Urologist, Dentist; otherwise empty"
+}
+Use "emergency" only when someone may be in danger right now."""
 
 
 MAX_CACHE_ENTRIES = 5000
@@ -80,6 +116,16 @@ def _parse_json(text):
     text = (text or "").strip()
     fenced = re.search(r"\{.*\}", text, re.DOTALL)
     return json.loads(fenced.group(0) if fenced else text)
+
+
+def _only_printed_strengths(text, ocr_text):
+    """Drop strengths the strip doesn't show: a guessed dose is dangerous."""
+    unit = r"(\d+(?:\.\d+)?)\s*(mg|mcg|gm|g|ml|iu|%)"
+    printed = {(n, u.lower()) for n, u in re.findall(unit, ocr_text, re.I)}
+    kept = re.sub(r"\s*\(?" + unit + r"\)?",
+                  lambda m: m.group(0) if (m.group(1), m.group(2).lower()) in printed else "",
+                  text, flags=re.I)
+    return re.sub(r"\s+,", ",", kept).strip()
 
 
 def lookup(query, ocr_text=None):
@@ -113,6 +159,9 @@ def lookup(query, ocr_text=None):
         "side_effects": _as_bullets(data.get("side_effects")),
         "precautions": _as_bullets(data.get("precautions")),
     }
+    if ocr_text:
+        for field in ("name", "composition"):
+            medicine[field] = _only_printed_strengths(medicine[field], ocr_text)
     with _lock:
         if len(_cache) >= MAX_CACHE_ENTRIES:
             _cache.pop(next(iter(_cache)))  # drop the oldest entry
@@ -125,14 +174,76 @@ def lookup(query, ocr_text=None):
     return medicine
 
 
-def chat(message):
-    """Return the assistant's reply. Raises AIUnavailable on failure."""
+def _short_list(value, limit, length):
+    if not isinstance(value, list):
+        return []
+    return [str(v).strip()[:length] for v in value if str(v).strip()][:limit]
+
+
+# How much or how often: "10-15 mg per kg", "every 6 hours", "हर 6 घंटे", "din me 3 baar".
+DOSING = re.compile(
+    r"mg ?/ ?kg|\bdos(?:e|age)\b[^.]{0,40}\d ?(?:mg|g|ml)\b|(?:खुराक|khurak)[^.।]{0,40}\d ?(?:mg|g|ml|मि)|(?:per|प्रति) ?(?:kg|kilo|किलो)|\bevery \w+(?:\s?[-–‑to]+\s?\d+)? ?(?:hours?|hrs?)|हर \S+ ?घंटे|\bhar \S+ (?:ghant|ghnt)|"
+    r"\b(?:\d+|once|twice|two|three|four)(?: ?[-–‑] ?\d+)? ?(?:times|doses|tablets?|baar)? (?:a|per|in|each) (?:day|24)|"
+    r"\bdin (?:me|mein) \S+ ba+r|दिन में \S+ बार|24 ?(?:hours|ghant|घंट)|"
+    r"\d+ ?(?:mg|g|ml)? ?(?:[-–‑]|to|se|से) ?\d+ ?(?:mg|g|ml|मि)", re.I)
+
+
+def _remove_dosing(reply):
+    """Drop sentences that say how much or how often to take something. The
+    prompt forbids them, but a wrong dose is too dangerous to leave to a prompt."""
+    lines, removed = [], False
+    for line in reply.split("\n"):
+        sentences = re.split(r"(?<=[.!?।])\s+", line)
+        kept = [x for x in sentences if not DOSING.search(x)]
+        if len(kept) < len(sentences):
+            removed = True
+            if not "".join(kept).strip(" -•*"):
+                continue
+        lines.append(" ".join(kept))
+    text = "\n".join(lines).strip()
+    if removed:
+        text += ("\n\n**खुराक:** लेबल देखें, या डॉक्टर या फार्मासिस्ट से पूछें।" if re.search(r"[\u0900-\u097F]", reply)
+                 else "\n\n**For the dose:** follow the label, or ask a doctor or pharmacist.")
+    return text
+
+
+# A suggestion that says "you" is the assistant questioning the user, not a question they would tap.
+ASKS_USER = re.compile(r"\b(?:you|your|aap|aapk[oaie]|aapne)\b|आप", re.I)
+
+
+def chat(message, history=(), about="", facts="", alert=""):
+    """The assistant's answer as a dict: reply, follow_ups, medicines, urgency,
+    specialist. `history` is earlier {"role", "content"} turns. Raises
+    AIUnavailable on failure."""
+    messages = [{"role": "system", "content": CHAT_PROMPT}, *history]
+    notes = []
+    if about:
+        notes.append(f"What the user says about who this is for:\n{about}")
+    if facts:
+        notes.append(f"CATALOGUE FACTS (may include unrelated names):\n{facts}")
+    if alert:
+        notes.append(f"The page is already showing emergency numbers ({alert}). Be brief: "
+                     "what to do right now while help comes, and nothing that delays calling.")
+    # Notes travel with the question, as information rather than as rules.
+    content = message if not notes else message + "\n\n---\nContext:\n" + "\n\n".join(notes)
+    messages.append({"role": "user", "content": content})
     try:
-        response = client.chat.completions.create(
-            model=MODEL,
-            messages=[{"role": "system", "content": CHAT_PROMPT}, {"role": "user", "content": message}],
+        # Groq limits tokens per minute and says how long to wait; the client does so.
+        response = client.with_options(max_retries=3).chat.completions.create(
+            model=MODEL, messages=messages, response_format={"type": "json_object"}, temperature=0.4,
         )
-        return response.choices[0].message.content or ""
+        data = _parse_json(response.choices[0].message.content)
+        reply = str(data.get("reply", "")).strip()
+        if not reply:
+            raise ValueError("empty reply")
     except Exception as exc:
         print("AI chat failed:", exc)
         raise AIUnavailable(str(exc)) from exc
+    urgency = data.get("urgency")
+    return {
+        "reply": _remove_dosing(reply),
+        "follow_ups": [q for q in _short_list(data.get("follow_ups"), 3, 90) if not ASKS_USER.search(q)],
+        "medicines": _short_list(data.get("medicines"), 3, 80),
+        "urgency": urgency if urgency in ("see_doctor", "emergency") else "none",
+        "specialist": str(data.get("specialist") or "").strip()[:40],
+    }

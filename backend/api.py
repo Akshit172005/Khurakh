@@ -5,6 +5,7 @@ import math
 import os
 import re
 import tempfile
+from typing import Literal
 
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
@@ -28,13 +29,14 @@ if os.path.exists(_ENV_FILE):
 
 from services import ai  # noqa: E402
 from services.dataset import load_dataset  # noqa: E402
-from services.matcher import MedicineIndex, parse_ingredients  # noqa: E402
+from services.matcher import MedicineIndex, parse_ingredients, split_query  # noqa: E402
 try:  # Server-side OCR is optional: EasyOCR needs about 1 GB of memory.
     from services.ocr_service import read_lines  # noqa: E402
 except ImportError:
     read_lines = None
 from services.places import Places  # noqa: E402
-from services import security  # noqa: E402
+from services.everyday_words import EVERYDAY_WORDS  # noqa: E402
+from services import security, triage  # noqa: E402
 from services.stores import TYPES as STORE_TYPES, Stores  # noqa: E402
 
 # -------------------------------
@@ -259,6 +261,15 @@ def identify_text(request: Request, req: IdentifyRequest):
     return _identify(request, lines)
 
 
+def _strength_unclear(medicine, read_text):
+    """True when none of the product's strengths were read on the strip, so the
+    brand is right but it may be a different strength of it."""
+    strengths = set(re.findall(r"\d+(?:\.\d+)?", f"{medicine['name']} {medicine['composition']}"))
+    read = set(re.findall(r"\d+(?:\.\d+)?", read_text))
+    read |= {str(int(float(g) * 1000)) for g in re.findall(r"(\d+(?:\.\d+)?)\s*g(?:m|ram)?\b", read_text, re.I)}
+    return bool(strengths) and not strengths & read
+
+
 def _identify(request, lines):
     """Shared by /upload (server OCR) and /identify (browser OCR)."""
     read_text = " | ".join(lines)
@@ -268,6 +279,7 @@ def _identify(request, lines):
     found = index.identify(lines)
     if found["row"] is not None:
         medicine = row_payload(found["row"])
+        medicine["strength_unclear"] = _strength_unclear(medicine, read_text)
         return {"source": "database", "medicine": medicine, "confidence": found["confidence"], "read_text": read_text}
 
     brand_word = found["brand_word"]
@@ -352,14 +364,71 @@ def find_places(city: str = "", category: str = "", q: str = "", speciality: str
     lat, lon = _valid_coords(lat, lon)
     return places.search(city=_short(city) or None, category=category or None, q=_short(q) or None,
                          speciality=_short(speciality) or None, lat=lat, lon=lon,
-                         limit=max(1, min(limit, 200)))
+                         limit=max(1, min(limit, 1000)))
 
 
 # -------------------------------
 # CHAT
 # -------------------------------
+class ChatTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=4000)
+
+
+class AboutUser(BaseModel):
+    """Optional details about who the medicine is for. Never stored here."""
+    age: Literal["", "child", "adult", "senior"] = ""
+    pregnant: bool = False
+    conditions: str = Field("", max_length=200)
+    medicines: str = Field("", max_length=200)
+
+
 class ChatRequest(BaseModel):
     message: str = Field(max_length=2000)
+    history: list[ChatTurn] = Field(default_factory=list, max_length=40)
+    about: AboutUser = Field(default_factory=AboutUser)
+
+
+CHAT_MEMORY = 8  # earlier messages sent with each question
+AGES = {"child": "A child (under 18)", "adult": "An adult", "senior": "A person over 60"}
+
+def _about_text(about):
+    lines = [AGES.get(about.age, "")]
+    if about.pregnant:
+        lines.append("Pregnant or breastfeeding")
+    if about.conditions.strip():
+        lines.append(f"Health conditions or allergies: {about.conditions.strip()}")
+    if about.medicines.strip():
+        lines.append(f"Already takes: {about.medicines.strip()}")
+    return "\n".join(f"- {line}" for line in lines if line)
+
+
+def _catalogue_facts(text):
+    """Catalogue details for brands named in the text, to ground the answer."""
+    words, numbers = split_query(text)
+    facts, seen = [], set()
+    for word in words:
+        if len(word) < 4 or word in EVERYDAY_WORDS or word in seen or word not in index.by_base:
+            continue
+        seen.add(word)
+        for i, _ in index.search(" ".join([word, *numbers[:1]]), limit=1):
+            m = row_payload(i)
+            facts.append(f"- {m['name']}: contains {m['composition'] or 'not listed'}; used for {m['uses'] or 'not listed'}; "
+                         f"side effects {m['side_effects'] or 'not listed'}" + ("; habit forming" if m["habit_forming"] else ""))
+        if len(facts) == 3:
+            break
+    return "\n".join(facts)
+
+
+def _medicine_cards(names):
+    """Catalogue entries for medicines the assistant mentioned: confident matches only."""
+    cards, seen = [], set()
+    for name in names:
+        for i, score in index.search(name, limit=1):
+            if score >= CONFIDENT_MATCH and i not in seen:
+                seen.add(i)
+                cards.append(row_payload(i, score))
+    return cards
 
 
 @app.post("/chat")
@@ -367,12 +436,33 @@ def chat(request: Request, req: ChatRequest):
     message = req.message.strip()
     if not message:
         return {"reply": ""}
+    # Emergency numbers are worked out first, so they show even if the AI can't answer.
+    alert = triage.check(message)
+    help_card = triage.HELP.get(alert)
     if not security.check_ai_budget(request):
-        return {"reply": "", "error": "rate_limited"}
+        return {"reply": "", "error": "rate_limited", "help": help_card}
+    history = [{"role": t.role, "content": t.content[:1500]} for t in req.history[-CHAT_MEMORY:] if t.content.strip()]
+    earlier = next((t["content"] for t in reversed(history) if t["role"] == "user"), "")
     try:
-        return {"reply": ai.chat(message)}
+        answer = ai.chat(message, history=history, about=_about_text(req.about),
+                         facts=_catalogue_facts(f"{message} {req.about.medicines} {earlier}"),
+                         alert=help_card["title"] if help_card else "")
     except ai.AIUnavailable:
-        return {"reply": "", "error": "ai_unavailable"}
+        return {"reply": "", "error": "ai_unavailable", "help": help_card}
+    if not help_card and answer["urgency"] == "emergency":
+        help_card = triage.HELP["emergency"]
+    # Link only medicines the user named. One the AI brought up could open the wrong
+    # product: "hydrocortisone cream" for a rash once linked to an injection.
+    asked = set(re.findall(r"\w+", f"{earlier} {message}".lower())) - EVERYDAY_WORDS
+    named = [n for n in answer["medicines"] if n.split()[0].lower() in asked]
+    # In an emergency, show help only: no products or further browsing.
+    return {
+        "reply": answer["reply"],
+        "help": help_card,
+        "follow_ups": [] if help_card else answer["follow_ups"],
+        "medicines": [] if help_card else _medicine_cards(named),
+        "specialist": answer["specialist"] if not help_card else "",
+    }
 
 
 # -------------------------------
