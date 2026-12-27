@@ -1,7 +1,7 @@
 /* =========================================================
    Khurakh frontend
-   Hash routes: #/  #/search/<q>  #/category/<name>  #/medicine
-                #/scan  #/ask[/<question>]  #/compare  #/browse  #/about
+   Hash routes: #/  #/search/<q>  #/category/<name>  #/medicine/<name>
+                #/scan  #/ask[/<question>]  #/compare  #/browse  #/about  #/mymeds
    ========================================================= */
 
 // When the backend serves this page (port 8000 or a shared/forwarded link),
@@ -201,10 +201,14 @@ function go(hash) {
     if (location.hash === hash) route(); else location.hash = hash;
 }
 
+function decode(text) {
+    try { return decodeURIComponent(text); } catch { return text; }
+}
+
 function parseHash() {
     const raw = location.hash.replace(/^#\/?/, "");
     const [page, ...rest] = raw.split("/");
-    return { page: page || "home", arg: rest.length ? decodeURIComponent(rest.join("/")) : "" };
+    return { page: page || "home", arg: rest.length ? decode(rest.join("/")) : "" };
 }
 
 function showPage(name) {
@@ -215,6 +219,7 @@ function showPage(name) {
     if (name !== "scan") stopCamera();
     if (name !== "ask") stopListening();
     document.body.classList.toggle("on-ask", name === "ask");
+    $$(".tool-btn[href]").forEach((a) => a.classList.toggle("active", name === "mymeds"));
     updateTray(name);
     window.scrollTo(0, 0);
 }
@@ -224,7 +229,8 @@ function route() {
     switch (page) {
         case "search": return arg ? runSearch(arg) : go("#/");
         case "category": return arg ? runCategory(arg) : go("#/browse");
-        case "medicine": return renderDetail();
+        case "medicine": return openDetail(arg);
+        case "mymeds": showPage("mymeds"); return openMine();
         case "scan": showPage("scan"); return resetScan();
         case "ask":
             showPage("ask");
@@ -314,7 +320,7 @@ function renderSearchResults() {
         <section class="result-group">
             <div class="group-head">
                 <h2><span class="badge badge-db">✓</span> From the catalogue</h2>
-                <span class="muted small">${n ? (aiSuggested ? "Closest names we have; they may be a different medicine" : "Verified catalogue data") : ""}</span>
+                <span class="muted small">${n ? (aiSuggested ? "Closest names we have; they may be a different medicine" : "From our medicine list") : ""}</span>
             </div>
             ${n ? `<div class="results">${list.map(resultCard).join("")}</div>`
                 : `<p class="group-empty">“${esc(query)}” isn’t in our catalogue of 2.2 lakh medicines. <a class="link" href="#/scan">Scan the strip</a> instead, or see the AI summary.</p>`}
@@ -451,7 +457,7 @@ function resultCard(med, i) {
     <article class="result" data-open="${i}" tabindex="0" role="button" aria-label="View ${esc(med.name)}">
         <div>
             <div class="result-name"><h3>${esc(med.name)}</h3>${top}${sourceBadge(med)}</div>
-            ${uses ? `<p class="result-line"><b>Used for:</b> ${esc(uses)}</p>` : ""}
+            ${uses ? `<p class="result-line"><b>Used for:</b> ${esc(trTerms(uses))}</p>` : ""}
             ${comp ? `<p class="result-line"><b>Contains:</b> ${esc(comp)}${med.missing_ingredients ? ` <b class="more-inside">+ more, see pack</b>` : ""}</p>` : ""}
         </div>
         <div class="result-side">
@@ -480,9 +486,15 @@ function renderState(box, kind, query = "") {
             actions: `<a class="btn btn-primary" href="#/scan">Scan the strip</a>
                       <a class="btn btn-outline" href="#/">Back to home</a>`,
         },
+        gone: {
+            icon: "🔍", title: "We couldn’t find that medicine",
+            text: "The link may be old. Try searching for its name.",
+            actions: `<a class="btn btn-primary" href="#/search/${encodeURIComponent(query)}">Search</a>`,
+        },
         server: {
-            icon: "⚠️", title: "Can’t reach the server",
-            text: "The Khurakh server isn’t responding right now. Please try again in a moment.",
+            icon: "⚠️", title: navigator.onLine ? "Can’t reach the server" : "You’re offline",
+            text: navigator.onLine ? "The Khurakh server isn’t responding right now. Please try again in a moment."
+                : "Search needs the internet. Your saved medicines still open from My medicines.",
             actions: `<button type="button" class="btn btn-primary" data-action="retry">Try again</button>`,
         },
     };
@@ -499,7 +511,30 @@ function renderState(box, kind, query = "") {
 function openMedicine(med) {
     state.current = med;
     save("khurakh.current", med, sessionStorage);
-    go("#/medicine");
+    go(`#/medicine/${encodeURIComponent(med.name)}`);
+}
+
+/* A medicine page can be opened from a link: use what we have, else look it up by name. */
+async function openDetail(name) {
+    const same = (m) => m && m.name.toLowerCase() === name.toLowerCase();
+    if (!name || same(state.current)) return renderDetail();
+    state.current = null;
+    showPage("medicine");
+    const box = $("[data-detail]");
+    box.innerHTML = skeletons(2);
+    let med, problem = "";
+    try { med = (await api(`/medicine?name=${encodeURIComponent(name)}`)).medicine; }
+    catch (err) {
+        console.error(err);
+        med = mine.list.find(same);
+        problem = err.status === 404 ? "gone" : "server";
+    }
+    const now = parseHash();
+    if (now.page !== "medicine" || now.arg !== name) return;
+    if (!med) return renderState(box, problem, name);
+    state.current = med;
+    save("khurakh.current", med, sessionStorage);
+    renderDetail();
 }
 
 function infoBlock(icon, title, body) {
@@ -518,7 +553,7 @@ function renderDetail() {
     // Our source never lists more than two, so two may not be all of them.
     const twoListed = med.source === "database" && !med.composition_status && !med.missing_ingredients && clean(med.composition).split("),").length === 2;
     const text = (v, fallback) => has(v)
-        ? (isAI ? md(v) : `<p>${esc(clean(v))}</p>`)
+        ? (isAI ? md(v) : `<p>${esc(trTerms(clean(v)))}</p>`)
         : `<p class="muted">${fallback}</p>`;
     const added = inCompare(med);
     const askQ = `Explain ${med.name} in simple language: what it is used for, how to take it, and common side effects.`;
@@ -526,6 +561,7 @@ function renderDetail() {
 
     $("[data-detail]").innerHTML = `
         <button type="button" class="back back-btn" data-action="back">← Back</button>
+        <div data-my-clash></div>
         <div class="card detail-hero">
             <div class="detail-top">
                 <div>
@@ -536,6 +572,7 @@ function renderDetail() {
                 <div class="price">${price || `<small>Price not listed</small>`}</div>
             </div>
             <div class="detail-actions">
+                <button type="button" class="btn ${mine.has(med.name) ? "btn-added" : "btn-primary"}" data-med-toggle>${mine.has(med.name) ? "✓ In My medicines" : "+ Add to My medicines"}</button>
                 <button type="button" class="btn ${added ? "btn-added" : "btn-outline"}" data-action="toggle-current">${added ? "✓ In compare" : "+ Add to compare"}</button>
                 <a class="btn btn-soft" href="#/ask/${encodeURIComponent(askQ)}">✦ Ask AI about this</a>
                 <a class="btn btn-outline" href="#/care/${encodeURIComponent(specialist)}">🩺 Find a ${esc(specialist.toLowerCase())} near you</a>
@@ -554,13 +591,15 @@ function renderDetail() {
                 ? `<p>${esc(clean(med.composition))}</p>${med.composition_inferred ? `<p class="muted small">Matched from its substitutes. Check the strip to confirm the strength.</p>` : ""}${med.composition_status === "worked_out" ? `<p class="muted small">We worked out the last ingredient from medicines with the same ingredients and strengths. Check the pack to confirm.</p>` : ""}${twoListed ? `<p class="muted small">We can list only two ingredients. Check the pack for any others.</p>` : ""}`
                 : `<p class="muted">Not listed</p>`)}
             ${infoBlock("⚠️", "Side effects", text(med.side_effects, "Not listed"))}
-            ${infoBlock("🛡️", "Precautions", text(med.precautions, "Ask your doctor or pharmacist"))}
+            ${infoBlock("🔀", "Mixing with other medicines", `<div data-mixing><p class="muted">Loading…</p></div>`)}
+            ${isAI && has(med.precautions) ? infoBlock("🛡️", "Precautions", text(med.precautions, "")) : ""}
             ${infoBlock("🔄", "Alternatives", alts.length
                 ? `<div class="chips">${alts.map((a) => `<button type="button" class="chip" data-search="${esc(a)}">${esc(titleCase(a))} →</button>`).join("")}</div>`
                 : `<p class="muted">No alternatives listed</p>`)}
         </div>
 
         <div class="note"><span>ℹ️</span><span>For information only. Don’t start, stop or change a medicine without talking to your doctor.</span></div>`;
+    renderMixing(med);
 }
 
 /* ---------------- compare ---------------- */
@@ -628,8 +667,8 @@ function renderCompare() {
                     return `<b>${p}</b>${min !== null && Number(m.price) === min ? `<span class="badge badge-db cheapest">Lowest</span>` : ""}`;
                 })}
                 ${row("Composition", (m) => cell(m.composition) + (m.missing_ingredients ? ` <b class="more-inside">+ more, see pack</b>` : ""))}
-                ${row("Used for", (m) => cell(m.uses))}
-                ${row("Side effects", (m) => cell(m.side_effects))}
+                ${row("Used for", (m) => cell(trTerms(clean(m.uses))))}
+                ${row("Side effects", (m) => cell(trTerms(clean(m.side_effects))))}
                 ${row("Alternatives", (m) => esc(alternatives(m).map(titleCase).join(", ")) || `<span class="muted">—</span>`)}
                 ${row("Source", (m) => sourceBadge(m))}
             </tbody>
@@ -804,7 +843,7 @@ async function runScan() {
         console.error(err);
         setScanStep("adjust");
         if (err.status === 429) scanError("Too many scans.", " Please wait a minute and try again.");
-        else scanError("Can’t reach the server.", " Make sure the backend is running, then try again.");
+        else scanError("Can’t reach the server.", " Check your internet connection, then try again.");
     }
 }
 
@@ -1329,7 +1368,7 @@ function answerExtras(m, i, last) {
         ? `<a class="btn btn-green btn-sm" href="#/care/${encodeURIComponent(m.specialist)}">🩺 Find a ${esc(m.specialist.toLowerCase())}</a>` : "";
     const listen = "speechSynthesis" in window && !m.error
         ? `<button type="button" class="btn btn-ghost btn-sm" data-listen="${i}">🔊 Listen</button>` : "";
-    const retry = m.error && last ? `<button type="button" class="btn btn-outline btn-sm" data-action="chat-retry">Try again</button>` : "";
+    const retry = (m.error || m.from_list) && last ? `<button type="button" class="btn btn-outline btn-sm" data-action="chat-retry">Try again</button>` : "";
     return (meds ? `<div class="med-links">${meds}</div>` : "")
         + (doctor || listen || retry ? `<div class="msg-actions">${doctor}${retry}${listen}</div>` : "")
         + (last && m.follow_ups?.length ? `<div class="chips follow-ups">${askChips(m.follow_ups)}</div>` : "");
@@ -1339,8 +1378,9 @@ function renderChat() {
     const log = $("[data-chat-log]");
     const chat = state.chat;
     $("[data-new-chat]").hidden = !chat.length;
+    $("[data-use-meds]").hidden = !mine.list.length;
     log.innerHTML = chat.length ? "" : `
-        <div class="msg bot">${AVATAR}<div class="msg-body"><div class="bubble">
+        <div class="msg bot">${AVATAR}<div class="msg-body"><div class="bubble" data-i18n>
             <p><strong>Namaste! 👋 How can I help?</strong></p>
             <p>Ask me what a medicine is for, its side effects, or what to be careful about. I can’t diagnose you or prescribe a dose.</p>
         </div></div></div>
@@ -1349,7 +1389,8 @@ function renderChat() {
         ? `<div class="msg user"><div class="bubble">${esc(m.content)}</div></div>`
         : `<div class="msg bot">${AVATAR}<div class="msg-body">
             ${m.help ? helpCard(m.help) : ""}
-            <div class="bubble">${m.error ? `<p>${esc(m.content)}</p>` : md(m.content)}</div>
+            ${m.from_list ? `<span class="badge badge-db">From our medicine list, not AI</span>` : ""}
+            <div class="bubble"${m.error ? " data-i18n" : ""}>${m.error ? `<p>${esc(m.content)}</p>` : md(m.content)}</div>
             ${answerExtras(m, i, i === chat.length - 1)}</div></div>`).join(""));
     if (state.chatBusy) {
         log.insertAdjacentHTML("beforeend",
@@ -1387,14 +1428,15 @@ async function askQuestion(question, fromLink = false) {
         const data = await api("/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message: question, history: earlier, about: state.about }),
+            body: JSON.stringify({ message: question, history: earlier, about: state.about, lang: LANG }),
         });
         if (data.reply) {
-            answer = { content: data.reply, help: data.help, follow_ups: data.follow_ups, medicines: data.medicines, specialist: data.specialist };
+            answer = { content: data.reply, help: data.help, follow_ups: data.follow_ups, medicines: data.medicines, specialist: data.specialist, from_list: data.from_list };
         } else {
             answer = { error: true, help: data.help, content: data.error === "rate_limited"
                 ? "Lots of questions right now. Please wait a minute, then try again."
                 : "Sorry, I can’t answer just now. Please try again in a moment." };
+            if (data.type_in_english) answer.content += " कृपया दवा का नाम अंग्रेज़ी अक्षरों में लिखें, जैसा पत्ते पर छपा है।";
         }
     } catch (err) {
         console.error(err);

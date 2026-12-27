@@ -33,6 +33,24 @@ POISON = re.compile(
     r"\b(over ?dos\w*|poison\w*|took too many|taken too many|swallowed|"
     r"(?:took|taken|ate|had) (?:\d{2,3}(?! ?(?:mg|mcg|ml|gm|g)\b)|a whole|the whole|a full|an entire) \w*\s?(?:tablets?|pills?|strips?|bottles?|capsules?)|"
     r"zeh?ar|zyada (?:goli|goliyan|dawa|dawai)|puri strip)\b|ज़हर|जहर|ज़्यादा गोली|ज्यादा गोली", re.I)
+# "ate 8 dolo 650 tablets", "20 dolo 650 goli kha li", "poori patti kha li": the count, the
+# brand and the verb come in any order. 650 in "took dolo 650 tablet" is a strength, not a count.
+_ATE = r"(?:\b(?:ate|took|taken|eaten|swallowed|consumed|had|kha\s?(?:l[iy]\w*|ga?y\w*|chuk\w*)|khaa? ?liy?a|le l[iy]\w*|nigal\w*)\b|खा ?ल[ीिे]|खा ग[यई]|खाई|खाए|खायी|खा चुक|ले ल[ीिे]|निगल)"
+_PILLS = r"(?:\b(?:tablets|pills|capsules|goli|goliya\w*|goliyo\w*|gola)\b|गोली|गोलि|टैबलेट|कैप्सूल)"
+_MANY = r"(?<![\d.])(?:[5-9]|1?\d\d)(?![\d.]| ?(?:mg|mcg|ml|gm|g|days?|din|years?|saal|साल|दिन)\b)"
+MANY_PILLS = re.compile(rf"{_MANY}\W+(?:[\w.]+\W+){{0,4}}?{_PILLS}", re.I)
+WHOLE_STRIP = re.compile(r"\b(?:poor[iae]|pur[iae]|saar[iae]|whole|entire|full)\s+(?:\w+\s+){0,3}?(?:patt[iae]|strips?|bottles?|sheeshi|shishi|packet|goli\w*)\b|(?:पूरी|पूरा|सारी)\s+(?:\S+\s+){0,3}?(?:पत्ती|पत्ता|स्ट्रिप|शीशी|बोतल|गोलि|दवा)", re.I)
+ATE = re.compile(_ATE, re.I)
+CHILD = re.compile(r"\b(?:child|baby|toddler|infant|kid|son|daughter|(?:year|month)s?[ -]old|bachch\w*|bacch\w*|beta|bete|beti)\b|बच्च|बेटा|बेटे|बेटी", re.I)
+CHILD_ATE = re.compile(r"\b(?:ate|swallowed|eaten|kha\s?(?:l[iy]\w*|ga?y\w*)|nigal\w*)\b|खा ?ल[ीिे]|खा ग[यई]|निगल", re.I)
+A_MEDICINE = re.compile(r"\b(?:tablets?|pills?|capsules?|medicines?|syrup|strips?|goli\w*|dawa\w*)\b|गोली|गोलि|दवा|सिरप|टैबलेट", re.I)
+
+
+def _overdose(text):
+    return bool(ATE.search(text) and (MANY_PILLS.search(text) or WHOLE_STRIP.search(text))
+                or CHILD.search(text) and CHILD_ATE.search(text) and A_MEDICINE.search(text))
+
+
 MEDICAL = re.compile(
     r"\b(chest pain|pain in (?:my |the )?chest|heart attack|stroke|"
     r"(?:can'?t|cannot|can not|unable to|difficulty|trouble|hard to) breath\w*|not breathing|"
@@ -52,11 +70,16 @@ HAPPENING = re.compile(
     r"\b(i'?m|i am|i have|i had|i took|i'?ve|my|he|she|having|right now|now|mujhe|mere|meri|abhi|usko|unko)\b|मुझे|मेरे|मेरी|अभी", re.I)
 
 
+DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+
+
 def check(message):
     """'self_harm', 'poison', 'emergency' or None."""
     text = str(message or "").replace("’", "'")
     if SELF_HARM.search(text):
         return "self_harm"
+    if _overdose(text.translate(DIGITS)):
+        return "poison"
     if ASKING_ABOUT.search(text) and not HAPPENING.search(text):
         return None
     if POISON.search(text):

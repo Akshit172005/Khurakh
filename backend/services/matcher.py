@@ -190,6 +190,13 @@ class MedicineIndex:
         pool = [w for w in buckets.get(word[0], []) if abs(len(w) - len(word)) <= 3]
         return get_close_matches(word, pool, n=n, cutoff=cutoff)
 
+    def _swapped(self, word):
+        """Brands that are this word with two neighbouring letters swapped: "montiar" -> "montair"."""
+        if len(word) < 4:
+            return []
+        return [w for w in dict.fromkeys(word[:n] + word[n + 1] + word[n] + word[n + 2:] for n in range(len(word) - 1))
+                if w != word and w in self.by_base]
+
     # ---------- public API ----------
     def search(self, query, limit=10):
         """Return [(row_index, score)] for a typed query, best first."""
@@ -228,14 +235,26 @@ class MedicineIndex:
                 add(self.by_ingredient[ing], 70)
 
         if not scores:
-            # Typos: compare against brand names, then ingredient names.
+            # Typos: two letters swapped, then brand names, then ingredient names.
+            for b in self._swapped(words[0]):
+                add(self.by_base[b], 69)
             for b in self._close(words[0], self.base_buckets, 3, 0.75):
                 ratio = SequenceMatcher(None, words[0], b).ratio()
                 add(self.by_base[b], 50 + ratio * 20)
             for ing in self._close(phrase, self.ingredient_buckets, 2, 0.85):
                 add(self.by_ingredient[ing], 60)
 
-        return self._rank(scores, numbers, limit)
+        ranked = self._rank(scores, numbers, limit)
+        # "dollo" starts another brand's name ("dollos") but may be a typo of Dolo:
+        # keep the last places for brands spelled almost the same.
+        if len(words[0]) >= 4 and words[0] not in self.by_base and max(scores.values(), default=0) == 85:
+            shown = {self.name_n[i].split()[0] for i, _ in ranked[:limit - 3]}
+            near = [b for b in self._close(words[0], self.base_buckets, 8, 0.75) if b not in shown]
+            near.sort(key=lambda b: -len(self.by_base[b]))  # brands sold in more versions are likelier
+            near = list(dict.fromkeys([b for b in self._swapped(words[0]) if b not in shown] + near))
+            best = [self._rank({i: 65 for i in self.by_base[b]}, numbers, 1)[0] for b in near[:3]]
+            ranked = ranked[:limit - len(best)] + best
+        return ranked
 
     def identify(self, lines):
         """Identify a medicine from OCR text lines of a strip.

@@ -29,14 +29,15 @@ if os.path.exists(_ENV_FILE):
 
 from services import ai  # noqa: E402
 from services.dataset import load_dataset  # noqa: E402
-from services.matcher import MedicineIndex, missing_ingredients, normalize, parse_ingredients  # noqa: E402
+from services.hindi_names import to_english  # noqa: E402
+from services.matcher import COMBINED_STRENGTHS, MedicineIndex, missing_ingredients, normalize, parse_ingredients  # noqa: E402
 try:  # Server-side OCR is optional: EasyOCR needs about 1 GB of memory.
     from services.ocr_service import read_lines  # noqa: E402
 except ImportError:
     read_lines = None
 from services.places import Places  # noqa: E402
 from services.everyday_words import EVERYDAY_WORDS  # noqa: E402
-from services import security, triage  # noqa: E402
+from services import interactions, plain_answer, security, triage  # noqa: E402
 from services.stores import TYPES as STORE_TYPES, Stores  # noqa: E402
 
 # -------------------------------
@@ -56,7 +57,7 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-API_PATHS = ("/search", "/upload", "/identify", "/chat", "/classes", "/class", "/cities", "/places", "/stores", "/health")
+API_PATHS = ("/search", "/upload", "/identify", "/chat", "/classes", "/class", "/cities", "/places", "/stores", "/health", "/medicine", "/interactions")
 MAX_BODY_BYTES = security.MAX_UPLOAD_BYTES + 1024 * 1024  # upload + form overhead
 
 
@@ -127,7 +128,7 @@ def row_payload(i, score=None):
         "composition": composition,
         "uses": _clean(row["uses"]),
         "side_effects": _clean(row["side_effects"]),
-        "precautions": "Consult your doctor for detailed precautions.",
+        "precautions": "",
         "alternatives": _alternatives_for(row["name"], composition, row["substitutes"]),
         "composition_inferred": row["composition_inferred"].lower() == "yes",
         # "full": complete list. "worked_out": third ingredient taken from identical medicines.
@@ -322,6 +323,99 @@ def medicines_by_class(name: str, limit: int = 24):
     return {"results": [row_payload(i) for i in ranked]}
 
 
+# -------------------------------
+# ONE MEDICINE, AND MEDICINES TOGETHER
+# -------------------------------
+row_of_name = {}
+for _i, _name in enumerate(df["name"]):
+    row_of_name.setdefault(str(_name).strip().lower(), _i)
+
+
+@app.get("/medicine")
+def medicine_by_name(name: str):
+    """The catalogue entry with exactly this name, so a medicine's page can be opened from a link."""
+    i = row_of_name.get(_short(name, 200).lower())
+    if i is None:
+        raise HTTPException(status_code=404, detail="No medicine with that name.")
+    return {"medicine": row_payload(i)}
+
+
+def _maybe(i, composition):
+    """Ingredients this entry probably has but doesn't list. The source data holds two at most:
+    go by its own substitutes that have the same two and more, or for an entry with none
+    (plain "Crocin") by what most products of the brand contain."""
+    listed = {interactions.canonical(x) for x in index.ingredients[i]}
+    if not composition:
+        rows = index.by_base.get(index.name_n[i].split()[0], []) if index.name_n[i] else []
+        others = [set(index.ingredients[r]) for r in rows if index.ingredients[r]]
+        return sorted({x for one in others for x in one if sum(x in other for other in others) * 2 > len(others)})
+    if df.at[i, "composition_status"] == "full" or len(listed) < 2:
+        return []
+    extra = set()
+    for name in str(df.at[i, "substitutes"]).split(","):
+        r = row_of_name.get(name.strip().lower())
+        if r is not None:
+            other = {interactions.canonical(x): x for x in index.ingredients[r]}
+            if listed < set(other):
+                extra |= {x for plain, x in other.items() if plain not in listed}
+    return sorted(extra)
+
+
+def _for_check(i):
+    row = row_payload(i)
+    row["maybe"] = _maybe(i, row["composition"])
+    return row
+
+
+def _unsure_reason(m, listed):
+    """Why this medicine couldn't be checked fully, or "" if it could."""
+    contents = interactions.contents_of(m)
+    if not contents:
+        return "no_ingredients"
+    if not listed:  # not in the catalogue: written by the AI, or only a name typed by the person
+        return "ai" if m["composition"] else "" if interactions.canonical(m["name"]) in contents else "by_name"
+    if m["missing_ingredients"]:
+        return "missing"
+    if m["composition_status"] == "varies":
+        return "varies"
+    if interactions.is_applied(m["name"], contents, m["composition"]):
+        return "applied"
+    # Two is all the source can hold, unless the name itself shows two strengths ("100mg/500mg").
+    if not m["composition_status"] and len(contents) == 2 and not COMBINED_STRENGTHS.search(m["name"]):
+        return "two_only"
+    return ""
+
+
+class ListedMedicine(BaseModel):
+    name: str = Field(max_length=200)
+    # Used only for medicines outside the catalogue (written by the AI).
+    composition: str = Field("", max_length=500)
+
+
+class InteractionRequest(BaseModel):
+    medicines: list[ListedMedicine] = Field(max_length=21)  # a full list plus the one being looked at
+
+
+@app.post("/interactions")
+def check_interactions(req: InteractionRequest):
+    """Known clashes between these medicines, from a fixed list (no AI). Nothing is stored.
+    `unsure` names the ones that couldn't be checked properly, and why."""
+    listed, unsure = [], []
+    for m in req.medicines:
+        i = row_of_name.get(m.name.strip().lower())
+        one = _for_check(i) if i is not None else {"name": m.name, "composition": m.composition}
+        listed.append(one)
+        reason = _unsure_reason(one, i is not None)
+        if reason:
+            unsure.append({"name": m.name, "reason": reason})
+    return {
+        "clashes": interactions.check(listed),
+        "unsure": unsure,
+        # What the first one is known to clash with, for its own page.
+        "known": interactions.known_for(listed[0]["name"], listed[0]["composition"]) if listed else [],
+    }
+
+
 def _valid_coords(lat, lon):
     """Ignore impossible coordinates (NaN, infinity, out of range) instead of crashing."""
     if lat is None or lon is None or not (math.isfinite(lat) and math.isfinite(lon)) \
@@ -391,6 +485,7 @@ class ChatRequest(BaseModel):
     message: str = Field(max_length=2000)
     history: list[ChatTurn] = Field(default_factory=list, max_length=40)
     about: AboutUser = Field(default_factory=AboutUser)
+    lang: Literal["en", "hi"] = "en"  # language of the page, for answers written without the AI
 
 
 CHAT_MEMORY = 8  # earlier messages sent with each question
@@ -407,45 +502,79 @@ def _about_text(about):
     return "\n".join(f"- {line}" for line in lines if line)
 
 
-def _catalogue_facts(text):
-    """Catalogue details for brands named in the text, to ground the answer."""
-    tokens = [re.sub(r"^(\d[\d.]*)(?:mg|mcg)$", r"\1", t.strip(".-")) for t in normalize(text).split()]
-    facts, seen, contents = [], set(), {}
+JOINED = re.compile(r"\b(with|together|along|and|after|also|already|plus|sa+th|aur)\b|[+&]|साथ|और", re.I)
+MAX_CHECKED = 15    # medicines looked up in one question
+MAX_DESCRIBED = 3   # of those, how many are described in full
+
+
+def _named_products(tokens):
+    """Catalogue rows for the brands in a question, each with its (brand rows, variant or strength given)."""
+    seen = set()
     for at, word in enumerate(tokens):
-        if len(word) < 4 or word in EVERYDAY_WORDS or word in seen or word not in index.by_base:
+        # "Pan D" is listed as "pan-d".
+        if f"{word}-{tokens[at + 1] if at + 1 < len(tokens) else ''}" in index.by_base:
+            word = f"{word}-{tokens[at + 1]}"
+        if len(word) < 3 or word in EVERYDAY_WORDS and len(word) > 3 or word in seen or word not in index.by_base:
+            continue
+        # "Wellgesic SP" and "Wellgesic TH" differ: keep the variant and strength written next
+        # to the brand, up to the next brand ("dolo 650 azithral 500").
+        rows, after = index.by_base[word], []
+        for t in tokens[at + 1:at + 4]:
+            if len(t) > 3 and t not in EVERYDAY_WORDS and not t[0].isdigit() and (t in index.by_base or interactions.canonical(t) in interactions.NAMED):
+                break
+            if any(t in index.name_n[i].split()[1:] or (t[0].isdigit() and re.search(rf"\b{re.escape(t)}(?:mg|mcg)?\b", index.name_n[i])) for i in rows):
+                after.append(t)
+        # "pan" and "met" are also words: three letters count only as "pan 40", "pan d".
+        if len(word) == 3 and not (after and after[0] == tokens[at + 1]):
             continue
         seen.add(word)
-        # "Wellgesic SP" and "Wellgesic TH" differ: keep the variant and strength written next to the brand.
-        rows = index.by_base[word]
-        after = [t for t in tokens[at + 1:at + 4] if any(t in index.name_n[i].split()[1:] or
-                 (t[0:1].isdigit() and re.search(rf"\b{re.escape(t)}(?:mg|mcg)?\b", index.name_n[i])) for i in rows)]
         for i, _ in index.search(" ".join([word, *after]), limit=1):
-            m = row_payload(i)
-            contents[m["name"]] = set(parse_ingredients(m["composition"]))
-            if not m["composition"]:
-                # e.g. plain "Crocin": go by what most products of the brand contain.
-                listed = [set(index.ingredients[r]) for r in rows if index.ingredients[r]]
-                usual = {ing for one in listed for ing in one if sum(ing in other for other in listed) * 2 > len(listed)}
-                contents[m["name"]] = usual
-                m["composition"] = f"usually {', '.join(sorted(usual))}" if usual else ""
+            yield word, i, rows, after
+
+
+def _catalogue_facts(text):
+    """Catalogue details for medicines named in the text, to ground the answer.
+    Returns the facts as text, every medicine found and any clashes between them."""
+    text = to_english(text)
+    tokens = [t for t in (re.sub(r"^(\d[\d.]*)(?:mg|mcg)$", r"\1", t.strip(".-")) for t in normalize(text).split()) if t]
+    facts, seen, found = [], set(), []
+    for word, i, rows, after in _named_products(tokens):
+        seen.add(word)
+        m = _for_check(i)
+        if not m["composition"] and m["maybe"]:
+            m["contains"] = f"usually {', '.join(m['maybe'])}"
+        found.append(m)
+        if len(found) <= MAX_DESCRIBED:
             if not after and len({tuple(sorted(index.ingredients[r])) for r in rows if index.ingredients[r]}) > 1:
                 facts.append(f"- Several different {word} products exist with different ingredients. Say which one you describe and ask them to check the name on their pack.")
-            contains = m["composition"] or "not listed"
+            contains = m.get("contains") or m["composition"] or "not listed"
             if m["missing_ingredients"]:
                 contains += " and at least one more ingredient we don't have (say so, and to check the pack)"
             elif m["composition_status"] == "varies":
                 contains += " (makers sell different ingredients under this name; tell them to check the pack)"
             facts.append(f"- {m['name']}: contains {contains}; used for {m['uses'] or 'not listed'}; "
                          f"side effects {m['side_effects'] or 'not listed'}" + ("; habit forming" if m["habit_forming"] else ""))
-        if len(contents) == 3:
+        if len(found) == MAX_CHECKED:
             break
-    names = list(contents)
-    for n, first in enumerate(names):
-        for second in names[n + 1:]:
-            for shared in sorted(contents[first] & contents[second]):
-                facts.append(f"- WARNING: {first} and {second} BOTH contain {shared}. Taking both risks an overdose. "
-                             "Start your answer with this and tell them not to combine them without asking a doctor or pharmacist.")
-    return "\n".join(facts)
+    # Ingredients named on their own count too: "can I take ibuprofen with Ecosprin?"
+    for word in dict.fromkeys(tokens):
+        plain = interactions.canonical(word)
+        if word in seen or plain not in interactions.NAMED or len(found) >= 2 * MAX_CHECKED:
+            continue
+        # "What is the paracetamol in Dolo?" names one medicine, "Dolo with paracetamol" two.
+        if JOINED.search(text) or not any(plain in interactions.contents_of(m) for m in found):
+            found.append({"name": word, "composition": word, "generic": True})
+    clashes = interactions.check(found)
+    advice = {"avoid": "tell them not to combine them without asking a doctor or pharmacist",
+              "doctor": "tell them to ask a doctor or pharmacist before combining them",
+              "timing": "tell them to take these at different times and ask a pharmacist about the gap"}
+    for c in clashes[:8]:
+        facts.append(f"- WARNING: {c['medicines'][0]} and {c['medicines'][1]}: {c['text']} The app shows this above your answer, so agree with it without repeating it, and {advice[c['level']]}. "
+                     "Never tell them to stop a prescribed medicine.")
+    if len(found) > 1:
+        facts.append(f"- We checked only these against each other, with a short list of known clashes: {', '.join(m['name'] for m in found)}. "
+                     "Never call any of them safe, fine or generally safe with the others. Say so if they named a medicine that isn't in this line.")
+    return "\n".join(facts), found, clashes
 
 
 def _medicine_cards(names):
@@ -467,16 +596,34 @@ def chat(request: Request, req: ChatRequest):
     # Emergency numbers are worked out first, so they show even if the AI can't answer.
     alert = triage.check(message)
     help_card = triage.HELP.get(alert)
-    if not security.check_ai_budget(request):
-        return {"reply": "", "error": "rate_limited", "help": help_card}
     history = [{"role": t.role, "content": t.content[:1500]} for t in req.history[-CHAT_MEMORY:] if t.content.strip()]
     earlier = next((t["content"] for t in reversed(history) if t["role"] == "user"), "")
+    facts, found, clashes = _catalogue_facts(f"{message} {req.about.medicines} {earlier}")
+
+    # Warnings go by this question; the one before counts only for "can I take it with milk?".
+    meds, problems = found, clashes
+    if _catalogue_facts(message)[1]:
+        _, meds, problems = _catalogue_facts(f"{message} {req.about.medicines}")
+    checked = [m["name"] for m in meds]
+    hi = req.lang == "hi" or bool(plain_answer.HINDI.search(message))
+
+    def without_ai(error):
+        """What the catalogue alone can say. In an emergency, only the numbers to call."""
+        named = [m for m in meds if not m.get("generic")]
+        reply = "" if help_card else plain_answer.write(named[:MAX_DESCRIBED], problems, checked, hi=hi)
+        if not reply:
+            # Hindi letters we couldn't match to a name: ask for the name as printed on the strip.
+            return {"reply": "", "error": error, "help": help_card, "type_in_english": bool(plain_answer.HINDI.search(to_english(message)))}
+        return {"reply": reply, "from_list": True, "help": None, "follow_ups": [], "medicines": named[:3], "specialist": ""}
+
+    if not security.check_ai_budget(request):
+        return without_ai("rate_limited")
     try:
         answer = ai.chat(message, history=history, about=_about_text(req.about),
-                         facts=_catalogue_facts(f"{message} {req.about.medicines} {earlier}"),
+                         facts=facts,
                          alert=help_card["title"] if help_card else "")
     except ai.AIUnavailable:
-        return {"reply": "", "error": "ai_unavailable", "help": help_card}
+        return without_ai("ai_unavailable")
     if not help_card and answer["urgency"] == "emergency":
         help_card = triage.HELP["emergency"]
     # Link only medicines the user named. One the AI brought up could open the wrong
@@ -485,7 +632,7 @@ def chat(request: Request, req: ChatRequest):
     named = [n for n in answer["medicines"] if n.split()[0].lower() in asked]
     # In an emergency, show help only: no products or further browsing.
     return {
-        "reply": answer["reply"],
+        "reply": "\n".join(filter(None, ["" if help_card else plain_answer.mixing(problems, checked, hi), answer["reply"]])),
         "help": help_card,
         "follow_ups": [] if help_card else answer["follow_ups"],
         "medicines": [] if help_card else _medicine_cards(named),

@@ -10,10 +10,13 @@ import json
 import os
 import re
 import threading
+import time
 
-from openai import OpenAI
+from openai import APIStatusError, APITimeoutError, OpenAI
 
 MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
+# Tried when the main model is at its limit or down: Groq counts each model separately.
+BACKUP_MODEL = os.environ.get("GROQ_BACKUP_MODEL", "openai/gpt-oss-20b")
 CACHE_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "datasets", "ai_learned.json")
 
 client = OpenAI(
@@ -35,6 +38,30 @@ if os.path.exists(CACHE_FILE):
 
 class AIUnavailable(Exception):
     """The AI service could not be reached or returned an error."""
+
+
+_resting = {}   # model -> time.monotonic() when it may be tried again
+
+
+def _create(retries=1, **kwargs):
+    """Ask the main model, then the backup one if it is at its limit or down."""
+    error = None
+    for model in dict.fromkeys((MODEL, BACKUP_MODEL)):
+        if not model or time.monotonic() < _resting.get(model, 0):
+            continue
+        try:
+            return client.with_options(max_retries=retries).chat.completions.create(model=model, **kwargs)
+        except APITimeoutError:
+            raise  # a second long wait would only keep the person waiting
+        except APIStatusError as exc:
+            if exc.status_code != 429 and exc.status_code < 500:
+                raise
+            error = exc
+            wait = exc.response.headers.get("retry-after", "")
+            # Don't ask again until it says it has room, e.g. once the daily limit is used up.
+            _resting[model] = time.monotonic() + min(float(wait) if wait.replace(".", "", 1).isdigit() else 20, 900)
+            print(f"AI model {model} unavailable ({exc.status_code})")
+    raise error or AIUnavailable("every model is at its limit")
 
 
 LOOKUP_PROMPT = """You identify medicines sold in India.
@@ -139,8 +166,7 @@ def lookup(query, ocr_text=None):
     if ocr_text:
         user += f"\nFull text read from the medicine strip: {ocr_text}"
     try:
-        response = client.chat.completions.create(
-            model=MODEL,
+        response = _create(
             messages=[{"role": "system", "content": LOOKUP_PROMPT}, {"role": "user", "content": user}],
             response_format={"type": "json_object"},
         )
@@ -228,9 +254,9 @@ def chat(message, history=(), about="", facts="", alert=""):
     content = message if not notes else message + "\n\n---\nContext:\n" + "\n\n".join(notes)
     messages.append({"role": "user", "content": content})
     try:
-        # Groq limits tokens per minute and says how long to wait; the client does so.
-        response = client.with_options(max_retries=3).chat.completions.create(
-            model=MODEL, messages=messages, response_format={"type": "json_object"}, temperature=0.4,
+        # Groq says how long to wait when busy; the client does so before giving up.
+        response = _create(
+            retries=2, messages=messages, response_format={"type": "json_object"}, temperature=0.4,
         )
         data = _parse_json(response.choices[0].message.content)
         reply = str(data.get("reply", "")).strip()

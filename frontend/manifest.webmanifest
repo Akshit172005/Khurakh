@@ -1,0 +1,22 @@
+{
+  "name": "Khurakh: know your medicine",
+  "short_name": "Khurakh",
+  "description": "What your medicines are for, what is in them, and which ones clash.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2f6fd",
+  "theme_color": "#0a2a7a",
+  "lang": "en-IN",
+  "categories": ["health", "medical"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "My medicines", "url": "/#/mymeds" },
+    { "name": "Scan a strip", "url": "/#/scan" }
+  ]
+}

@@ -65,6 +65,24 @@ Ask questions in plain language, with suggested questions to start:
 - Can I take Paracetamol after food?
 - What are the side effects of antibiotics?
 
+### 📋 My Medicines
+
+- Save the medicines you take; the list stays in your browser and opens without internet
+- Known clashes are found by a fixed list with a source for each rule (`backend/services/interactions.py`), not by AI
+- "Nothing found" is never shown as "safe", and medicines we can't check fully are named
+- The same fixed warnings are placed above AI answers, so the AI's wording can't hide a clash
+- The rules cover well-known clashes only and have not yet been reviewed by a pharmacist
+
+### 🇮🇳 Hindi, 📱 Installable
+
+- The whole site switches between English and Hindi (`frontend/i18n.js`)
+- Can be installed on a phone; saved medicines open offline
+- When the AI is at its limit, a backup model answers, then the medicine list itself
+
+### ✅ Safety tests
+
+`cd backend && python -m unittest discover tests -v` (also run by GitHub on every push)
+
 ### ⚖️ Compare & 🗂️ Browse
 
 - Compare up to 4 medicines side by side; the lowest price is highlighted
@@ -102,9 +120,9 @@ Measured by `backend/tests/evaluate.py` on the full catalogue ([full report](bac
 
 | Test | Old | New |
 |---|---|---|
-| Search: correct top result (41 queries) | 51% | **93%** |
+| Search: correct top result (41 queries) | 56% | **95%** |
 | Scan: correct brand identified (18 strips) | 0% | **100%** |
-| Search time per query | 2.6 s | **3 ms** |
+| Search time per query | 2.5 s | **4 ms** |
 
 The scan test uses generated strip images with clean text. Real photos with glare and curved foil will score lower.
 
