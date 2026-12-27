@@ -22,6 +22,7 @@ CANONICAL = {
     "manufacturer": ["manufacturer", "manufacturer_name", "manufacturername", "company"],
     "Is_discontinued": ["is_discontinued", "isdiscontinued", "discontinued"],
     "composition_inferred": ["composition_inferred"],
+    "composition_status": ["composition_status"],
     "habit_forming": ["habit_forming", "habitforming"],
     "action_class": ["action_class", "actionclass"],
 }

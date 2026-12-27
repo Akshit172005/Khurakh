@@ -452,7 +452,7 @@ function resultCard(med, i) {
         <div>
             <div class="result-name"><h3>${esc(med.name)}</h3>${top}${sourceBadge(med)}</div>
             ${uses ? `<p class="result-line"><b>Used for:</b> ${esc(uses)}</p>` : ""}
-            ${comp ? `<p class="result-line"><b>Contains:</b> ${esc(comp)}</p>` : ""}
+            ${comp ? `<p class="result-line"><b>Contains:</b> ${esc(comp)}${med.missing_ingredients ? ` <b class="more-inside">+ more, see pack</b>` : ""}</p>` : ""}
         </div>
         <div class="result-side">
             <div class="price">${price || `<small>Price not listed</small>`}</div>
@@ -515,6 +515,8 @@ function renderDetail() {
     const price = money(med.price);
     const isAI = med.source === "ai";
     const alts = alternatives(med);
+    // Our source never lists more than two, so two may not be all of them.
+    const twoListed = med.source === "database" && !med.composition_status && !med.missing_ingredients && clean(med.composition).split("),").length === 2;
     const text = (v, fallback) => has(v)
         ? (isAI ? md(v) : `<p>${esc(clean(v))}</p>`)
         : `<p class="muted">${fallback}</p>`;
@@ -540,6 +542,8 @@ function renderDetail() {
                 <a class="btn btn-outline" href="#/pharmacy/pharmacy">💊 Find a pharmacy near you</a>
             </div>
             ${med.strength_unclear ? `<div class="note"><span>⚠️</span><span><b>Check the strength on your strip.</b> We recognised the brand but couldn’t read its strength, so your medicine may be a different strength from this one.</span></div>` : ""}
+            ${med.missing_ingredients ? `<div class="note"><span>⚠️</span><span><b>Ingredient missing from this page.</b> The name shows this medicine has more ingredients than we list. Read the full list on the pack before taking it with any other medicine, as both could contain the same ingredient.</span></div>` : ""}
+            ${med.composition_status === "varies" ? `<div class="note"><span>⚠️</span><span><b>Ingredients differ by maker.</b> More than one medicine is sold under this name. Go by the ingredients on your pack, not this page.</span></div>` : ""}
             ${med.habit_forming ? `<div class="note"><span>⚠️</span><span><b>Habit forming.</b> Take only as prescribed and don’t stop suddenly without your doctor’s advice.</span></div>` : ""}
             ${isAI ? `<div class="note note-ai"><span>✦</span><span>This medicine isn’t in our catalogue, so this summary was written by AI. It may be incomplete or wrong. Please confirm with a pharmacist.</span></div>` : ""}
         </div>
@@ -547,7 +551,7 @@ function renderDetail() {
         <div class="info-grid">
             ${infoBlock("🎯", "Used for", text(med.uses, "Not listed"))}
             ${infoBlock("🧪", "Composition", has(med.composition)
-                ? `<p>${esc(clean(med.composition))}</p>${med.composition_inferred ? `<p class="muted small">Matched from its substitutes. Check the strip to confirm the strength.</p>` : ""}`
+                ? `<p>${esc(clean(med.composition))}</p>${med.composition_inferred ? `<p class="muted small">Matched from its substitutes. Check the strip to confirm the strength.</p>` : ""}${med.composition_status === "worked_out" ? `<p class="muted small">We worked out the last ingredient from medicines with the same ingredients and strengths. Check the pack to confirm.</p>` : ""}${twoListed ? `<p class="muted small">We can list only two ingredients. Check the pack for any others.</p>` : ""}`
                 : `<p class="muted">Not listed</p>`)}
             ${infoBlock("⚠️", "Side effects", text(med.side_effects, "Not listed"))}
             ${infoBlock("🛡️", "Precautions", text(med.precautions, "Ask your doctor or pharmacist"))}
@@ -623,7 +627,7 @@ function renderCompare() {
                     if (!p) return `<span class="muted">Not listed</span>`;
                     return `<b>${p}</b>${min !== null && Number(m.price) === min ? `<span class="badge badge-db cheapest">Lowest</span>` : ""}`;
                 })}
-                ${row("Composition", (m) => cell(m.composition))}
+                ${row("Composition", (m) => cell(m.composition) + (m.missing_ingredients ? ` <b class="more-inside">+ more, see pack</b>` : ""))}
                 ${row("Used for", (m) => cell(m.uses))}
                 ${row("Side effects", (m) => cell(m.side_effects))}
                 ${row("Alternatives", (m) => esc(alternatives(m).map(titleCase).join(", ")) || `<span class="muted">—</span>`)}

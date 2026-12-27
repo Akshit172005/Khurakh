@@ -29,7 +29,7 @@ if os.path.exists(_ENV_FILE):
 
 from services import ai  # noqa: E402
 from services.dataset import load_dataset  # noqa: E402
-from services.matcher import MedicineIndex, parse_ingredients, split_query  # noqa: E402
+from services.matcher import MedicineIndex, missing_ingredients, normalize, parse_ingredients  # noqa: E402
 try:  # Server-side OCR is optional: EasyOCR needs about 1 GB of memory.
     from services.ocr_service import read_lines  # noqa: E402
 except ImportError:
@@ -130,6 +130,10 @@ def row_payload(i, score=None):
         "precautions": "Consult your doctor for detailed precautions.",
         "alternatives": _alternatives_for(row["name"], composition, row["substitutes"]),
         "composition_inferred": row["composition_inferred"].lower() == "yes",
+        # "full": complete list. "worked_out": third ingredient taken from identical medicines.
+        # "varies": makers sell different ingredients under this name. "": first two at most.
+        "composition_status": row["composition_status"],
+        "missing_ingredients": 0 if row["composition_status"] == "full" else missing_ingredients(row["name"], composition),
         "habit_forming": row["habit_forming"].lower() == "yes",
         "action_class": row["action_class"],
         "manufacturer": row["manufacturer"],
@@ -405,18 +409,42 @@ def _about_text(about):
 
 def _catalogue_facts(text):
     """Catalogue details for brands named in the text, to ground the answer."""
-    words, numbers = split_query(text)
-    facts, seen = [], set()
-    for word in words:
+    tokens = [re.sub(r"^(\d[\d.]*)(?:mg|mcg)$", r"\1", t.strip(".-")) for t in normalize(text).split()]
+    facts, seen, contents = [], set(), {}
+    for at, word in enumerate(tokens):
         if len(word) < 4 or word in EVERYDAY_WORDS or word in seen or word not in index.by_base:
             continue
         seen.add(word)
-        for i, _ in index.search(" ".join([word, *numbers[:1]]), limit=1):
+        # "Wellgesic SP" and "Wellgesic TH" differ: keep the variant and strength written next to the brand.
+        rows = index.by_base[word]
+        after = [t for t in tokens[at + 1:at + 4] if any(t in index.name_n[i].split()[1:] or
+                 (t[0:1].isdigit() and re.search(rf"\b{re.escape(t)}(?:mg|mcg)?\b", index.name_n[i])) for i in rows)]
+        for i, _ in index.search(" ".join([word, *after]), limit=1):
             m = row_payload(i)
-            facts.append(f"- {m['name']}: contains {m['composition'] or 'not listed'}; used for {m['uses'] or 'not listed'}; "
+            contents[m["name"]] = set(parse_ingredients(m["composition"]))
+            if not m["composition"]:
+                # e.g. plain "Crocin": go by what most products of the brand contain.
+                listed = [set(index.ingredients[r]) for r in rows if index.ingredients[r]]
+                usual = {ing for one in listed for ing in one if sum(ing in other for other in listed) * 2 > len(listed)}
+                contents[m["name"]] = usual
+                m["composition"] = f"usually {', '.join(sorted(usual))}" if usual else ""
+            if not after and len({tuple(sorted(index.ingredients[r])) for r in rows if index.ingredients[r]}) > 1:
+                facts.append(f"- Several different {word} products exist with different ingredients. Say which one you describe and ask them to check the name on their pack.")
+            contains = m["composition"] or "not listed"
+            if m["missing_ingredients"]:
+                contains += " and at least one more ingredient we don't have (say so, and to check the pack)"
+            elif m["composition_status"] == "varies":
+                contains += " (makers sell different ingredients under this name; tell them to check the pack)"
+            facts.append(f"- {m['name']}: contains {contains}; used for {m['uses'] or 'not listed'}; "
                          f"side effects {m['side_effects'] or 'not listed'}" + ("; habit forming" if m["habit_forming"] else ""))
-        if len(facts) == 3:
+        if len(contents) == 3:
             break
+    names = list(contents)
+    for n, first in enumerate(names):
+        for second in names[n + 1:]:
+            for shared in sorted(contents[first] & contents[second]):
+                facts.append(f"- WARNING: {first} and {second} BOTH contain {shared}. Taking both risks an overdose. "
+                             "Start your answer with this and tell them not to combine them without asking a doctor or pharmacist.")
     return "\n".join(facts)
 
 

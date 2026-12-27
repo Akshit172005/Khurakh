@@ -59,6 +59,22 @@ def parse_ingredients(text):
     return found
 
 
+# "100mg/325mg/15mg": one strength per ingredient. "125mg/5ml" is a syrup's
+# strength per spoon, so a trailing ml is not counted.
+COMBINED_STRENGTHS = re.compile(r"\d[\d.]*\s?(?:mg|mcg|iu|gm|g)?(?:\s?/\s?\d[\d.]*\s?(?:mg|mcg|iu|gm|g)?(?![\d.]*\s?ml))+", re.I)
+
+
+def missing_ingredients(name, composition):
+    """How many ingredients the name proves are missing from the composition.
+    The source data holds two at most, so "100mg/325mg/15mg" listing two is one short."""
+    listed = len([p for p in str(composition).split(",") if re.search(r"[A-Za-z]{3}", p)])
+    if not listed:
+        return 0
+    counts = [m.group().count("/") + 1 for m in COMBINED_STRENGTHS.finditer(name) if re.search("[a-z]", m.group(), re.I)]
+    named = max([1, len(re.findall(r"\d\s?%", name)), *counts])
+    return max(0, named - listed)
+
+
 def normalize(text):
     text = str(text or "").lower()
     text = re.sub(r"[^a-z0-9.%\s-]", " ", text)
@@ -68,7 +84,8 @@ def normalize(text):
 def split_query(text):
     """Return (words, numbers) from a query, dropping packaging words."""
     norm = normalize(text)
-    numbers = [n.rstrip(".") for n in NUMBER_RE.findall(norm)]
+    # "10mg" and "10 mg" both mean strength 10.
+    numbers = NUMBER_RE.findall(re.sub(r"(\d)(mg|mcg|ml|gm|g)\b", r"\1 \2", norm))
     words = []
     for token in re.split(r"[\s]+", norm):
         token = token.strip(".-")
@@ -191,6 +208,17 @@ class MedicineIndex:
         add(self.by_name.get(full, []), 100)
         for candidate in (phrase, words[0]):
             add(self.by_base.get(candidate, []), 90)
+        # "wellgesic sp" and "wellgesic th" are different medicines: the ones with
+        # the variant asked for go first, and without it a brand match is only a guess.
+        variant = set(words[1:]) if words[0] in self.by_base else set()
+        if variant and phrase not in self.by_base:
+            rows = self.by_base[words[0]]
+            matched = {i: len(variant & set(re.split(r"[\s-]+", self.name_n[i]))) for i in rows}
+            most = max(matched.values())
+            has_code = any(len(w) <= 3 for w in variant)  # "sp", "mr"; not "pain relief"
+            for i in rows:
+                if scores[i] == 90:
+                    scores[i] = 95 if most and matched[i] == most else 80 if most or has_code else 90
         if len(phrase) >= 3:
             add(self._prefix_rows(phrase), 85)
 

@@ -286,6 +286,7 @@ button { cursor: pointer; }
     display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 14px 16px;
     border-radius: var(--radius-sm); background: var(--amber-50); color: #5c3200; font-size: 14.5px;
 }
+.more-inside { color: var(--amber); white-space: nowrap; }
 .note-ai { background: var(--violet-50); color: #45309a; }
 
 /* Scan */
