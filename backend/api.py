@@ -4,6 +4,7 @@ import asyncio
 import math
 import os
 import re
+from functools import lru_cache
 import tempfile
 from typing import Literal
 
@@ -92,6 +93,7 @@ places = Places(os.path.normpath(os.path.join(BASE_DIR, "..", "datasets", "place
 stores = Stores(os.path.normpath(os.path.join(BASE_DIR, "..", "datasets", "pharmacies.csv")))
 
 EMPTY = {"", "nan", "n/a", "na", "none", "not available"}
+CLASS_NAMES = set(class_key) - EMPTY
 MAX_QUERY = 100          # characters accepted in a search or filter
 OCR_SLOTS = asyncio.Semaphore(2)  # at most 2 scans read at once (CPU heavy)
 
@@ -311,16 +313,40 @@ def list_classes():
     return {"classes": [{"name": name.upper(), "count": int(count)} for name, count in counts.items()]}
 
 
-@app.get("/class")
-def medicines_by_class(name: str, limit: int = 24):
-    rows = df.index[class_key == _short(name).lower()]
-    # Show medicines still on sale with a listed price first.
-    ranked = sorted(rows, key=lambda i: (
+def _uses_of(text):
+    """The separate conditions in a "uses" cell; commas inside brackets don't split."""
+    return [u.strip() for u in re.split(r",(?![^(]*\))", str(text)) if u.strip().lower() not in EMPTY]
+
+
+@lru_cache(maxsize=64)
+def _class_index(key):
+    """Rows of one category, best to show first, and which of them treat what."""
+    # Medicines still on sale with a listed price come first.
+    ranked = sorted(df.index[class_key == key], key=lambda i: (
         index.discontinued[i],
         df.at[i, "price"] == "",
         len(df.at[i, "name"]),
-    ))[: max(1, min(limit, 100))]
-    return {"results": [row_payload(i) for i in ranked]}
+    ))
+    by_use = {}
+    for i in ranked:
+        for use in dict.fromkeys(u.lower() for u in _uses_of(df.at[i, "uses"])):
+            by_use.setdefault(use, []).append(i)
+    return ranked, by_use
+
+
+@app.get("/class")
+def medicines_by_class(name: str, use: str = "", limit: int = 24):
+    key = _short(name).lower()
+    # Only real categories are worth remembering.
+    ranked, by_use = _class_index(key) if key in CLASS_NAMES else ([], {})
+    rows = by_use.get(_short(use).lower(), []) if use.strip() else ranked
+    top = sorted(by_use.items(), key=lambda kv: -len(kv[1]))[:12]
+    return {
+        "total": len(rows),
+        "class_total": len(ranked),
+        "uses": [{"name": u[:1].upper() + u[1:], "count": len(r)} for u, r in top],
+        "results": [row_payload(i) for i in rows[: max(1, min(limit, 100))]],
+    }
 
 
 # -------------------------------

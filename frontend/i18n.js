@@ -22,6 +22,16 @@ const HI = {
     "Know your medicine": "अपनी दवा को जानें", "in seconds.": "कुछ ही सेकंड में।",
     "Search by name or scan the strip. See what it's for, what's inside, side effects and alternatives.":
         "नाम से खोजें या पत्ते को स्कैन करें। जानें कि दवा किस काम की है, उसमें क्या है, उसके दुष्प्रभाव और विकल्प।",
+    "What it’s for, what’s inside and what it clashes with.": "किस काम की है, इसमें क्या है और किसके साथ नहीं लेनी चाहिए।", "Clear": "मिटाएँ",
+    "Taking more than one medicine?": "एक से ज़्यादा दवा लेते हैं?",
+    "Some medicines are dangerous together. Add yours and we’ll check them for well-known clashes.": "कुछ दवाएँ साथ लेना खतरनाक है। अपनी दवाएँ जोड़ें, हम जाने-माने टकराव की जाँच करेंगे।",
+    "You’ve saved 1 medicine. Add the others you take to check them together.": "आपने 1 दवा सेव की है। बाकी दवाएँ भी जोड़ें ताकि साथ में जाँच हो सके।",
+    "Check my medicines": "मेरी दवाएँ जाँचें", "Open My medicines": "मेरी दवाएँ खोलें",
+    "Not sure? Just ask.": "कोई शंका है? बस पूछिए।", "Ask your own question →": "अपना सवाल पूछें →", "View all →": "सभी देखें →",
+    "What you can expect": "यहाँ आपको क्या मिलेगा", "2.2 lakh medicines": "2.2 लाख दवाएँ",
+    "Type the name or scan the strip. Small spelling mistakes are fine.": "नाम लिखें या पत्ता स्कैन करें। वर्तनी की छोटी गलती चलेगी।",
+    "Warnings from a fixed list": "चेतावनियाँ तय सूची से", "Clash warnings come from written rules, not from AI.": "टकराव की चेतावनियाँ लिखे हुए नियमों से आती हैं, AI से नहीं।",
+    "We tell you what we don’t know": "जो नहीं पता, वह भी बताते हैं", "If something is missing or couldn’t be checked, the page says so.": "कुछ छूटा हो या जाँच न हो पाई हो, तो पेज पर लिखा होता है।",
     "Type a medicine name…": "दवा का नाम लिखें…", "Search": "खोजें", "or": "या",
     "Scan a medicine strip": "दवा का पत्ता स्कैन करें", "Popular:": "लोकप्रिय:", "Recent:": "हाल की खोज:",
     "Not sure about a medicine? Just ask.": "दवा के बारे में कोई शंका है? बस पूछिए।",
@@ -64,6 +74,11 @@ const HI = {
     "Couldn’t reach the server for the AI summary.": "AI सारांश के लिए सर्वर से संपर्क नहीं हुआ।",
 
     // Medicine page
+    "What’s inside": "इसमें क्या है", "Made by": "निर्माता:", "Added": "जोड़ी गई", "From your scan": "आपके स्कैन से",
+    "Listed price. Shops may charge a different amount.": "सूची में दी गई कीमत। दुकान पर कीमत अलग हो सकती है।",
+    "Not listed. Check the pack.": "जानकारी उपलब्ध नहीं। पैकेट देखें।",
+    "Swollen face, trouble breathing or a sudden bad rash?": "चेहरे पर सूजन, साँस लेने में दिक्कत या अचानक तेज़ चकत्ते?", "Call 112 now": "अभी 112 पर फ़ोन करें",
+    "Ask your doctor or pharmacist before you switch.": "दवा बदलने से पहले डॉक्टर या फ़ार्मासिस्ट से पूछें।",
     "Used for": "किस काम की", "Composition": "सामग्री", "Side effects": "दुष्प्रभाव", "Precautions": "सावधानियाँ", "Alternatives": "विकल्प",
     "Not listed": "जानकारी उपलब्ध नहीं", "Ask your doctor or pharmacist": "अपने डॉक्टर या फ़ार्मासिस्ट से पूछें", "No alternatives listed": "कोई विकल्प उपलब्ध नहीं",
     "+ Add to compare": "+ तुलना में जोड़ें", "✓ In compare": "✓ तुलना में है", "✦ Ask AI about this": "✦ इसके बारे में AI से पूछें",
@@ -133,11 +148,13 @@ const HI = {
     "Add up to 4 medicines from search results.": "खोज के नतीजों से 4 तक दवाएँ जोड़ें।", "Clear all": "सब हटाएँ", "Nothing to compare yet": "तुलना के लिए अभी कुछ नहीं है",
     "Search for a medicine and tap “+ Compare” on the ones you want to see side by side.": "दवा खोजें और जिनकी तुलना करनी है उन पर “+ तुलना” दबाएँ।",
     "Medicine": "दवा", "Price": "कीमत", "Lowest": "सबसे कम", "selected to compare": "तुलना के लिए चुनी गईं", "Compare now →": "तुलना करें →",
+    "Pick one to see its medicines.": "दवाएँ देखने के लिए चुनें।", "← Browse": "← श्रेणियाँ", "These are the first 100. Search by name to find others.": "ये पहली 100 हैं। बाकी के लिए नाम से खोजें।",
     "Browse categories": "श्रेणियाँ देखें", "Medicines grouped by what they treat.": "दवाएँ, बीमारी के अनुसार।",
 
     // Scan
     "Upload a clear photo where the medicine name is visible.": "साफ़ फ़ोटो अपलोड करें जिसमें दवा का नाम दिखे।",
     "Add photo": "फ़ोटो जोड़ें", "Adjust": "ठीक करें", "Click to upload or drag a photo here": "अपलोड करने के लिए दबाएँ या फ़ोटो यहाँ लाएँ", "JPG or PNG": "JPG या PNG",
+    "Choose a photo from your phone": "फ़ोन से फ़ोटो चुनें", "Listen": "सुनें", "Stop": "रोकें",
     "Use camera": "कैमरा खोलें", "Cancel": "रद्द करें", "Take photo": "फ़ोटो लें", "For best results": "अच्छे नतीजे के लिए",
     "Good lighting, no glare on the foil": "अच्छी रोशनी हो, पत्ते पर चमक न पड़े", "Medicine name clearly in frame": "दवा का नाम साफ़ दिखे", "Hold the camera steady": "कैमरा स्थिर रखें",
     "Drag the box around the medicine name for better accuracy (optional).": "बेहतर नतीजे के लिए बॉक्स को दवा के नाम पर लाएँ (ज़रूरी नहीं)।",
@@ -159,7 +176,7 @@ const HI = {
     "Try asking": "ऐसे पूछें", "What is Dolo 650 used for?": "Dolo 650 किस काम आती है?", "Can I take ibuprofen on an empty stomach?": "क्या ibuprofen खाली पेट ले सकते हैं?",
     "Which medicines should not be taken together?": "कौन-सी दवाएँ साथ में नहीं लेनी चाहिए?",
     "AI can make mistakes. Check with a doctor or pharmacist. Emergency:": "AI से गलती हो सकती है। डॉक्टर या फ़ार्मासिस्ट से पूछें। आपातकाल:", "call 112": "112 पर कॉल करें",
-    "🔊 Listen": "🔊 सुनें", "⏹ Stop": "⏹ रोकें", "Who is this for?": "दवा किसके लिए है?", "Optional. Makes answers safer.": "ज़रूरी नहीं। इससे जवाब ज़्यादा सुरक्षित होंगे।",
+    "Who is this for?": "दवा किसके लिए है?", "Optional. Makes answers safer.": "ज़रूरी नहीं। इससे जवाब ज़्यादा सुरक्षित होंगे।",
     "Age": "उम्र", "Child": "बच्चा", "Adult": "वयस्क", "Over 60": "60 से ऊपर", "Pregnant or breastfeeding": "गर्भवती या स्तनपान कराने वाली",
     "Health conditions or allergies": "बीमारी या एलर्जी", "e.g. asthma, penicillin allergy": "जैसे अस्थमा, penicillin से एलर्जी",
     "Medicines already taken": "पहले से ली जा रही दवाएँ", "e.g. metformin, aspirin": "जैसे metformin, aspirin", "Use My medicines": "मेरी दवाएँ भरें",
@@ -176,6 +193,10 @@ const HI = {
     "Please talk to someone now. Tele-MANAS is free, and trained counsellors are there day and night.": "कृपया अभी किसी से बात करें। Tele-MANAS मुफ़्त है और प्रशिक्षित काउंसलर दिन-रात उपलब्ध हैं।",
 
     // Find care, pharmacies
+    "Emergency? Call 112": "इमरजेंसी? 112 पर कॉल करें", "Any specialist": "कोई भी विशेषज्ञ", "Specialist": "विशेषज्ञ", "Call": "कॉल करें", "Closest to you first": "सबसे पास वाले पहले",
+    "Hospitals": "अस्पताल", "Clinics": "क्लिनिक", "Doctors": "डॉक्टर", "Dentists": "दाँत के डॉक्टर",
+    "These places list this speciality. Call first to check timings.": "इन जगहों पर यह विशेषज्ञ दर्ज हैं। समय जानने के लिए पहले कॉल करें।",
+    "No place here lists this speciality, so these are hospitals. Call first to ask.": "यहाँ किसी जगह पर यह विशेषज्ञ दर्ज नहीं हैं, इसलिए ये अस्पताल हैं। पहले कॉल करके पूछ लें।",
     "Find care near you": "पास में इलाज खोजें", "Hospitals, clinics, doctors, dentists and pharmacies in Delhi NCR.": "दिल्ली NCR में अस्पताल, क्लिनिक, डॉक्टर, दाँत के डॉक्टर और दवा दुकानें।",
     "City": "शहर", "Use my location": "मेरी लोकेशन लें", "All": "सभी", "🏥 Hospitals": "🏥 अस्पताल", "🩺 Clinics": "🩺 क्लिनिक", "👩‍⚕️ Doctors": "👩‍⚕️ डॉक्टर", "🦷 Dentists": "🦷 दाँत के डॉक्टर", "💊 Pharmacies": "💊 दवा दुकानें",
     "Hospital": "अस्पताल", "Clinic": "क्लिनिक", "Doctor": "डॉक्टर", "Dentist": "दाँत के डॉक्टर", "Search by name or area": "नाम या इलाके से खोजें", "Search places": "जगह खोजें",
@@ -185,6 +206,13 @@ const HI = {
     "Finding your location…": "आपकी लोकेशन ढूँढ रहे हैं…", "Couldn’t get your location. Please pick a city instead.": "लोकेशन नहीं मिली। कृपया शहर चुनें।", "Location isn’t available in this browser": "इस ब्राउज़र में लोकेशन उपलब्ध नहीं है",
     "Place data ©": "जगहों का डेटा ©", "OpenStreetMap contributors": "OpenStreetMap योगदानकर्ता",
     ". Details may be out of date, so please check before visiting. In an emergency, call 112.": "। जानकारी पुरानी हो सकती है, जाने से पहले पता कर लें। आपातकाल में 112 पर कॉल करें।",
+    "Pharmacies and labs near you": "पास की दवा दुकानें और लैब", "Near me": "मेरे पास", "Near you": "आपके पास",
+    "Delhi NCR: medicine shops, test labs, scan centres and blood banks.": "दिल्ली NCR: दवा दुकानें, जाँच लैब, स्कैन सेंटर और ब्लड बैंक।",
+    "Government stores": "सरकारी दुकानें", "Show map": "नक्शा देखें", "Show list": "सूची देखें", "Directions": "रास्ता",
+    "Address not listed. Use directions to find it.": "पता उपलब्ध नहीं। रास्ता देखने के लिए बटन दबाएँ।",
+    "Pay less at government stores": "सरकारी दुकानों पर कम खर्च",
+    "Jan Aushadhi Kendras sell generic medicines with the same active ingredients at lower prices.": "जन औषधि केंद्रों पर उसी असरदार सामग्री वाली जेनेरिक दवाएँ कम दाम पर मिलती हैं।",
+    "Show them": "दिखाएँ", "These are the first 120. Search by name or area to find others.": "ये पहले 120 हैं। बाकी के लिए नाम या इलाके से खोजें।",
     "Medicines and tests near you": "पास में दवाएँ और जाँच", "Pharmacies, medicine stores, diagnostic labs, scan centres and blood banks across Delhi NCR.": "दिल्ली NCR में दवा दुकानें, जाँच लैब, स्कैन सेंटर और ब्लड बैंक।",
     "Save on medicines at government stores": "सरकारी दुकानों से सस्ती दवाएँ लें",
     "Jan Aushadhi Kendras are government stores that sell generic medicines with the same active ingredients at lower prices. Government places show a green badge and square pins on the map.":
@@ -223,6 +251,10 @@ const HI = {
 
 // Text with a changing part. Checked in order when there is no exact match.
 const HI_PATTERNS = [
+    [/^([\d,]+) places? within (\d+) km of you$/, "आपसे $2 km के अंदर $1 जगहें"],
+    [/^([\d,]+) places? in (.+)$/, (m, n, city) => `${HI[city] || city} में ${n} जगहें`],
+    [/^You’ve saved (\d+) medicines\. See if any of them clash\.$/, "आपने $1 दवाएँ सेव की हैं। देखें कि कोई आपस में टकराती तो नहीं।"],
+    [/^Show (\d+) more$/, "$1 और दिखाएँ"],
     [/^Results for “(.+)”$/, "“$1” के नतीजे"],
     [/^No results for “(.+)”$/, "“$1” नहीं मिली"],
     [/^(\d+) catalogue match(?:es)? · AI summary below$/, "सूची में $1 दवाएँ मिलीं · नीचे AI सारांश"],
@@ -243,7 +275,7 @@ const HI_PATTERNS = [
     [/^Add “(.+)” by name only$/, "सिर्फ़ नाम “$1” जोड़ें"],
     [/^No medicine called “(.+)” found\. Check the spelling on the strip\.$/, "“$1” नाम की दवा नहीं मिली। पत्ते पर वर्तनी जाँचें।"],
     [/^(🩺 )?Find an? (.+?)( near you)?$/, (m, icon, who, near) => `${icon || ""}${near ? "पास के " : ""}${hiSpecialist(who)} खोजें`],
-    [/^Emergency: (.*)$/, "आपातकाल: $1"], [/^📞 Emergency:$/, "📞 आपातकाल:"], [/^📞 Ambulance:$/, "📞 एम्बुलेंस:"],
+    [/^Emergency: (.*)$/, "आपातकाल: $1"], [/^Emergency:$/, "आपातकाल:"], [/^Ambulance:$/, "एम्बुलेंस:"],
     [/^Showing ([\d,]+) of ([\d,]+) (?:in|near) (.+?)\.$/, (m, n, all, city) => `${city === "you" ? "आपके पास" : (HI[city] || city) + " में"} ${all} में से ${n} दिखा रहे हैं।`],
     [/^([\d,]+) found (?:in|near) (.+?)\.$/, (m, n, city) => `${city === "you" ? "आपके पास" : (HI[city] || city) + " में"} ${n} मिले।`],
     [/^(?:of ([\d,]+)|found) in (.+)$/, (m, all, city) => `${all ? `(कुल ${all}) ` : "मिले, "}${HI[city] || city}`],

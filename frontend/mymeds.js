@@ -6,9 +6,9 @@
 
 const MAX_MEDS = 20;
 const LEVELS = {
-    avoid: { title: "Don’t take together", icon: "⛔" },
-    doctor: { title: "Ask your doctor first", icon: "⚠️" },
-    timing: { title: "Take at different times", icon: "🕒" },
+    avoid: { title: "Don’t take together", icon: "stop" },
+    doctor: { title: "Ask your doctor first", icon: "alert" },
+    timing: { title: "Take at different times", icon: "clock" },
 };
 const UNSURE = {
     no_ingredients: "We don’t have this medicine’s ingredients.",
@@ -64,7 +64,7 @@ function clashCard(c) {
     const level = LEVELS[c.level] || LEVELS.doctor;
     return `
     <article class="clash clash-${esc(c.level)}">
-        <span class="clash-icon" aria-hidden="true">${level.icon}</span>
+        <span class="clash-icon" aria-hidden="true">${icon(level.icon, 24)}</span>
         <div>
             <p class="clash-level">${level.title}</p>
             <h3 data-no-i18n>${c.medicines.map(esc).join(" + ")}</h3>
@@ -73,7 +73,7 @@ function clashCard(c) {
     </article>`;
 }
 
-const DONT_STOP = `<div class="note"><span>☎️</span><span>Don’t stop a prescribed medicine on your own. Call your doctor or pharmacist and tell them about this.</span></div>`;
+const DONT_STOP = `<div class="note"><span>${icon("phone", 20)}</span><span>Don’t stop a prescribed medicine on your own. Call your doctor or pharmacist and tell them about this.</span></div>`;
 
 /* ---------------- the page ---------------- */
 function openMine() {
@@ -93,7 +93,7 @@ function renderMine() {
             <button type="button" class="icon-btn" data-med-remove="${i}" aria-label="Remove">×</button>
         </li>`).join("") : `
         <li class="state">
-            <div class="state-icon" aria-hidden="true">💊</div>
+            <div class="state-icon" aria-hidden="true">${icon("inside", 28)}</div>
             <h2>No medicines saved yet</h2>
             <p>Add each medicine you take, including painkillers and vitamins you buy yourself.</p>
         </li>`;
@@ -121,7 +121,7 @@ async function checkMine() {
     // The list may have changed while we waited; that change starts its own check.
     if (key !== mine.list.map((m) => m.name).join("|")) return;
     if (!data) {
-        box.innerHTML = `<div class="note"><span>⚠️</span><span>Couldn’t check right now. Showing your saved list only.</span></div>
+        box.innerHTML = `<div class="note"><span>${icon("alert", 20)}</span><span>Couldn’t check right now. Showing your saved list only.</span></div>
             <button type="button" class="btn btn-outline btn-sm" data-med-recheck>Try again</button>`;
         return;
     }
@@ -133,11 +133,11 @@ async function checkMine() {
     } else if (mine.list.length === 1) {
         result = `<p class="muted">Add one more medicine to check for clashes.</p>`;
     } else {
-        result = `<div class="clash clash-none"><span class="clash-icon" aria-hidden="true">🔎</span><div>
+        result = `<div class="clash clash-none"><span class="clash-icon" aria-hidden="true">${icon("search", 24)}</span><div>
             <h3>${data.unsure.length ? "No clash found in what we could check" : "No known clash found"}</h3>
             <p>This isn’t a guarantee. We check the most common serious clashes only, so still show this list to your doctor or pharmacist.</p></div></div>`;
     }
-    box.innerHTML = (note ? `<div class="note"><span>📴</span><span>${note}</span></div>` : "") + result + unsure;
+    box.innerHTML = (note ? `<div class="note"><span>${icon("clock", 20)}</span><span>${note}</span></div>` : "") + result + unsure;
 }
 
 async function findToAdd(query) {
@@ -231,13 +231,13 @@ async function renderMixing(med) {
     if (state.current !== med || !box.isConnected) return;
     if (!data) {
         box.innerHTML = `<p class="muted">Ask your doctor or pharmacist</p>`;
-        if (others.length) alertBox.innerHTML = `<div class="note"><span>⚠️</span><span>We couldn’t check this against your medicines just now.</span></div>`;
+        if (others.length) alertBox.innerHTML = `<div class="note"><span>${icon("alert", 20)}</span><span>We couldn’t check this against your medicines just now.</span></div>`;
         return;
     }
 
     box.innerHTML = data.known.length ? `
         <ul class="mix-list">${data.known.map((k) => `
-            <li><b class="mix-${esc(k.level)}"><span aria-hidden="true">${LEVELS[k.level].icon}</span> <span>${LEVELS[k.level].title}</span>:</b> ${esc(inLang(k, "with"))}.
+            <li><b class="mix-${esc(k.level)}"><span aria-hidden="true">${icon(LEVELS[k.level].icon, 18)}</span> <span>${LEVELS[k.level].title}</span>:</b> ${esc(inLang(k, "with"))}.
             <span class="muted">${esc(inLang(k, "text"))}</span>${sourceLink(k.source)}</li>`).join("")}</ul>
         <p class="muted small">These are the main clashes we check for, not every possible one. Tell your doctor and pharmacist everything you take.</p>`
         : `<p class="muted">We have no specific warning for this medicine. That doesn’t mean it is safe with everything, so tell your doctor and pharmacist all you take.</p>`;

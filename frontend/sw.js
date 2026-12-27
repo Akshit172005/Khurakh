@@ -2,8 +2,8 @@
    update shows straight away; the saved copy is only for when that fails.
    Searches, questions and everything else sent to the API are never saved. */
 
-const CACHE = "khurakh-v1";
-const SHELL = ["/", "/style.css", "/i18n.js", "/script.js", "/mymeds.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
+const CACHE = "khurakh-v2";
+const SHELL = ["/", "/style.css", "/i18n.js", "/script.js", "/mymeds.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon.svg"];
 
 self.addEventListener("install", (e) => {
     e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));

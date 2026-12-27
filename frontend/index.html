@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0a2a7a">
+    <meta name="theme-color" content="#14181f">
     <meta name="description" content="Search or scan a medicine sold in India: what it is for, what is in it, side effects, and which medicines clash. In Hindi and English.">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="icon" href="icon-192.png">
-    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon-apple.png">
     <title>Khurakh · Know your medicine</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.css" rel="stylesheet" integrity="sha384-6LFfkTKLRlzFtgx8xsWyBdKGpcMMQTkv+dB7rAbugeJAu1Ym2q1Aji1cjHBG12Xh" crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css?v=18">
+    <link rel="stylesheet" href="style.css?v=32">
     <script src="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.js" defer integrity="sha384-jrOgQzBlDeUNdmQn3rUt/PZD+pdcRBdWd/HWRqRo+n2OR2QtGyjSaJC0GiCeH+ir" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
-    <script src="i18n.js?v=3"></script>
+    <script src="i18n.js?v=10"></script>
 </head>
 <body>
 
@@ -26,7 +26,7 @@
     <div class="wrap header-row">
         <a href="#/" class="brand" aria-label="Khurakh home">
             <span class="brand-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+                <svg class="mark" viewBox="14 14 72 72" width="26" height="26"><g transform="rotate(45 50 50)"><path class="mark-a" d="M47 16a28 28 0 0 0 0 56z"/><path class="mark-b" d="M53 28a28 28 0 0 1 0 56z"/></g></svg>
             </span>
             <span class="brand-name">Khurakh</span>
         </a>
@@ -86,9 +86,8 @@
     <section data-page="home">
         <div class="hero">
             <div class="wrap hero-inner">
-                <p class="eyebrow">Medicine information, made simple</p>
                 <h1>Know your medicine<br>in seconds.</h1>
-                <p class="hero-sub">Search by name or scan the strip. See what it's for, what's inside, side effects and alternatives.</p>
+                <p class="hero-sub">What it’s for, what’s inside and what it clashes with.</p>
 
                 <form class="big-search" data-search-form>
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -98,7 +97,7 @@
 
                 <div class="hero-or">
                     <span>or</span>
-                    <a href="#/scan" class="btn btn-soft">
+                    <a href="#/scan" class="btn btn-scan">
                         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
                         Scan a medicine strip
                     </a>
@@ -107,19 +106,24 @@
                 <div class="chips-row">
                     <span class="chips-label" data-chips-label>Popular:</span>
                     <div class="chips" data-quick-chips></div>
+                    <button type="button" class="chips-clear" data-action="clear-recent" data-clear-recent hidden>Clear</button>
                 </div>
             </div>
         </div>
 
-        <div class="wrap">
-            <div class="ask-banner">
-                <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>
-                <div>
-                    <h2>Not sure about a medicine? Just ask.</h2>
-                    <p>Clear, friendly answers in English, हिन्दी or Hinglish.</p>
-                    <div class="chips" data-home-asks></div>
-                </div>
-                <a href="#/ask" class="btn btn-sun">Ask the assistant</a>
+        <div class="wrap home-top">
+            <a href="#/mymeds" class="feature feature-check">
+                <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>
+                <h2>Taking more than one medicine?</h2>
+                <p data-home-meds></p>
+                <span class="btn btn-primary" data-home-meds-btn></span>
+            </a>
+            <div class="feature">
+                <span class="avatar" aria-hidden="true"><svg class="mark" viewBox="14 14 72 72" width="22" height="22"><g transform="rotate(45 50 50)"><path class="mark-a" d="M47 16a28 28 0 0 0 0 56z"/><path class="mark-b" d="M53 28a28 28 0 0 1 0 56z"/></g></svg></span>
+                <h2>Not sure? Just ask.</h2>
+                <p>Clear, friendly answers in English, हिन्दी or Hinglish.</p>
+                <div class="ask-list" data-home-asks></div>
+                <a href="#/ask" class="link">Ask your own question →</a>
             </div>
         </div>
 
@@ -128,91 +132,59 @@
             <button type="button" class="btn btn-primary btn-sm">Install</button>
         </div>
 
-        <div class="wrap section">
-            <div class="actions-grid">
-                <a href="#/mymeds" class="action-card">
-                    <span class="action-icon ic-teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11l1.5 1.5L13 10M9 17h6"/></svg></span>
-                    <div>
-                        <h3>Check your medicines</h3>
-                        <p>Save what you take and see which ones clash.</p>
-                    </div>
-                    <span class="arrow" aria-hidden="true">→</span>
+        <div class="wrap section-tight">
+            <div class="tiles">
+                <a href="#/care" class="tile">
+                    <span class="info-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><path d="M12 7v6M9 10h6"/></svg></span>
+                    <span><b>Find a doctor</b><small>Doctors, clinics and hospitals on a map.</small></span>
                 </a>
-                <a href="#/scan" class="action-card">
-                    <span class="action-icon ic-teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg></span>
-                    <div>
-                        <h3>Scan a strip</h3>
-                        <p>Snap or upload a photo. We read the name for you.</p>
-                    </div>
-                    <span class="arrow" aria-hidden="true">→</span>
+                <a href="#/pharmacy" class="tile">
+                    <span class="info-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM12 12.5v5M9.5 15h5"/></svg></span>
+                    <span><b>Pharmacy &amp; Labs</b><small>Chemists, labs and government stores nearby.</small></span>
                 </a>
-                <a href="#/care" class="action-card">
-                    <span class="action-icon ic-red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><path d="M12 7v6M9 10h6"/></svg></span>
-                    <div>
-                        <h3>Find a doctor</h3>
-                        <p>Doctors, clinics and hospitals on a map.</p>
-                    </div>
-                    <span class="arrow" aria-hidden="true">→</span>
-                </a>
-                <a href="#/compare" class="action-card">
-                    <span class="action-icon ic-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3v18M16 3v18M3 8h5M16 16h5"/></svg></span>
-                    <div>
-                        <h3>Compare medicines</h3>
-                        <p>Price, uses and side effects side by side.</p>
-                    </div>
-                    <span class="arrow" aria-hidden="true">→</span>
-                </a>
-                <a href="#/pharmacy" class="action-card">
-                    <span class="action-icon ic-green"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9Z"/><path d="M3 5h18v4H3z"/><path d="M12 12v6M9 15h6"/></svg></span>
-                    <div>
-                        <h3>Pharmacy &amp; Labs</h3>
-                        <p>Chemists, labs and government stores nearby.</p>
-                    </div>
-                    <span class="arrow" aria-hidden="true">→</span>
+                <a href="#/compare" class="tile">
+                    <span class="info-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3.2 3.2 0 0 0 6 0zM19 7l-3 7a3.2 3.2 0 0 0 6 0z"/></svg></span>
+                    <span><b>Compare medicines</b><small>Price, uses and side effects side by side.</small></span>
                 </a>
             </div>
         </div>
 
         <div class="wrap section">
             <div class="section-head">
-                <div>
-                    <h2>Browse by health concern</h2>
-                    <p>Pick a concern to see related medicines.</p>
-                </div>
-                <a href="#/browse" class="link">View all categories →</a>
+                <h2>Browse by health concern</h2>
+                <a href="#/browse" class="link">View all →</a>
             </div>
             <div class="concern-grid" data-concerns></div>
         </div>
 
-        <div class="wrap section">
-            <div class="how">
-                <h2>How it works</h2>
-                <ol class="steps">
-                    <li><span class="step-num">1</span><div><h3>Search or scan</h3><p>Type the name, or take a photo of the strip.</p></div></li>
-                    <li><span class="step-num">2</span><div><h3>We find the match</h3><p>Smart matching handles typos and blurry text.</p></div></li>
-                    <li><span class="step-num">3</span><div><h3>Understand it</h3><p>Uses, composition, side effects and alternatives.</p></div></li>
-                </ol>
-            </div>
+        <div class="wrap section home-end">
+            <h2>What you can expect</h2>
+            <ul class="facts">
+                <li><h3>2.2 lakh medicines</h3><p>Type the name or scan the strip. Small spelling mistakes are fine.</p></li>
+                <li><h3>Warnings from a fixed list</h3><p>Clash warnings come from written rules, not from AI.</p></li>
+                <li><h3>We tell you what we don’t know</h3><p>If something is missing or couldn’t be checked, the page says so.</p></li>
+            </ul>
         </div>
     </section>
 
     <!-- ============ RESULTS ============ -->
     <section data-page="results" hidden>
         <div class="wrap page">
-            <a href="#/" class="back">← Home</a>
+            <a href="#/" class="back" data-results-back>← Home</a>
             <div class="page-head">
                 <div>
                     <h1 data-results-title>Results</h1>
                     <p class="muted" data-results-sub></p>
                 </div>
             </div>
+            <div class="scroll-row category-uses" data-category-uses hidden><div class="pf-types"></div></div>
             <div class="results" data-results></div>
         </div>
     </section>
 
     <!-- ============ DETAIL ============ -->
     <section data-page="medicine" hidden>
-        <div class="wrap page narrow" data-detail></div>
+        <div class="wrap page detail-page" data-detail></div>
     </section>
 
     <!-- ============ SCAN ============ -->
@@ -233,14 +205,9 @@
             <div class="card scan-card">
                 <!-- Step 1: choose -->
                 <div data-scan-step="choose">
-                    <label class="dropzone" data-dropzone>
-                        <input type="file" accept="image/*" data-file-input hidden>
-                        <span class="drop-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span>
-                        <strong>Click to upload or drag a photo here</strong>
-                        <span class="muted">JPG or PNG</span>
-                    </label>
-                    <div class="divider"><span>or</span></div>
-                    <button type="button" class="btn btn-outline btn-block" data-action="open-camera">
+                    <div class="scan-choose">
+                    <div class="scan-camera">
+                    <button type="button" class="btn btn-primary btn-block scan-camera-btn" data-action="open-camera">
                         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
                         Use camera
                     </button>
@@ -250,6 +217,16 @@
                             <button type="button" class="btn btn-ghost" data-action="close-camera">Cancel</button>
                             <button type="button" class="btn btn-primary" data-action="capture">Take photo</button>
                         </div>
+                    </div>
+                    </div>
+                    <div class="divider"><span>or</span></div>
+                    <label class="dropzone" data-dropzone>
+                        <input type="file" accept="image/*" data-file-input hidden>
+                        <span class="drop-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span>
+                        <strong class="only-wide">Click to upload or drag a photo here</strong>
+                        <strong class="only-phone">Choose a photo from your phone</strong>
+                        <span class="muted">JPG or PNG</span>
+                    </label>
                     </div>
                     <div class="tips">
                         <strong>For best results</strong>
@@ -291,7 +268,7 @@
             <div class="chat-layout">
                 <div class="card chat-card">
                     <div class="chat-head">
-                        <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>
+                        <span class="avatar" aria-hidden="true"><svg class="mark" viewBox="14 14 72 72" width="29" height="29"><g transform="rotate(45 50 50)"><path class="mark-a" d="M47 16a28 28 0 0 0 0 56z"/><path class="mark-b" d="M53 28a28 28 0 0 1 0 56z"/></g></svg></span>
                         <div>
                             <h1>Khurakh Assistant</h1>
                             <p>English · हिन्दी · Hinglish</p>
@@ -379,11 +356,11 @@
             <a href="#/" class="back">← Home</a>
             <div class="page-head">
                 <div>
-                    <h1>Browse categories</h1>
-                    <p class="muted">Medicines grouped by what they treat.</p>
+                    <h1>Browse by health concern</h1>
+                    <p class="muted">Pick one to see its medicines.</p>
                 </div>
             </div>
-            <div class="category-grid" data-categories></div>
+            <div class="concern-grid browse-grid" data-categories></div>
         </div>
     </section>
 
@@ -391,51 +368,44 @@
     <section data-page="care" hidden>
         <div class="wrap page">
             <a href="#/" class="back">← Home</a>
-            <div class="page-head">
-                <div>
-                    <h1>Find care near you</h1>
-                    <p class="muted">Hospitals, clinics, doctors, dentists and pharmacies in Delhi NCR.</p>
-                </div>
+            <div class="care-title">
+                <h1>Find care near you</h1>
+                <a class="emergency" href="tel:112">Emergency? Call 112</a>
             </div>
+            <p class="muted">Hospitals, clinics, doctors, dentists and pharmacies in Delhi NCR.</p>
 
-            <div class="specialist-banner" data-specialist-banner hidden></div>
-
-            <div class="card care-controls">
-                <div class="care-row">
-                    <span class="care-label">City</span>
-                    <div class="chips care-cities" data-city-chips></div>
-                    <button type="button" class="btn btn-soft btn-sm" data-action="locate">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
-                        Use my location
+            <div class="pf">
+                <form class="care-search pf-search" data-care-search>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input type="search" name="q" placeholder="Search by name or area" autocomplete="off" aria-label="Search places">
+                </form>
+                <div class="pf-where">
+                    <select data-care-city-select aria-label="City"></select>
+                    <button type="button" class="btn btn-primary" data-action="locate">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Near me</span>
                     </button>
                 </div>
-                <div class="care-row">
-                    <div class="tabs" data-care-tabs role="tablist">
-                        <button type="button" class="tab active" data-care-cat="">All</button>
-                        <button type="button" class="tab" data-care-cat="hospital">🏥 Hospitals</button>
-                        <button type="button" class="tab" data-care-cat="clinic">🩺 Clinics</button>
-                        <button type="button" class="tab" data-care-cat="doctors">👩‍⚕️ Doctors</button>
-                        <button type="button" class="tab" data-care-cat="dentist">🦷 Dentists</button>
-                        <button type="button" class="tab" data-care-cat="pharmacy">💊 Pharmacies</button>
-                    </div>
-                    <form class="care-search" data-care-search>
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                        <input type="search" name="q" placeholder="Search by name or area" autocomplete="off" aria-label="Search places">
-                    </form>
+            </div>
+            <div class="care-filters">
+                <div class="scroll-row"><div class="pf-types" data-care-cats></div></div>
+                <select data-care-specialist aria-label="Specialist"></select>
+            </div>
+
+            <div class="gov-tip care-tip" data-specialist-banner hidden></div>
+
+            <div class="pf-summary">
+                <p data-care-count aria-live="polite"></p>
+                <button type="button" class="btn btn-outline btn-sm pf-view" data-care-view>Show map</button>
+            </div>
+            <div class="care-layout split-view" data-care-layout>
+                <div class="care-list" data-care-list></div>
+                <div class="care-map-wrap">
+                    <div class="care-map" data-care-map></div>
+                    <div class="map-legend" data-care-legend></div>
                 </div>
             </div>
 
-            <p class="muted small care-count" data-care-count></p>
-            <div class="care-layout">
-                <div class="care-list" data-care-list></div>
-                <div class="care-map-wrap"><div class="care-map" data-care-map></div></div>
-            </div>
-
-            <div class="card specialists">
-                <h2>Looking for a specialist?</h2>
-                <p class="muted">Search for specialists on Google Maps, with ratings and up-to-date timings.</p>
-                <div class="chips" data-specialist-chips></div>
-            </div>
             <p class="fineprint">Place data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Details may be out of date, so please check before visiting. In an emergency, call 112.</p>
         </div>
     </section>
@@ -444,55 +414,34 @@
     <section data-page="pharmacy" hidden>
         <div class="wrap page">
             <a href="#/" class="back">← Home</a>
-            <div class="page-head">
-                <div>
-                    <h1>Medicines and tests near you</h1>
-                    <p class="muted">Pharmacies, medicine stores, diagnostic labs, scan centres and blood banks across Delhi NCR.</p>
-                </div>
-            </div>
+            <h1>Pharmacies and labs near you</h1>
+            <p class="muted">Delhi NCR: medicine shops, test labs, scan centres and blood banks.</p>
 
-            <div class="jan-banner">
-                <span class="jan-icon" aria-hidden="true">🏛️</span>
-                <div>
-                    <strong>Save on medicines at government stores</strong>
-                    <p>Jan Aushadhi Kendras are government stores that sell generic medicines with the same active ingredients at lower prices. Government places show a green badge and square pins on the map.</p>
-                </div>
-                <button type="button" class="btn btn-soft btn-sm" data-pharm-owner="government">Show government only</button>
-            </div>
-
-            <div class="card care-controls">
-                <div class="care-row">
-                    <span class="care-label">City</span>
-                    <div class="chips care-cities" data-pharm-cities></div>
-                    <button type="button" class="btn btn-soft btn-sm" data-pharm-locate>
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
-                        Use my location
+            <div class="pf">
+                <form class="care-search pf-search" data-pharm-search>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input type="search" name="q" placeholder="Name, chain, area or PIN" autocomplete="off" aria-label="Search pharmacies and labs">
+                </form>
+                <div class="pf-where">
+                    <select data-pharm-city-select aria-label="City"></select>
+                    <button type="button" class="btn btn-primary" data-pharm-locate>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Near me</span>
                     </button>
                 </div>
-                <div class="care-row radius-row" data-pharm-radius-row hidden>
-                    <span class="care-label">Within</span>
-                    <div class="tabs" data-pharm-radius></div>
-                </div>
-                <div class="care-row">
-                    <span class="care-label">Show</span>
-                    <div class="tabs" data-pharm-types></div>
-                </div>
-                <div class="care-row">
-                    <div class="segmented" data-pharm-owners role="radiogroup" aria-label="Government or private"></div>
-                    <label class="switch">
-                        <input type="checkbox" data-pharm-open>
-                        <span class="switch-track" aria-hidden="true"></span>
-                        Open now
-                    </label>
-                    <form class="care-search" data-pharm-search>
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                        <input type="search" name="q" placeholder="Name, chain, area or PIN" autocomplete="off" aria-label="Search pharmacies and labs">
-                    </form>
-                </div>
             </div>
+            <div class="scroll-row pf-radius" data-pharm-radius-row hidden>
+                <span class="muted small">Within</span>
+                <div class="pf-types" data-pharm-radius></div>
+            </div>
+            <div class="scroll-row"><div class="pf-types" data-pharm-types></div></div>
+            <div class="scroll-row"><div class="pf-types" data-pharm-toggles></div></div>
 
-            <div class="pharm-summary" data-pharm-summary></div>
-            <div class="care-layout">
+            <div class="pf-summary">
+                <p data-pharm-summary aria-live="polite"></p>
+                <button type="button" class="btn btn-outline btn-sm pf-view" data-pharm-view></button>
+            </div>
+            <div class="care-layout split-view" data-pharm-layout>
                 <div class="care-list" data-pharm-list></div>
                 <div class="care-map-wrap">
                     <div class="care-map" data-pharm-map></div>
@@ -554,7 +503,7 @@
     </div>
 </footer>
 
-<script src="script.js?v=28"></script>
-<script src="mymeds.js?v=3"></script>
+<script src="script.js?v=40"></script>
+<script src="mymeds.js?v=4"></script>
 </body>
 </html>

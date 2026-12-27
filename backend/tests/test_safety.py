@@ -146,6 +146,21 @@ class Search(unittest.TestCase):
         self.assertEqual(api.medicine_by_name("DOLO 650 Tablet")["medicine"]["name"], "dolo 650 tablet")
 
 
+class Browse(unittest.TestCase):
+    def test_condition_narrows_a_category(self):
+        every = api.medicines_by_class("DERMA")
+        acne = api.medicines_by_class("derma", use="Acne", limit=100)
+        self.assertEqual(every["total"], every["class_total"])
+        self.assertLess(acne["total"], every["total"])
+        self.assertEqual(len(acne["results"]), 100)
+        self.assertTrue(all("acne" in r["uses"].lower() for r in acne["results"]))
+        self.assertIn(("Acne", acne["total"]), [(u["name"], u["count"]) for u in every["uses"]])
+
+    def test_unknown_names_find_nothing(self):
+        self.assertEqual(api.medicines_by_class("nonsense")["results"], [])
+        self.assertEqual(api.medicines_by_class("DERMA", use="nonsense")["results"], [])
+
+
 class Emergencies(unittest.TestCase):
     def test_triage(self):
         for text, expected in (("I can't breathe", "emergency"), ("mujhe seene mein dard hai", "emergency"), ("सीने में दर्द हो रहा है", "emergency"),
